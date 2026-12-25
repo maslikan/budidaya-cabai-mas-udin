@@ -1,0 +1,2652 @@
+<!DOCTYPE html>
+<html lang="id"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#14532d">
+  <title>Aplikasi Terpadu Budidaya Cabai — Metode Mas Udin</title>
+  <style>
+    :root {
+      --bg: #f3f7f4;
+      --surface: #ffffff;
+      --surface-alt: #f7faf8;
+      --ink: #102418;
+      --muted: #4f6458;
+      --line: #d4e1d9;
+      --primary: #14532d;
+      --primary-2: #166534;
+      --primary-soft: #dcfce7;
+      --primary-ink: #ffffff;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --amber: #b45309;
+      --amber-bg: #fef3c7;
+      --amber-ink: #78350f;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --rain: #1d4ed8;
+      --rain-bg: #dbeafe;
+      --dry: #b45309;
+      --dry-bg: #fef3c7;
+      --veg: #15803d;
+      --veg-bg: #dcfce7;
+      --gen: #9a3412;
+      --gen-bg: #ffedd5;
+      --highlight: #fef08a;
+      --radius: 14px;
+      --radius-sm: 10px;
+      --shadow: 0 6px 20px -10px rgba(16, 36, 24, 0.14);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 14.5px;
+      line-height: 1.5;
+      padding-bottom: env(safe-area-inset-bottom, 28px);
+      overflow-x: hidden;
+    }
+
+    /* HEADER REAL-TIME */
+    header.app-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: linear-gradient(135deg, #0c351c 0%, var(--primary) 55%, var(--primary-2) 100%);
+      color: #fff;
+      box-shadow: var(--shadow);
+    }
+    .header-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 11px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-icon {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: rgba(255,255,255,0.16);
+      display: grid; place-items: center; font-size: 20px; flex-shrink: 0;
+    }
+    .brand h1 { margin: 0; font-size: clamp(0.98rem, 2.3vw, 1.24rem); font-weight: 800; letter-spacing: -0.015em; line-height: 1.2; }
+    .brand .clock { margin: 2px 0 0; font-size: 0.77rem; color: #d1fae5; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+    .header-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .pill-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.26);
+      color: #fff; padding: 5px 11px; border-radius: 999px;
+      font-size: 0.78rem; font-weight: 700; white-space: nowrap;
+    }
+    .sync-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: #4ade80; box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.25);
+      flex-shrink: 0;
+    }
+    .sync-dot.saving { background: #fbbf24; }
+    .icon-btn {
+      appearance: none;
+      width: 38px; height: 38px; border-radius: 11px;
+      border: 1px solid rgba(255,255,255,0.26);
+      background: rgba(255,255,255,0.15);
+      color: #fff; font-size: 18px; cursor: pointer;
+      display: grid; place-items: center;
+      transition: background 0.15s ease;
+    }
+    .icon-btn:hover { background: rgba(255,255,255,0.28); }
+
+    /* TAB NAVIGATION */
+    nav.tabs-bar {
+      position: sticky;
+      top: 62px;
+      z-index: 40;
+      background: rgba(255,255,255,0.97);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+    .tabs-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 8px 14px;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .tabs-inner::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 9px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      min-height: 40px;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { background: var(--surface-alt); color: var(--ink); }
+    .tab-btn.active { background: var(--primary); color: #fff; box-shadow: 0 3px 10px -3px rgba(20,83,45,0.45); }
+
+    main { max-width: 1260px; margin: 0 auto; padding: 16px 14px 52px; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeIn 0.18s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+    /* CARDS & GRIDS */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    @media (min-width: 768px) { .card { padding: 20px; } }
+    .card h2 { margin: 0 0 10px; font-size: 1.12rem; color: var(--primary); font-weight: 800; letter-spacing: -0.01em; }
+    .card h3 { margin: 12px 0 6px; font-size: 0.96rem; color: var(--ink); font-weight: 700; }
+    .muted { color: var(--muted); }
+    .small { font-size: 0.83rem; color: var(--muted); }
+
+    .grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 640px) { .grid.cols-2 { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 960px) { .grid.cols-3 { grid-template-columns: repeat(3, 1fr); } .grid.cols-4 { grid-template-columns: repeat(4, 1fr); } }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    @media (min-width: 768px) { .kpi-grid { grid-template-columns: repeat(5, 1fr); } }
+    .kpi {
+      background: var(--surface-alt);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 13px;
+    }
+    .kpi .val { font-size: clamp(1.08rem, 2.2vw, 1.42rem); font-weight: 900; color: var(--primary); line-height: 1.2; }
+    .kpi .lbl { font-size: 0.76rem; color: var(--muted); font-weight: 600; margin-top: 2px; }
+
+    /* FORMS */
+    label { display: block; font-size: 0.81rem; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
+    input, select, textarea {
+      width: 100%;
+      font: inherit;
+      font-size: 0.92rem;
+      color: var(--ink);
+      background: var(--surface-alt);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      min-height: 42px;
+    }
+    textarea { min-height: 76px; resize: vertical; }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
+    input[type="checkbox"] { width: 20px; height: 20px; min-height: 20px; accent-color: var(--primary); cursor: pointer; }
+
+    /* BUTTONS */
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .btn {
+      appearance: none;
+      font: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      min-height: 40px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--primary);
+      background: var(--primary);
+      color: #fff;
+      cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      text-decoration: none;
+    }
+    .btn:hover { background: var(--primary-2); }
+    .btn.ghost { background: var(--surface); color: var(--primary); border-color: var(--line); }
+    .btn.ghost:hover { background: var(--primary-soft); }
+    .btn.amber { background: var(--amber); border-color: var(--amber); color: #fff; }
+    .btn.danger { background: var(--danger-bg); border-color: transparent; color: var(--danger); }
+    .btn.small { min-height: 34px; padding: 5px 10px; font-size: 0.8rem; }
+
+    /* BADGES & CALLOUTS */
+    .badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 2px 8px; border-radius: 999px; font-size: 0.71rem; font-weight: 800;
+      text-transform: uppercase; letter-spacing: 0.02em;
+    }
+    .badge.veg { background: var(--veg-bg); color: var(--veg); }
+    .badge.gen { background: var(--gen-bg); color: var(--gen); }
+    .badge.rain { background: var(--rain-bg); color: var(--rain); }
+    .badge.dry { background: var(--dry-bg); color: var(--dry); }
+    .badge.danger { background: var(--danger-bg); color: var(--danger); }
+    .badge.ok { background: var(--ok-bg); color: var(--ok); }
+
+    .callout {
+      border-left: 4px solid var(--primary);
+      background: var(--primary-soft);
+      color: #0c351c;
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-size: 0.89rem;
+      margin: 8px 0;
+    }
+    .callout.warn { border-left-color: var(--amber); background: var(--amber-bg); color: var(--amber-ink); }
+    .callout.rain { border-left-color: var(--rain); background: var(--rain-bg); color: #1e3a8a; }
+    .callout.danger { border-left-color: var(--danger); background: var(--danger-bg); color: #7f1d1d; }
+
+    /* TASK ITEMS */
+    .task-item {
+      border: 1px solid var(--line);
+      background: var(--surface-alt);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 9px;
+    }
+    .task-item.done { opacity: 0.62; background: #f0fdf4; }
+    .task-item.overdue { border-left: 4px solid var(--amber); background: #fffbeb; }
+    .task-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
+    .task-title { font-weight: 800; font-size: 0.94rem; color: var(--ink); }
+
+    /* SUBTABS & FILTERS */
+    .subtabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .subtab-btn {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--surface-alt);
+      color: var(--muted);
+      font: inherit; font-weight: 700; font-size: 0.85rem;
+      padding: 8px 15px; border-radius: 999px; cursor: pointer; min-height: 38px;
+    }
+    .subtab-btn.active[data-season="hujan"] { background: var(--rain); border-color: var(--rain); color: #fff; }
+    .subtab-btn.active[data-season="kemarau"] { background: var(--dry); border-color: var(--dry); color: #fff; }
+
+    .pill-btn {
+      appearance: none; border: 1px solid var(--line); background: var(--surface-alt);
+      color: var(--ink); font: inherit; font-size: 0.79rem; font-weight: 700;
+      padding: 6px 11px; border-radius: 999px; cursor: pointer; min-height: 34px;
+    }
+    .pill-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+    .jump-bar {
+      display: flex; flex-wrap: wrap; gap: 5px; align-items: center;
+      padding-top: 10px; margin-top: 10px; border-top: 1px dashed var(--line); font-size: 0.78rem;
+    }
+    .jump-link {
+      display: inline-block; padding: 3px 8px; border-radius: 6px;
+      text-decoration: none; font-weight: 700; font-size: 0.75rem;
+      background: var(--primary-soft); color: var(--primary); border: 1px solid #bbf7d0;
+    }
+    .jump-link:hover { background: var(--primary); color: #fff; }
+    .jump-link.fert { background: var(--dry-bg); color: var(--dry); border-color: #fde68a; }
+    .jump-link.fert:hover { background: var(--dry); color: #fff; }
+    .jump-link.spray { background: var(--rain-bg); color: var(--rain); border-color: #bfdbfe; }
+    .jump-link.spray:hover { background: var(--rain); color: #fff; }
+
+    /* TABLE */
+    .table-wrap { overflow-x: auto; border-radius: var(--radius); border: 1px solid var(--line); background: var(--surface); }
+    table { width: 100%; border-collapse: collapse; min-width: 840px; font-size: 0.84rem; }
+    table.compact { min-width: 540px; }
+    thead th {
+      background: var(--primary); color: #fff; text-align: left;
+      padding: 10px 11px; font-size: 0.75rem; text-transform: uppercase;
+      letter-spacing: 0.04em; font-weight: 700;
+    }
+    .theme-rain thead th { background: #1e3a8a; }
+    .theme-dry thead th { background: #92400e; }
+    tbody td { padding: 9px 11px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    tbody tr.row-empty { color: var(--muted); background: #fbfcfb; }
+    tbody tr.row-both { background: #f0fdf4; }
+    tbody tr.row-done { opacity: 0.62; }
+    tbody tr.row-highlight { animation: pulseHighlight 2.2s ease-out; }
+    @keyframes pulseHighlight {
+      0% { background: var(--highlight); }
+      65% { background: var(--highlight); }
+      100% { background: inherit; }
+    }
+
+    /* STATUS LIST */
+    .status-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-bottom: 12px; }
+    .status-box {
+      border: 1px solid var(--line); background: var(--surface-alt);
+      border-radius: 10px; padding: 10px 12px; font-size: 0.83rem;
+    }
+    .sync-log {
+      max-height: 150px; overflow-y: auto; border: 1px solid var(--line);
+      background: var(--surface-alt); border-radius: 10px; padding: 8px 10px;
+      font-size: 0.79rem; color: var(--muted);
+    }
+
+    /* MODAL & TOAST */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 80;
+      background: rgba(10, 22, 15, 0.58);
+      display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      width: 100%; max-width: 420px; background: var(--surface);
+      border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 20px; box-shadow: var(--shadow);
+    }
+    .toast {
+      position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%) translateY(20px);
+      z-index: 90; background: #102418; color: #fff;
+      padding: 10px 16px; border-radius: 999px; font-size: 0.85rem; font-weight: 700;
+      opacity: 0; pointer-events: none; transition: all 0.2s ease;
+      max-width: calc(100vw - 32px); text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .hidden { display: none !important; }
+
+    @media print {
+      header.app-header, nav.tabs-bar, .noprint, .modal-backdrop, .toast { display: none !important; }
+      body { background: #fff; font-size: 9pt; }
+      .tab-panel { display: block !important; page-break-after: always; }
+      .card { box-shadow: none; border: 1px solid #aaa; break-inside: avoid; }
+      .table-wrap { overflow: visible; border: 1px solid #aaa; }
+      table { min-width: 0; font-size: 8.2pt; }
+      thead th { background: #14532d !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- EMBEDDED STATE FOR SELF-SAVING HTML BACKUP -->
+  <script id="embedded-state" type="application/json">{"version":5,"profileUpdatedAt":1798073566010,"profile":{"nama":"Kebun 2.1","varietas":"tegak","tanggal":"2026-11-06","musim":"hujan","pop":3000,"luas":1000,"dataran":"tinggi","tangki":20,"ml":100,"sdm":"10","gelas":"200","catatan":"kondisi tanah tegal mudah meresap air mdpl 100"},"completedChecks":{}}</script>
+
+  <!-- HEADER REAL-TIME -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🌶️</div>
+        <div style="min-width:0">
+          <h1>Budidaya Cabai — Metode Mas Udin</h1>
+          <p class="clock" id="live-clock">Kam, 24 Des 2026 • 07.53.16 WIB</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="pill-badge" id="header-hst">HST ke-48</div>
+        <div class="pill-badge" id="header-sync-badge" title="Status Penyimpanan Permanen &amp; Sinkronisasi Antar-Tab">
+          <span class="sync-dot" id="header-sync-dot"></span>
+          <span id="header-sync-text">Tersimpan Permanen (07.52.46) • Lokal IndexedDB</span>
+        </div>
+        <button class="icon-btn noprint" id="btn-open-settings" title="Pengaturan Data Tanaman Kebun 2.1" aria-label="Pengaturan">⚙️</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 5 TAB NAVIGASI UTAMA -->
+  <nav class="tabs-bar noprint" aria-label="Navigasi utama">
+    <div class="tabs-inner">
+      <button class="tab-btn" data-tab="dashboard">Hari Ini</button>
+      <button class="tab-btn" data-tab="jadwal">Jadwal 1–99 HST</button>
+      <button class="tab-btn" data-tab="kalkulator">Kalkulator &amp; SOP</button>
+      <button class="tab-btn" data-tab="panen">Pasca Panen &amp; OPT</button>
+      <button class="tab-btn active" data-tab="data">Data Tanaman Kebun 2.1</button>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- TAB 1: HARI INI (DASHBOARD UTAMA) -->
+    <section id="tab-dashboard" class="tab-panel">
+      <div class="card">
+        <div class="row" style="justify-content:space-between;margin-bottom:10px">
+          <h2 style="margin:0">Ringkasan Kebun Hari Ini</h2>
+          <div class="row noprint">
+            <button class="btn small ghost" onclick="window.print()">🖨️ Cetak / PDF</button>
+          </div>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi"><div class="val" id="dash-hst">HST 48</div><div class="lbl" id="dash-kebun">Kebun 2.1</div></div>
+          <div class="kpi"><div class="val" id="dash-fase">Vegetatif</div><div class="lbl">Fase Tanaman</div></div>
+          <div class="kpi"><div class="val" id="dash-musim">Hujan</div><div class="lbl" id="dash-tangki">Tangki 20 L (1,0×)</div></div>
+          <div class="kpi"><div class="val" id="dash-pop">3.000</div><div class="lbl" id="dash-luas">1.000 m² • DT</div></div>
+          <div class="kpi"><div class="val" id="dash-progress">0%</div><div class="lbl" id="dash-progress-sub">0/27 kegiatan</div></div>
+        </div>
+      </div>
+
+      <div id="dash-overdue-wrap" class="card" style="border-color:#fcd34d;background:#fffbeb">
+        <div class="row" style="justify-content:space-between;margin-bottom:8px">
+          <h2 style="margin:0;color:var(--amber-ink)">⚠️ Tugas Terlewat (<span id="dash-overdue-count">13</span>)</h2>
+          <button class="btn small ghost noprint" id="btn-toggle-overdue">Tampilkan Semua (13)</button>
+        </div>
+        <div id="dash-overdue-list">
+        <div class="task-item  overdue">
+          <div class="task-head">
+            <div style="flex:1;min-width:200px">
+              <div class="task-title">31 HST • 07 Des <span class="badge danger">17 hari lalu</span></div>
+              
+              <div class="small" style="color:var(--ink);margin-top:3px"><strong>💨 Semprot:</strong> Abamectin 8–10 ml/tangki (hal. 58: 10–15 ml) + Propineb (Antracol) 2 sdm/tangki + Pupuk daun cair 50 ml/tangki. (Interval 4 hari; 3 hari saat hujan lebat).</div>
+            </div>
+            <div class="row noprint">
+              <button class="btn small " data-toggle="hujan_31">Tandai Selesai</button>
+              <button class="btn small ghost" data-jump-sched="hujan_31">Lihat di Jadwal</button>
+            </div>
+          </div>
+        </div>
+      
+        <div class="task-item  overdue">
+          <div class="task-head">
+            <div style="flex:1;min-width:200px">
+              <div class="task-title">35 HST • 11 Des <span class="badge danger">13 hari lalu</span></div>
+              
+              <div class="small" style="color:var(--ink);margin-top:3px"><strong>💨 Semprot:</strong> Abamectin 8–10 ml/tangki (hal. 58: 10–15 ml) + Propineb (Antracol) 2 sdm/tangki + Pupuk daun cair 50 ml/tangki. (Interval 4 hari; 3 hari saat hujan lebat).</div>
+            </div>
+            <div class="row noprint">
+              <button class="btn small " data-toggle="hujan_35">Tandai Selesai</button>
+              <button class="btn small ghost" data-jump-sched="hujan_35">Lihat di Jadwal</button>
+            </div>
+          </div>
+        </div>
+      
+        <div class="task-item  overdue">
+          <div class="task-head">
+            <div style="flex:1;min-width:200px">
+              <div class="task-title">39 HST • 15 Des <span class="badge danger">9 hari lalu</span></div>
+              
+              <div class="small" style="color:var(--ink);margin-top:3px"><strong>💨 Semprot:</strong> Abamectin 8–10 ml/tangki (hal. 58: 10–15 ml) + Propineb (Antracol) 2 sdm/tangki + Pupuk daun cair 50 ml/tangki. (Interval 4 hari; 3 hari saat hujan lebat).</div>
+            </div>
+            <div class="row noprint">
+              <button class="btn small " data-toggle="hujan_39">Tandai Selesai</button>
+              <button class="btn small ghost" data-jump-sched="hujan_39">Lihat di Jadwal</button>
+            </div>
+          </div>
+        </div>
+      
+        <div class="task-item  overdue">
+          <div class="task-head">
+            <div style="flex:1;min-width:200px">
+              <div class="task-title">43 HST • 19 Des <span class="badge danger">5 hari lalu</span></div>
+              
+              <div class="small" style="color:var(--ink);margin-top:3px"><strong>💨 Semprot:</strong> Abamectin 8–10 ml/tangki (hal. 58: 10–15 ml) + Propineb (Antracol) 2 sdm/tangki + Pupuk daun cair 50 ml/tangki. (Interval 4 hari; 3 hari saat hujan lebat).</div>
+            </div>
+            <div class="row noprint">
+              <button class="btn small " data-toggle="hujan_43">Tandai Selesai</button>
+              <button class="btn small ghost" data-jump-sched="hujan_43">Lihat di Jadwal</button>
+            </div>
+          </div>
+        </div>
+      
+        <div class="task-item  overdue">
+          <div class="task-head">
+            <div style="flex:1;min-width:200px">
+              <div class="task-title">47 HST • 23 Des <span class="badge danger">1 hari lalu</span></div>
+              
+              <div class="small" style="color:var(--ink);margin-top:3px"><strong>💨 Semprot:</strong> Abamectin 8–10 ml/tangki (hal. 58: 10–15 ml) + Propineb (Antracol) 2 sdm/tangki + Pupuk daun cair 50 ml/tangki. (Interval 4 hari; 3 hari saat hujan lebat).</div>
+            </div>
+            <div class="row noprint">
+              <button class="btn small " data-toggle="hujan_47">Tandai Selesai</button>
+              <button class="btn small ghost" data-jump-sched="hujan_47">Lihat di Jadwal</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      </div>
+
+      <div class="card">
+        <h2>Kegiatan Hari Ini &amp; Terdekat</h2>
+        <div id="dash-no-date" class="callout warn hidden">
+          Tanggal tanam belum diisi. Klik ikon <strong>⚙️</strong> di pojok kanan atas atau buka tab <strong>Data Tanaman Kebun 2.1</strong> untuk mulai menghitung HST otomatis.
+        </div>
+        <h3>📌 Tugas Hari Ini</h3>
+        <div id="dash-today-list"><div class="callout">Tidak ada jadwal pemupukan/penyemprotan tepat hari ini (48 HST).</div></div>
+
+        <h3 style="margin-top:16px">⏭️ Kegiatan Berikutnya Terdekat (Pemupukan &amp; Penyemprotan)</h3>
+        <div id="dash-next-list">
+        <div class="task-item  ">
+          <div class="task-head">
+            <div style="flex:1;min-width:200px">
+              <div class="task-title">50 HST • 26 Des <span class="badge veg">2 hari lagi</span></div>
+              <div class="small" style="color:var(--ink);margin-top:3px"><strong>🌱 Pupuk:</strong> Tabur NPK 15-10-20 (hijau, chelated TE) 1 sdm/lubang pupuk susulan.</div>
+              <div class="small" style="color:var(--ink);margin-top:3px"><strong>💨 Semprot:</strong> Mancozeb 3 sdm/tangki (hal. 58: 2 sdm) + Fungisida sistemik (Azoksistrobin 1 ml/L atau 10–15 ml/tangki / Metiltiofanat 2 sdm / Simoksanil 2 sdm) + Sipermetrin 15 ml/tangki (hal. 58: 15–20 ml) + Kalium cair 50 ml/tangki + Phosphate 3 sdm/tangki (hal. 38–39: 5 bahan dapat dilarutkan bersamaan dalam 1 tangki).</div>
+            </div>
+            <div class="row noprint">
+              <button class="btn small " data-toggle="hujan_50">Tandai Selesai</button>
+              <button class="btn small ghost" data-jump-sched="hujan_50">Lihat di Jadwal</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+        <h3 style="margin-top:16px">🛠️ Pengingat SOP Fisik Aktif</h3>
+        <div id="dash-phys-list"><div class="callout warn"><strong>48–55 HST (Hal. 24–26):</strong> Awal generatif — perempelan tunas air (sisakan 2–3 batang utama), buang daun tua bawah cabang Y, pasang tali kait antar ajir 2×, dan semprot protektif Mancozeb 3 sdm + Metalaksil 1 sdm/tangki (1×).</div></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: JADWAL 1–99 HST -->
+    <section id="tab-jadwal" class="tab-panel">
+      <div class="card noprint">
+        <div class="row" style="justify-content:space-between;margin-bottom:10px">
+          <div class="subtabs" style="margin:0">
+            <button class="subtab-btn" data-season="hujan">🌧️ Musim Hujan (1–99 HST)</button>
+            <button class="subtab-btn active" data-season="kemarau">☀️ Musim Kemarau (1–99 HST)</button>
+          </div>
+          <button class="btn small ghost" onclick="window.print()">🖨️ Cetak / Simpan PDF</button>
+        </div>
+        <div class="row" style="justify-content:space-between;gap:10px">
+          <div class="row" id="sched-filters">
+            <button class="pill-btn active" data-filter="all">Semua (1–99)</button>
+            <button class="pill-btn" data-filter="active">Ada Kegiatan</button>
+            <button class="pill-btn" data-filter="fert">Hanya Pemupukan</button>
+            <button class="pill-btn" data-filter="spray">Hanya Penyemprotan</button>
+            <button class="pill-btn" data-filter="undone">Belum Selesai</button>
+            <button class="pill-btn" data-filter="week">Minggu Ini</button>
+          </div>
+          <input type="search" id="sched-search" placeholder="Cari: KNO3, Mancozeb, ajir..." style="max-width:250px;min-height:36px;padding:6px 11px">
+        </div>
+        <div class="jump-bar">
+          <span class="small" style="font-weight:700;margin-right:4px">Loncat milestone:</span>
+          <div id="sched-jumps" style="display:flex;flex-wrap:wrap;gap:5px"><a class="jump-link" href="#row-kemarau-5" data-scroll="row-kemarau-5">5 HST</a><a class="jump-link" href="#row-kemarau-10" data-scroll="row-kemarau-10">10 HST</a><a class="jump-link" href="#row-kemarau-15" data-scroll="row-kemarau-15">15 HST</a><a class="jump-link" href="#row-kemarau-20" data-scroll="row-kemarau-20">20 HST</a><a class="jump-link" href="#row-kemarau-25" data-scroll="row-kemarau-25">25 HST</a><a class="jump-link" href="#row-kemarau-30" data-scroll="row-kemarau-30">30 HST</a><a class="jump-link" href="#row-kemarau-40" data-scroll="row-kemarau-40">40 HST</a><a class="jump-link" href="#row-kemarau-50" data-scroll="row-kemarau-50">50 HST</a><a class="jump-link" href="#row-kemarau-60" data-scroll="row-kemarau-60">60 HST</a><a class="jump-link" href="#row-kemarau-70" data-scroll="row-kemarau-70">70 HST</a><a class="jump-link" href="#row-kemarau-75" data-scroll="row-kemarau-75">75 HST</a><a class="jump-link" href="#row-kemarau-80" data-scroll="row-kemarau-80">80 HST</a><a class="jump-link" href="#row-kemarau-90" data-scroll="row-kemarau-90">90 HST</a><a class="jump-link" href="#row-kemarau-98" data-scroll="row-kemarau-98">98 HST</a></div>
+        </div>
+      </div>
+
+      <div id="sched-note" class="callout warn"><strong>Musim Kemarau (Hal. 20–21, 29–32, 59–61):</strong> Termasuk kocor 5, 10, 15 HST (hal. 59). Semprot generatif <strong>TANPA Azoksistrobin</strong> (hal. 61).</div>
+
+      <div class="table-wrap theme-dry" id="sched-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:54px;text-align:center">Selesai</th>
+              <th style="width:105px">HST &amp; Tanggal</th>
+              <th style="width:23%">Pemupukan (Dosis &amp; Komposisi)</th>
+              <th style="width:26%">Penyemprotan (Dosis &amp; Komposisi)</th>
+              <th style="width:18%">Kegiatan Fisik / Catatan</th>
+              <th style="width:74px">Hal. Buku</th>
+              <th style="width:142px">Kegiatan Berikutnya</th>
+            </tr>
+          </thead>
+          <tbody id="sched-tbody">
+          <tr id="row-kemarau-1" class=" " style="">
+            <td style="text-align:center"><input type="checkbox" data-cb="kemarau_1" aria-label="Selesai 1 HST"></td>
+            <td><strong>1 HST</strong><br><span class="small">07 Nov</span> <span class="badge veg">Veg</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td>Tidak ada penyemprotan (hal. 21). Pemasangan ajir di sela kocor.</td>
+            <td class="small">21</td>
+            <td><a class="jump-link fert" href="#row-kemarau-5" data-scroll="row-kemarau-5">Pupuk 5</a> <a class="jump-link spray" href="#row-kemarau-15" data-scroll="row-kemarau-15">Semprot 15</a></td>
+          </tr>
+        
+          <tr id="row-kemarau-2" class=" " style="">
+            <td style="text-align:center"><input type="checkbox" data-cb="kemarau_2" aria-label="Selesai 2 HST"></td>
+            <td><strong>2 HST</strong><br><span class="small">08 Nov</span> <span class="badge veg">Veg</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td>Tidak ada penyemprotan (hal. 21). Pemasangan ajir di sela kocor.</td>
+            <td class="small">21</td>
+            <td><a class="jump-link fert" href="#row-kemarau-5" data-scroll="row-kemarau-5">Pupuk 5</a> <a class="jump-link spray" href="#row-kemarau-15" data-scroll="row-kemarau-15">Semprot 15</a></td>
+          </tr>
+        
+          <tr id="row-kemarau-3" class=" " style="">
+            <td style="text-align:center"><input type="checkbox" data-cb="kemarau_3" aria-label="Selesai 3 HST"></td>
+            <td><strong>3 HST</strong><br><span class="small">09 Nov</span> <span class="badge veg">Veg</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td>Tidak ada penyemprotan (hal. 21). Pemasangan ajir di sela kocor.</td>
+            <td class="small">21</td>
+            <td><a class="jump-link fert" href="#row-kemarau-5" data-scroll="row-kemarau-5">Pupuk 5</a> <a class="jump-link spray" href="#row-kemarau-15" data-scroll="row-kemarau-15">Semprot 15</a></td>
+          </tr>
+        
+          <tr id="row-kemarau-4" class=" " style="">
+            <td style="text-align:center"><input type="checkbox" data-cb="kemarau_4" aria-label="Selesai 4 HST"></td>
+            <td><strong>4 HST</strong><br><span class="small">10 Nov</span> <span class="badge veg">Veg</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td>Tidak ada penyemprotan (hal. 21). Pemasangan ajir di sela kocor.</td>
+            <td class="small">21</td>
+            <td><a class="jump-link fert" href="#row-kemarau-5" data-scroll="row-kemarau-5">Pupuk 5</a> <a class="jump-link spray" href="#row-kemarau-15" data-scroll="row-kemarau-15">Semprot 15</a></td>
+          </tr>
+        
+          <tr id="row-kemarau-5" class=" " style="">
+            <td style="text-align:center"><input type="checkbox" data-cb="kemarau_5" aria-label="Selesai 5 HST"></td>
+            <td><strong>5 HST</strong><br><span class="small">11 Nov</span> <span class="badge veg">Veg</span></td>
+            <td>Kocor Phosphate kristal bebas klor 3 sdm + Asam amino 50 ml / 20 L air (100–150 ml/lubang) — sama dengan musim hujan.</td>
+            <td><span class="muted">—</span></td>
+            <td>Tidak ada penyemprotan (hal. 21). Pemasangan ajir di sela kocor.</td>
+            <td class="small">20–21, 59; 21</td>
+            <td><a class="jump-link fert" href="#row-kemarau-10" data-scroll="row-kemarau-10">Pupuk 10</a> <a class="jump-link spray" href="#row-kemarau-15" data-scroll="row-kemarau-15">Semprot 15</a></td>
+          </tr>
+        
+          <tr id="row-kemarau-6" class=" " style="">
+            <td style="text-align:center"><input type="checkbox" data-cb="kemarau_6" aria-label="Selesai 6 HST"></td>
+            <td><strong>6 HST</strong><br><span class="small">12 Nov</span> <span class="badge veg">Veg</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td>Tidak ada penyemprotan (hal. 21). Pemasangan ajir di sela kocor.</td>
+            <td class="small">21</td>
+            <td><a class="jump-link fert" href="#row-kemarau-10" data-scroll="row-kemarau-10">Pupuk 10</a> <a class="jump-link spray" href="#row-kemarau-15" data-scroll="row-kemarau-15">Semprot 15</a></td>
+          </tr>
+        
+          <tr id="row-kemarau-7" class=" " style="">
+            <td style="text-align:center"><input type="checkbox" data-cb="kemarau_7" aria-label="Selesai 7 HST"></td>
+            <td><strong>7 HST</strong><br><span class="small">13 Nov</span> <span class="badge veg">Veg</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td>Tidak ada penyemprotan (hal. 21). Pemasangan ajir di sela kocor.</td>
+            <td class="small">21</td>
+            <td><a class="jump-link fert" href="#row-kemarau-10" data-scroll="row-kemarau-10">Pupuk 10</a> <a class="jump-link spray" href="#row-kemarau-15" data-scroll="row-kemarau-15">Semprot 15</a></td>
+          </tr>
+        
+          <tr id="row-kemarau-8" class=" " style="">
+            <td style="text-align:center"><input type="checkbox" data-cb="kemarau_8" aria-label="Selesai 8 HST"></td>
+            <td><strong>8 HST</strong><br><span class="small">14 Nov</span> <span class="badge veg">Veg</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td>Tidak ada penyemprotan (hal. 21). Pemasangan ajir di sela kocor.</td>
+            <td class="small">21</td>
+            <td><a class="jump-link fert" href="#row-kemarau-10" data-scroll="row-kemarau-10">Pupuk 10</a> <a class="jump-link spray" href="#row-kemarau-15" data-scroll="row-kemarau-15">Semprot 15</a></td>
+          </tr>
+        
+          <tr id="row-kemarau-9" class=" " style="">
+            <td style="text-align:center"><input type="checkbox" data-cb="kemarau_9" aria-label="Selesai 9 HST"></td>
+            <td><strong>9 HST</strong><br><span class="small">15 Nov</span> <span class="badge veg">Veg</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td>Tidak ada penyemprotan (hal. 21). Pemasangan ajir di sela kocor.</td>
+            <td class="small">21</td>
+            <td><a class="jump-link fert" href="#row-kemarau-10" data-scroll="row-kemarau-10">Pupuk 10</a> <a class="jump-link spray" href="#row-kemarau-15" data-scroll="row-kemarau-15">Semprot 15</a></td>
+          </tr>
+        
+          <tr id="row-kemarau-10" class=" " style="">
+            <td style="text-align:center"><input type="checkbox" data-cb="kemarau_10" aria-label="Selesai 10 HST"></td>
+            <td><strong>10 HST</strong><br><span class="small">16 Nov</span> <span class="badge veg">Veg</span></td>
+            <td>Kocor Phosphate kristal bebas klor 3 sdm + Asam amino 50 ml / 20 L air (100–150 ml/lubang).</td>
+            <td><span class="muted">—</span></td>
+            <td>Tidak ada penyemprotan (hal. 21). Pemasangan ajir di sela kocor.</td>
+            <td class="small">20–21, 59; 21</td>
+            <td><a class="jump-link fert" href="#row-kemarau-15" data-scroll="row-kemarau-15">Pupuk 15</a> <a class="jump-link spray" href="#row-kemarau-15" data-scroll="row-kemarau-15">Semprot 15</a></td>
+          </tr>
+        
+          <tr id="row-kemarau-11" class=" " style="">
+            <td style="text-align:center"><input type="checkbox" data-cb="kemarau_11" aria-label="Selesai 11 HST"></td>
+            <td><strong>11 HST</strong><br><span class="small">17 Nov</span> <span class="badge veg">Veg</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td>Tidak ada penyemprotan (hal. 21). Pemasangan ajir di sela kocor.</td>
+            <td class="small">21</td>
+            <td><a class="jump-link fert" href="#row-kemarau-15" data-scroll="row-kemarau-15">Pupuk 15</a> <a class="jump-link spray" href="#row-kemarau-15" data-scroll="row-kemarau-15">Semprot 15</a></td>
+          </tr>
+        
+          <tr id="row-kemarau-12" class=" " style="">
+            <td style="text-align:center"><input type="checkbox" data-cb="kemarau_12" aria-label="Selesai 12 HST"></td>
+            <td><strong>12 HST</strong><br><span class="small">18 Nov</span> <span class="badge veg">Veg</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td>Tidak ada penyemprotan (hal. 21). Pemasangan ajir di sela kocor.</td>
+            <td class="small">21</td>
+            <td><a class="jump-link fert" href="#row-kemarau-15" data-scroll="row-kemarau-15">Pupuk 15</a> <a class="jump-link spray" href="#row-kemarau-15" data-scroll="row-kemarau-15">Semprot 15</a></td>
+          </tr>
+        
+          <tr id="row-kemarau-13" class=" " style="">
+            <td style="text-align:center"><input type="checkbox" data-cb="kemarau_13" aria-label="Selesai 13 HST"></td>
+            <td><strong>13 HST</strong><br><span class="small">19 Nov</span> <span class="badge veg">Veg</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td>Tidak ada penyemprotan (hal. 21). Pemasangan ajir di sela kocor.</td>
+            <td class="small">21</td>
+            <td><a class="jump-link fert" href="#row-kemarau-15" data-scroll="row-kemarau-15">Pupuk 15</a> <a class="jump-link spray" href="#row-kemarau-15" data-scroll="row-kemarau-15">Semprot 15</a></td>
+          </tr>
+        
+          <tr id="row-kemarau-14" class=" " style="">
+            <td style="text-align:center"><input type="checkbox" data-cb="kemarau_14" aria-label="Selesai 14 HST"></td>
+            <td><strong>14 HST</strong><br><span class="small">20 Nov</span> <span class="badge veg">Veg</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td>Tidak ada penyemprotan (hal. 21). Pemasangan ajir di sela kocor.</td>
+            <td class="small">21</td>
+            <td><a class="jump-link fert" href="#row-kemarau-15" data-scroll="row-kemarau-15">Pupuk 15</a> <a class="jump-link spray" href="#row-kemarau-15" data-scroll="row-kemarau-15">Semprot 15</a></td>
+          </tr>
+        
+          <tr id="row-kemarau-15" class="row-both " style="">
+            <td style="text-align:center"><input type="checkbox" data-cb="kemarau_15" aria-label="Selesai 15 HST"></td>
+            <td><strong>15 HST</strong><br><span class="small">21 Nov</span> <span class="badge veg">Veg</span></td>
+            <td>Kocor Phosphate kristal bebas klor 3 sdm + Asam amino 50 ml / 20 L air (100–150 ml/lubang).</td>
+            <td>Imidakloprid 10–15 ml/tangki + Propineb (Antracol) 2 sdm/tangki + Pupuk daun cair 50 ml/tangki.</td>
+            <td>Batas akhir tanpa semprot. Selesaikan pemasangan ajir.</td>
+            <td class="small">20–21, 59; 61; 21</td>
+            <td><a class="jump-link fert" href="#row-kemarau-20" data-scroll="row-kemarau-20">Pupuk 20</a> <a class="jump-link spray" href="#row-kemarau-19" data-scroll="row-kemarau-19">Semprot 19</a></td>
+          </tr>
+        
+          <tr id="row-kemarau-16" class="row-empty " style="">
+            <td style="text-align:center"><input type="checkbox" data-cb="kemarau_16" aria-label="Selesai 16 HST"></td>
+            <td><strong>16 HST</strong><br><span class="small">22 Nov</span> <span class="badge veg">Veg</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td class="small">—</td>
+            <td><a class="jump-link fert" href="#row-kemarau-20" data-scroll="row-kemarau-20">Pupuk 20</a> <a class="jump-link spray" href="#row-kemarau-19" data-scroll="row-kemarau-19">Semprot 19</a></td>
+          </tr>
+        
+          <tr id="row-kemarau-17" class="row-empty " style="">
+            <td style="text-align:center"><input type="checkbox" data-cb="kemarau_17" aria-label="Selesai 17 HST"></td>
+            <td><strong>17 HST</strong><br><span class="small">23 Nov</span> <span class="badge veg">Veg</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td class="small">—</td>
+            <td><a class="jump-link fert" href="#row-kemarau-20" data-scroll="row-kemarau-20">Pupuk 20</a> <a class="jump-link spray" href="#row-kemarau-19" data-scroll="row-kemarau-19">Semprot 19</a></td>
+          </tr>
+        
+          <tr id="row-kemarau-18" class="row-empty " style="">
+            <td style="text-align:center"><input type="checkbox" data-cb="kemarau_18" aria-label="Selesai 18 HST"></td>
+            <td><strong>18 HST</strong><br><span class="small">24 Nov</span> <span class="badge veg">Veg</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td class="small">—</td>
+            <td><a class="jump-link fert" href="#row-kemarau-20" data-scroll="row-kemarau-20">Pupuk 20</a> <a class="jump-link spray" href="#row-kemarau-19" data-scroll="row-kemarau-19">Semprot 19</a></td>
+          </tr>
+        
+          <tr id="row-kemarau-19" class=" " style="">
+            <td style="text-align:center"><input type="checkbox" data-cb="kemarau_19" aria-label="Selesai 19 HST"></td>
+            <td><strong>19 HST</strong><br><span class="small">25 Nov</span> <span class="badge veg">Veg</span></td>
+            <td><span class="muted">—</span></td>
+            <td>Imidakloprid 10–15 ml/tangki + Propineb (Antracol) 2 sdm/tangki + Pupuk daun cair 50 ml/tangki.</td>
+            <td><span class="muted">—</span></td>
+            <td class="small">61</td>
+            <td><a class="jump-link fert" href="#row-kemarau-20" data-scroll="row-kemarau-20">Pupuk 20</a> <a class="jump-link spray" href="#row-kemarau-23" data-scroll="row-kemarau-23">Semprot 23</a></td>
+          </tr>
+        
+          <tr id="row-kemarau-20" class=" " style="">
+            <td style="text-align:center"><input type="checkbox" data-cb="kemarau_20" aria-label="Selesai 20 HST"></td>
+            <td><strong>20 HST</strong><br><span class="small">26 Nov</span> <span class="badge veg">Veg</span></td>
+            <td>Kocor KNO3 merah 200 g + NPK 16-16-16 200 g + Asam humat 3 sdm / 20 L air (100–150 ml/tanaman).</td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td class="small">29, 59</td>
+            <td><a class="jump-link fert" href="#row-kemarau-30" data-scroll="row-kemarau-30">Pupuk 30</a> <a class="jump-link spray" href="#row-kemarau-23" data-scroll="row-kemarau-23">Semprot 23</a></td>
+          </tr>
+        
+          <tr id="row-kemarau-21" class="row-empty " style="">
+            <td style="text-align:center"><input type="checkbox" data-cb="kemarau_21" aria-label="Selesai 21 HST"></td>
+            <td><strong>21 HST</strong><br><span class="small">27 Nov</span> <span class="badge veg">Veg</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td class="small">—</td>
+            <td><a class="jump-link fert" href="#row-kemarau-30" data-scroll="row-kemarau-30">Pupuk 30</a> <a class="jump-link spray" href="#row-kemarau-23" data-scroll="row-kemarau-23">Semprot 23</a></td>
+          </tr>
+        
+          <tr id="row-kemarau-22" class="row-empty " style="">
+            <td style="text-align:center"><input type="checkbox" data-cb="kemarau_22" aria-label="Selesai 22 HST"></td>
+            <td><strong>22 HST</strong><br><span class="small">28 Nov</span> <span class="badge veg">Veg</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td class="small">—</td>
+            <td><a class="jump-link fert" href="#row-kemarau-30" data-scroll="row-kemarau-30">Pupuk 30</a> <a class="jump-link spray" href="#row-kemarau-23" data-scroll="row-kemarau-23">Semprot 23</a></td>
+          </tr>
+        
+          <tr id="row-kemarau-23" class=" " style="">
+            <td style="text-align:center"><input type="checkbox" data-cb="kemarau_23" aria-label="Selesai 23 HST"></td>
+            <td><strong>23 HST</strong><br><span class="small">29 Nov</span> <span class="badge veg">Veg</span></td>
+            <td><span class="muted">—</span></td>
+            <td>Imidakloprid 10–15 ml/tangki + Propineb (Antracol) 2 sdm/tangki + Pupuk daun cair 50 ml/tangki.</td>
+            <td><span class="muted">—</span></td>
+            <td class="small">61</td>
+            <td><a class="jump-link fert" href="#row-kemarau-30" data-scroll="row-kemarau-30">Pupuk 30</a> <a class="jump-link spray" href="#row-kemarau-27" data-scroll="row-kemarau-27">Semprot 27</a></td>
+          </tr>
+        
+          <tr id="row-kemarau-24" class="row-empty " style="">
+            <td style="text-align:center"><input type="checkbox" data-cb="kemarau_24" aria-label="Selesai 24 HST"></td>
+            <td><strong>24 HST</strong><br><span class="small">30 Nov</span> <span class="badge veg">Veg</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td class="small">—</td>
+            <td><a class="jump-link fert" href="#row-kemarau-30" data-scroll="row-kemarau-30">Pupuk 30</a> <a class="jump-link spray" href="#row-kemarau-27" data-scroll="row-kemarau-27">Semprot 27</a></td>
+          </tr>
+        
+          <tr id="row-kemarau-25" class="row-empty " style="">
+            <td style="text-align:center"><input type="checkbox" data-cb="kemarau_25" aria-label="Selesai 25 HST"></td>
+            <td><strong>25 HST</strong><br><span class="small">01 Des</span> <span class="badge veg">Veg</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td class="small">—</td>
+            <td><a class="jump-link fert" href="#row-kemarau-30" data-scroll="row-kemarau-30">Pupuk 30</a> <a class="jump-link spray" href="#row-kemarau-27" data-scroll="row-kemarau-27">Semprot 27</a></td>
+          </tr>
+        
+          <tr id="row-kemarau-26" class="row-empty " style="">
+            <td style="text-align:center"><input type="checkbox" data-cb="kemarau_26" aria-label="Selesai 26 HST"></td>
+            <td><strong>26 HST</strong><br><span class="small">02 Des</span> <span class="badge veg">Veg</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td class="small">—</td>
+            <td><a class="jump-link fert" href="#row-kemarau-30" data-scroll="row-kemarau-30">Pupuk 30</a> <a class="jump-link spray" href="#row-kemarau-27" data-scroll="row-kemarau-27">Semprot 27</a></td>
+          </tr>
+        
+          <tr id="row-kemarau-27" class=" " style="">
+            <td style="text-align:center"><input type="checkbox" data-cb="kemarau_27" aria-label="Selesai 27 HST"></td>
+            <td><strong>27 HST</strong><br><span class="small">03 Des</span> <span class="badge veg">Veg</span></td>
+            <td><span class="muted">—</span></td>
+            <td>Imidakloprid 10–15 ml/tangki + Propineb (Antracol) 2 sdm/tangki + Pupuk daun cair 50 ml/tangki.</td>
+            <td><span class="muted">—</span></td>
+            <td class="small">61</td>
+            <td><a class="jump-link fert" href="#row-kemarau-30" data-scroll="row-kemarau-30">Pupuk 30</a> <a class="jump-link spray" href="#row-kemarau-31" data-scroll="row-kemarau-31">Semprot 31</a></td>
+          </tr>
+        
+          <tr id="row-kemarau-28" class="row-empty " style="">
+            <td style="text-align:center"><input type="checkbox" data-cb="kemarau_28" aria-label="Selesai 28 HST"></td>
+            <td><strong>28 HST</strong><br><span class="small">04 Des</span> <span class="badge veg">Veg</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td class="small">—</td>
+            <td><a class="jump-link fert" href="#row-kemarau-30" data-scroll="row-kemarau-30">Pupuk 30</a> <a class="jump-link spray" href="#row-kemarau-31" data-scroll="row-kemarau-31">Semprot 31</a></td>
+          </tr>
+        
+          <tr id="row-kemarau-29" class="row-empty " style="">
+            <td style="text-align:center"><input type="checkbox" data-cb="kemarau_29" aria-label="Selesai 29 HST"></td>
+            <td><strong>29 HST</strong><br><span class="small">05 Des</span> <span class="badge veg">Veg</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td class="small">—</td>
+            <td><a class="jump-link fert" href="#row-kemarau-30" data-scroll="row-kemarau-30">Pupuk 30</a> <a class="jump-link spray" href="#row-kemarau-31" data-scroll="row-kemarau-31">Semprot 31</a></td>
+          </tr>
+        
+          <tr id="row-kemarau-30" class=" " style="">
+            <td style="text-align:center"><input type="checkbox" data-cb="kemarau_30" aria-label="Selesai 30 HST"></td>
+            <td><strong>30 HST</strong><br><span class="small">06 Des</span> <span class="badge veg">Veg</span></td>
+            <td>Kocor Kalsium 3 sdm + Magnesium 3 sdm + Boron 3 sdm / 20 L air (100–200 ml/tanaman).</td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td class="small">30, 59</td>
+            <td><a class="jump-link fert" href="#row-kemarau-40" data-scroll="row-kemarau-40">Pupuk 40</a> <a class="jump-link spray" href="#row-kemarau-31" data-scroll="row-kemarau-31">Semprot 31</a></td>
+          </tr>
+        
+          <tr id="row-kemarau-31" class=" " style="">
+            <td style="text-align:center"><input type="checkbox" data-cb="kemarau_31" aria-label="Selesai 31 HST"></td>
+            <td><strong>31 HST</strong><br><span class="small">07 Des</span> <span class="badge veg">Veg</span></td>
+            <td><span class="muted">—</span></td>
+            <td>Imidakloprid 10–15 ml/tangki + Propineb (Antracol) 2 sdm/tangki + Pupuk daun cair 50 ml/tangki.</td>
+            <td><span class="muted">—</span></td>
+            <td class="small">61</td>
+            <td><a class="jump-link fert" href="#row-kemarau-40" data-scroll="row-kemarau-40">Pupuk 40</a> <a class="jump-link spray" href="#row-kemarau-35" data-scroll="row-kemarau-35">Semprot 35</a></td>
+          </tr>
+        
+          <tr id="row-kemarau-32" class="row-empty " style="">
+            <td style="text-align:center"><input type="checkbox" data-cb="kemarau_32" aria-label="Selesai 32 HST"></td>
+            <td><strong>32 HST</strong><br><span class="small">08 Des</span> <span class="badge veg">Veg</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td class="small">—</td>
+            <td><a class="jump-link fert" href="#row-kemarau-40" data-scroll="row-kemarau-40">Pupuk 40</a> <a class="jump-link spray" href="#row-kemarau-35" data-scroll="row-kemarau-35">Semprot 35</a></td>
+          </tr>
+        
+          <tr id="row-kemarau-33" class="row-empty " style="">
+            <td style="text-align:center"><input type="checkbox" data-cb="kemarau_33" aria-label="Selesai 33 HST"></td>
+            <td><strong>33 HST</strong><br><span class="small">09 Des</span> <span class="badge veg">Veg</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td class="small">—</td>
+            <td><a class="jump-link fert" href="#row-kemarau-40" data-scroll="row-kemarau-40">Pupuk 40</a> <a class="jump-link spray" href="#row-kemarau-35" data-scroll="row-kemarau-35">Semprot 35</a></td>
+          </tr>
+        
+          <tr id="row-kemarau-34" class="row-empty " style="">
+            <td style="text-align:center"><input type="checkbox" data-cb="kemarau_34" aria-label="Selesai 34 HST"></td>
+            <td><strong>34 HST</strong><br><span class="small">10 Des</span> <span class="badge veg">Veg</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td class="small">—</td>
+            <td><a class="jump-link fert" href="#row-kemarau-40" data-scroll="row-kemarau-40">Pupuk 40</a> <a class="jump-link spray" href="#row-kemarau-35" data-scroll="row-kemarau-35">Semprot 35</a></td>
+          </tr>
+        
+          <tr id="row-kemarau-35" class=" " style="">
+            <td style="text-align:center"><input type="checkbox" data-cb="kemarau_35" aria-label="Selesai 35 HST"></td>
+            <td><strong>35 HST</strong><br><span class="small">11 Des</span> <span class="badge veg">Veg</span></td>
+            <td><span class="muted">—</span></td>
+            <td>Imidakloprid 10–15 ml/tangki + Propineb (Antracol) 2 sdm/tangki + Pupuk daun cair 50 ml/tangki.</td>
+            <td><span class="muted">—</span></td>
+            <td class="small">61</td>
+            <td><a class="jump-link fert" href="#row-kemarau-40" data-scroll="row-kemarau-40">Pupuk 40</a> <a class="jump-link spray" href="#row-kemarau-39" data-scroll="row-kemarau-39">Semprot 39</a></td>
+          </tr>
+        
+          <tr id="row-kemarau-36" class="row-empty " style="">
+            <td style="text-align:center"><input type="checkbox" data-cb="kemarau_36" aria-label="Selesai 36 HST"></td>
+            <td><strong>36 HST</strong><br><span class="small">12 Des</span> <span class="badge veg">Veg</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td class="small">—</td>
+            <td><a class="jump-link fert" href="#row-kemarau-40" data-scroll="row-kemarau-40">Pupuk 40</a> <a class="jump-link spray" href="#row-kemarau-39" data-scroll="row-kemarau-39">Semprot 39</a></td>
+          </tr>
+        
+          <tr id="row-kemarau-37" class="row-empty " style="">
+            <td style="text-align:center"><input type="checkbox" data-cb="kemarau_37" aria-label="Selesai 37 HST"></td>
+            <td><strong>37 HST</strong><br><span class="small">13 Des</span> <span class="badge veg">Veg</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td class="small">—</td>
+            <td><a class="jump-link fert" href="#row-kemarau-40" data-scroll="row-kemarau-40">Pupuk 40</a> <a class="jump-link spray" href="#row-kemarau-39" data-scroll="row-kemarau-39">Semprot 39</a></td>
+          </tr>
+        
+          <tr id="row-kemarau-38" class="row-empty " style="">
+            <td style="text-align:center"><input type="checkbox" data-cb="kemarau_38" aria-label="Selesai 38 HST"></td>
+            <td><strong>38 HST</strong><br><span class="small">14 Des</span> <span class="badge veg">Veg</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td class="small">—</td>
+            <td><a class="jump-link fert" href="#row-kemarau-40" data-scroll="row-kemarau-40">Pupuk 40</a> <a class="jump-link spray" href="#row-kemarau-39" data-scroll="row-kemarau-39">Semprot 39</a></td>
+          </tr>
+        
+          <tr id="row-kemarau-39" class=" " style="">
+            <td style="text-align:center"><input type="checkbox" data-cb="kemarau_39" aria-label="Selesai 39 HST"></td>
+            <td><strong>39 HST</strong><br><span class="small">15 Des</span> <span class="badge veg">Veg</span></td>
+            <td><span class="muted">—</span></td>
+            <td>Imidakloprid 10–15 ml/tangki + Propineb (Antracol) 2 sdm/tangki + Pupuk daun cair 50 ml/tangki.</td>
+            <td><span class="muted">—</span></td>
+            <td class="small">61</td>
+            <td><a class="jump-link fert" href="#row-kemarau-40" data-scroll="row-kemarau-40">Pupuk 40</a> <a class="jump-link spray" href="#row-kemarau-43" data-scroll="row-kemarau-43">Semprot 43</a></td>
+          </tr>
+        
+          <tr id="row-kemarau-40" class=" " style="">
+            <td style="text-align:center"><input type="checkbox" data-cb="kemarau_40" aria-label="Selesai 40 HST"></td>
+            <td><strong>40 HST</strong><br><span class="small">16 Des</span> <span class="badge veg">Veg</span></td>
+            <td>Kocor NPK 16-16-16 1 gelas + KNO Nitrat 3 sdm + MKP 3 sdm / 20 L air (100–200 ml/tanaman).</td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td class="small">30, 59</td>
+            <td><a class="jump-link fert" href="#row-kemarau-50" data-scroll="row-kemarau-50">Pupuk 50</a> <a class="jump-link spray" href="#row-kemarau-43" data-scroll="row-kemarau-43">Semprot 43</a></td>
+          </tr>
+        
+          <tr id="row-kemarau-41" class="row-empty " style="">
+            <td style="text-align:center"><input type="checkbox" data-cb="kemarau_41" aria-label="Selesai 41 HST"></td>
+            <td><strong>41 HST</strong><br><span class="small">17 Des</span> <span class="badge veg">Veg</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td class="small">—</td>
+            <td><a class="jump-link fert" href="#row-kemarau-50" data-scroll="row-kemarau-50">Pupuk 50</a> <a class="jump-link spray" href="#row-kemarau-43" data-scroll="row-kemarau-43">Semprot 43</a></td>
+          </tr>
+        
+          <tr id="row-kemarau-42" class="row-empty " style="">
+            <td style="text-align:center"><input type="checkbox" data-cb="kemarau_42" aria-label="Selesai 42 HST"></td>
+            <td><strong>42 HST</strong><br><span class="small">18 Des</span> <span class="badge veg">Veg</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td class="small">—</td>
+            <td><a class="jump-link fert" href="#row-kemarau-50" data-scroll="row-kemarau-50">Pupuk 50</a> <a class="jump-link spray" href="#row-kemarau-43" data-scroll="row-kemarau-43">Semprot 43</a></td>
+          </tr>
+        
+          <tr id="row-kemarau-43" class=" " style="">
+            <td style="text-align:center"><input type="checkbox" data-cb="kemarau_43" aria-label="Selesai 43 HST"></td>
+            <td><strong>43 HST</strong><br><span class="small">19 Des</span> <span class="badge veg">Veg</span></td>
+            <td><span class="muted">—</span></td>
+            <td>Imidakloprid 10–15 ml/tangki + Propineb (Antracol) 2 sdm/tangki + Pupuk daun cair 50 ml/tangki.</td>
+            <td><span class="muted">—</span></td>
+            <td class="small">61</td>
+            <td><a class="jump-link fert" href="#row-kemarau-50" data-scroll="row-kemarau-50">Pupuk 50</a> <a class="jump-link spray" href="#row-kemarau-47" data-scroll="row-kemarau-47">Semprot 47</a></td>
+          </tr>
+        
+          <tr id="row-kemarau-44" class="row-empty " style="">
+            <td style="text-align:center"><input type="checkbox" data-cb="kemarau_44" aria-label="Selesai 44 HST"></td>
+            <td><strong>44 HST</strong><br><span class="small">20 Des</span> <span class="badge veg">Veg</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td class="small">—</td>
+            <td><a class="jump-link fert" href="#row-kemarau-50" data-scroll="row-kemarau-50">Pupuk 50</a> <a class="jump-link spray" href="#row-kemarau-47" data-scroll="row-kemarau-47">Semprot 47</a></td>
+          </tr>
+        
+          <tr id="row-kemarau-45" class="row-empty " style="">
+            <td style="text-align:center"><input type="checkbox" data-cb="kemarau_45" aria-label="Selesai 45 HST"></td>
+            <td><strong>45 HST</strong><br><span class="small">21 Des</span> <span class="badge veg">Veg</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td class="small">—</td>
+            <td><a class="jump-link fert" href="#row-kemarau-50" data-scroll="row-kemarau-50">Pupuk 50</a> <a class="jump-link spray" href="#row-kemarau-47" data-scroll="row-kemarau-47">Semprot 47</a></td>
+          </tr>
+        
+          <tr id="row-kemarau-46" class="row-empty " style="">
+            <td style="text-align:center"><input type="checkbox" data-cb="kemarau_46" aria-label="Selesai 46 HST"></td>
+            <td><strong>46 HST</strong><br><span class="small">22 Des</span> <span class="badge veg">Veg</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td class="small">—</td>
+            <td><a class="jump-link fert" href="#row-kemarau-50" data-scroll="row-kemarau-50">Pupuk 50</a> <a class="jump-link spray" href="#row-kemarau-47" data-scroll="row-kemarau-47">Semprot 47</a></td>
+          </tr>
+        
+          <tr id="row-kemarau-47" class=" " style="">
+            <td style="text-align:center"><input type="checkbox" data-cb="kemarau_47" aria-label="Selesai 47 HST"></td>
+            <td><strong>47 HST</strong><br><span class="small">23 Des</span> <span class="badge veg">Veg</span></td>
+            <td><span class="muted">—</span></td>
+            <td>Imidakloprid 10–15 ml/tangki + Propineb (Antracol) 2 sdm/tangki + Pupuk daun cair 50 ml/tangki.</td>
+            <td><span class="muted">—</span></td>
+            <td class="small">61</td>
+            <td><a class="jump-link fert" href="#row-kemarau-50" data-scroll="row-kemarau-50">Pupuk 50</a> <a class="jump-link spray" href="#row-kemarau-50" data-scroll="row-kemarau-50">Semprot 50</a></td>
+          </tr>
+        
+          <tr id="row-kemarau-48" class="row-empty " style="">
+            <td style="text-align:center"><input type="checkbox" data-cb="kemarau_48" aria-label="Selesai 48 HST"></td>
+            <td><strong>48 HST</strong><br><span class="small">24 Des</span> <span class="badge veg">Veg</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td class="small">—</td>
+            <td><a class="jump-link fert" href="#row-kemarau-50" data-scroll="row-kemarau-50">Pupuk 50</a> <a class="jump-link spray" href="#row-kemarau-50" data-scroll="row-kemarau-50">Semprot 50</a></td>
+          </tr>
+        
+          <tr id="row-kemarau-49" class="row-empty " style="">
+            <td style="text-align:center"><input type="checkbox" data-cb="kemarau_49" aria-label="Selesai 49 HST"></td>
+            <td><strong>49 HST</strong><br><span class="small">25 Des</span> <span class="badge veg">Veg</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td class="small">—</td>
+            <td><a class="jump-link fert" href="#row-kemarau-50" data-scroll="row-kemarau-50">Pupuk 50</a> <a class="jump-link spray" href="#row-kemarau-50" data-scroll="row-kemarau-50">Semprot 50</a></td>
+          </tr>
+        
+          <tr id="row-kemarau-50" class="row-both " style="">
+            <td style="text-align:center"><input type="checkbox" data-cb="kemarau_50" aria-label="Selesai 50 HST"></td>
+            <td><strong>50 HST</strong><br><span class="small">26 Des</span> <span class="badge gen">Gen</span></td>
+            <td>Kocor KCL 1 gelas + Kalsium 3 sdm + KNO Nitrat 3 sdm / 20 L air (100–200 ml/tanaman).</td>
+            <td>Mancozeb 2 sdm/tangki + Sipermetrin 15–20 ml/tangki + Kalium cair 50 ml/tangki + Phosphate 3 sdm/tangki — TANPA Azoksistrobin (hanya untuk musim penghujan).</td>
+            <td>Perempelan tunas air &amp; daun tua bawah cabang Y jika lebat + pasang tali kait antar ajir.</td>
+            <td class="small">30, 60; 61; 24, 26</td>
+            <td><a class="jump-link fert" href="#row-kemarau-60" data-scroll="row-kemarau-60">Pupuk 60</a> <a class="jump-link spray" href="#row-kemarau-54" data-scroll="row-kemarau-54">Semprot 54</a></td>
+          </tr>
+        
+          <tr id="row-kemarau-51" class="row-empty " style="">
+            <td style="text-align:center"><input type="checkbox" data-cb="kemarau_51" aria-label="Selesai 51 HST"></td>
+            <td><strong>51 HST</strong><br><span class="small">27 Des</span> <span class="badge gen">Gen</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td class="small">—</td>
+            <td><a class="jump-link fert" href="#row-kemarau-60" data-scroll="row-kemarau-60">Pupuk 60</a> <a class="jump-link spray" href="#row-kemarau-54" data-scroll="row-kemarau-54">Semprot 54</a></td>
+          </tr>
+        
+          <tr id="row-kemarau-52" class="row-empty " style="">
+            <td style="text-align:center"><input type="checkbox" data-cb="kemarau_52" aria-label="Selesai 52 HST"></td>
+            <td><strong>52 HST</strong><br><span class="small">28 Des</span> <span class="badge gen">Gen</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td class="small">—</td>
+            <td><a class="jump-link fert" href="#row-kemarau-60" data-scroll="row-kemarau-60">Pupuk 60</a> <a class="jump-link spray" href="#row-kemarau-54" data-scroll="row-kemarau-54">Semprot 54</a></td>
+          </tr>
+        
+          <tr id="row-kemarau-53" class="row-empty " style="">
+            <td style="text-align:center"><input type="checkbox" data-cb="kemarau_53" aria-label="Selesai 53 HST"></td>
+            <td><strong>53 HST</strong><br><span class="small">29 Des</span> <span class="badge gen">Gen</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td class="small">—</td>
+            <td><a class="jump-link fert" href="#row-kemarau-60" data-scroll="row-kemarau-60">Pupuk 60</a> <a class="jump-link spray" href="#row-kemarau-54" data-scroll="row-kemarau-54">Semprot 54</a></td>
+          </tr>
+        
+          <tr id="row-kemarau-54" class=" " style="">
+            <td style="text-align:center"><input type="checkbox" data-cb="kemarau_54" aria-label="Selesai 54 HST"></td>
+            <td><strong>54 HST</strong><br><span class="small">30 Des</span> <span class="badge gen">Gen</span></td>
+            <td><span class="muted">—</span></td>
+            <td>Mancozeb 2 sdm/tangki + Sipermetrin 15–20 ml/tangki + Kalium cair 50 ml/tangki + Phosphate 3 sdm/tangki — TANPA Azoksistrobin (hanya untuk musim penghujan).</td>
+            <td><span class="muted">—</span></td>
+            <td class="small">61</td>
+            <td><a class="jump-link fert" href="#row-kemarau-60" data-scroll="row-kemarau-60">Pupuk 60</a> <a class="jump-link spray" href="#row-kemarau-58" data-scroll="row-kemarau-58">Semprot 58</a></td>
+          </tr>
+        
+          <tr id="row-kemarau-55" class="row-empty " style="">
+            <td style="text-align:center"><input type="checkbox" data-cb="kemarau_55" aria-label="Selesai 55 HST"></td>
+            <td><strong>55 HST</strong><br><span class="small">31 Des</span> <span class="badge gen">Gen</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td class="small">—</td>
+            <td><a class="jump-link fert" href="#row-kemarau-60" data-scroll="row-kemarau-60">Pupuk 60</a> <a class="jump-link spray" href="#row-kemarau-58" data-scroll="row-kemarau-58">Semprot 58</a></td>
+          </tr>
+        
+          <tr id="row-kemarau-56" class="row-empty " style="">
+            <td style="text-align:center"><input type="checkbox" data-cb="kemarau_56" aria-label="Selesai 56 HST"></td>
+            <td><strong>56 HST</strong><br><span class="small">01 Jan</span> <span class="badge gen">Gen</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td class="small">—</td>
+            <td><a class="jump-link fert" href="#row-kemarau-60" data-scroll="row-kemarau-60">Pupuk 60</a> <a class="jump-link spray" href="#row-kemarau-58" data-scroll="row-kemarau-58">Semprot 58</a></td>
+          </tr>
+        
+          <tr id="row-kemarau-57" class="row-empty " style="">
+            <td style="text-align:center"><input type="checkbox" data-cb="kemarau_57" aria-label="Selesai 57 HST"></td>
+            <td><strong>57 HST</strong><br><span class="small">02 Jan</span> <span class="badge gen">Gen</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td class="small">—</td>
+            <td><a class="jump-link fert" href="#row-kemarau-60" data-scroll="row-kemarau-60">Pupuk 60</a> <a class="jump-link spray" href="#row-kemarau-58" data-scroll="row-kemarau-58">Semprot 58</a></td>
+          </tr>
+        
+          <tr id="row-kemarau-58" class=" " style="">
+            <td style="text-align:center"><input type="checkbox" data-cb="kemarau_58" aria-label="Selesai 58 HST"></td>
+            <td><strong>58 HST</strong><br><span class="small">03 Jan</span> <span class="badge gen">Gen</span></td>
+            <td><span class="muted">—</span></td>
+            <td>Mancozeb 2 sdm/tangki + Sipermetrin 15–20 ml/tangki + Kalium cair 50 ml/tangki + Phosphate 3 sdm/tangki — TANPA Azoksistrobin (hanya untuk musim penghujan).</td>
+            <td><span class="muted">—</span></td>
+            <td class="small">61</td>
+            <td><a class="jump-link fert" href="#row-kemarau-60" data-scroll="row-kemarau-60">Pupuk 60</a> <a class="jump-link spray" href="#row-kemarau-62" data-scroll="row-kemarau-62">Semprot 62</a></td>
+          </tr>
+        
+          <tr id="row-kemarau-59" class="row-empty " style="">
+            <td style="text-align:center"><input type="checkbox" data-cb="kemarau_59" aria-label="Selesai 59 HST"></td>
+            <td><strong>59 HST</strong><br><span class="small">04 Jan</span> <span class="badge gen">Gen</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td class="small">—</td>
+            <td><a class="jump-link fert" href="#row-kemarau-60" data-scroll="row-kemarau-60">Pupuk 60</a> <a class="jump-link spray" href="#row-kemarau-62" data-scroll="row-kemarau-62">Semprot 62</a></td>
+          </tr>
+        
+          <tr id="row-kemarau-60" class=" " style="">
+            <td style="text-align:center"><input type="checkbox" data-cb="kemarau_60" aria-label="Selesai 60 HST"></td>
+            <td><strong>60 HST</strong><br><span class="small">05 Jan</span> <span class="badge gen">Gen</span></td>
+            <td>Kocor Decomposer 50 ml + EM4 50 ml + Tetes tebu/Molase 200 ml / 20 L air (100–200 ml/tanaman).</td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td class="small">31, 60</td>
+            <td><a class="jump-link fert" href="#row-kemarau-70" data-scroll="row-kemarau-70">Pupuk 70</a> <a class="jump-link spray" href="#row-kemarau-62" data-scroll="row-kemarau-62">Semprot 62</a></td>
+          </tr>
+        
+          <tr id="row-kemarau-61" class="row-empty " style="">
+            <td style="text-align:center"><input type="checkbox" data-cb="kemarau_61" aria-label="Selesai 61 HST"></td>
+            <td><strong>61 HST</strong><br><span class="small">06 Jan</span> <span class="badge gen">Gen</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td class="small">—</td>
+            <td><a class="jump-link fert" href="#row-kemarau-70" data-scroll="row-kemarau-70">Pupuk 70</a> <a class="jump-link spray" href="#row-kemarau-62" data-scroll="row-kemarau-62">Semprot 62</a></td>
+          </tr>
+        
+          <tr id="row-kemarau-62" class=" " style="">
+            <td style="text-align:center"><input type="checkbox" data-cb="kemarau_62" aria-label="Selesai 62 HST"></td>
+            <td><strong>62 HST</strong><br><span class="small">07 Jan</span> <span class="badge gen">Gen</span></td>
+            <td><span class="muted">—</span></td>
+            <td>Mancozeb 2 sdm/tangki + Sipermetrin 15–20 ml/tangki + Kalium cair 50 ml/tangki + Phosphate 3 sdm/tangki — TANPA Azoksistrobin (hanya untuk musim penghujan).</td>
+            <td><span class="muted">—</span></td>
+            <td class="small">61</td>
+            <td><a class="jump-link fert" href="#row-kemarau-70" data-scroll="row-kemarau-70">Pupuk 70</a> <a class="jump-link spray" href="#row-kemarau-66" data-scroll="row-kemarau-66">Semprot 66</a></td>
+          </tr>
+        
+          <tr id="row-kemarau-63" class="row-empty " style="">
+            <td style="text-align:center"><input type="checkbox" data-cb="kemarau_63" aria-label="Selesai 63 HST"></td>
+            <td><strong>63 HST</strong><br><span class="small">08 Jan</span> <span class="badge gen">Gen</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td class="small">—</td>
+            <td><a class="jump-link fert" href="#row-kemarau-70" data-scroll="row-kemarau-70">Pupuk 70</a> <a class="jump-link spray" href="#row-kemarau-66" data-scroll="row-kemarau-66">Semprot 66</a></td>
+          </tr>
+        
+          <tr id="row-kemarau-64" class="row-empty " style="">
+            <td style="text-align:center"><input type="checkbox" data-cb="kemarau_64" aria-label="Selesai 64 HST"></td>
+            <td><strong>64 HST</strong><br><span class="small">09 Jan</span> <span class="badge gen">Gen</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td class="small">—</td>
+            <td><a class="jump-link fert" href="#row-kemarau-70" data-scroll="row-kemarau-70">Pupuk 70</a> <a class="jump-link spray" href="#row-kemarau-66" data-scroll="row-kemarau-66">Semprot 66</a></td>
+          </tr>
+        
+          <tr id="row-kemarau-65" class="row-empty " style="">
+            <td style="text-align:center"><input type="checkbox" data-cb="kemarau_65" aria-label="Selesai 65 HST"></td>
+            <td><strong>65 HST</strong><br><span class="small">10 Jan</span> <span class="badge gen">Gen</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td class="small">—</td>
+            <td><a class="jump-link fert" href="#row-kemarau-70" data-scroll="row-kemarau-70">Pupuk 70</a> <a class="jump-link spray" href="#row-kemarau-66" data-scroll="row-kemarau-66">Semprot 66</a></td>
+          </tr>
+        
+          <tr id="row-kemarau-66" class=" " style="">
+            <td style="text-align:center"><input type="checkbox" data-cb="kemarau_66" aria-label="Selesai 66 HST"></td>
+            <td><strong>66 HST</strong><br><span class="small">11 Jan</span> <span class="badge gen">Gen</span></td>
+            <td><span class="muted">—</span></td>
+            <td>Mancozeb 2 sdm/tangki + Sipermetrin 15–20 ml/tangki + Kalium cair 50 ml/tangki + Phosphate 3 sdm/tangki — TANPA Azoksistrobin (hanya untuk musim penghujan).</td>
+            <td><span class="muted">—</span></td>
+            <td class="small">61</td>
+            <td><a class="jump-link fert" href="#row-kemarau-70" data-scroll="row-kemarau-70">Pupuk 70</a> <a class="jump-link spray" href="#row-kemarau-70" data-scroll="row-kemarau-70">Semprot 70</a></td>
+          </tr>
+        
+          <tr id="row-kemarau-67" class="row-empty " style="">
+            <td style="text-align:center"><input type="checkbox" data-cb="kemarau_67" aria-label="Selesai 67 HST"></td>
+            <td><strong>67 HST</strong><br><span class="small">12 Jan</span> <span class="badge gen">Gen</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td class="small">—</td>
+            <td><a class="jump-link fert" href="#row-kemarau-70" data-scroll="row-kemarau-70">Pupuk 70</a> <a class="jump-link spray" href="#row-kemarau-70" data-scroll="row-kemarau-70">Semprot 70</a></td>
+          </tr>
+        
+          <tr id="row-kemarau-68" class="row-empty " style="">
+            <td style="text-align:center"><input type="checkbox" data-cb="kemarau_68" aria-label="Selesai 68 HST"></td>
+            <td><strong>68 HST</strong><br><span class="small">13 Jan</span> <span class="badge gen">Gen</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td class="small">—</td>
+            <td><a class="jump-link fert" href="#row-kemarau-70" data-scroll="row-kemarau-70">Pupuk 70</a> <a class="jump-link spray" href="#row-kemarau-70" data-scroll="row-kemarau-70">Semprot 70</a></td>
+          </tr>
+        
+          <tr id="row-kemarau-69" class="row-empty " style="">
+            <td style="text-align:center"><input type="checkbox" data-cb="kemarau_69" aria-label="Selesai 69 HST"></td>
+            <td><strong>69 HST</strong><br><span class="small">14 Jan</span> <span class="badge gen">Gen</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td class="small">—</td>
+            <td><a class="jump-link fert" href="#row-kemarau-70" data-scroll="row-kemarau-70">Pupuk 70</a> <a class="jump-link spray" href="#row-kemarau-70" data-scroll="row-kemarau-70">Semprot 70</a></td>
+          </tr>
+        
+          <tr id="row-kemarau-70" class="row-both " style="">
+            <td style="text-align:center"><input type="checkbox" data-cb="kemarau_70" aria-label="Selesai 70 HST"></td>
+            <td><strong>70 HST</strong><br><span class="small">15 Jan</span> <span class="badge gen">Gen</span></td>
+            <td>Kocor NPK Grower 2 gelas + Phosphate 3 sdm + Boron 3 sdm + Asam humat 3 sdm / 20 L air (100–200 ml/tanaman).</td>
+            <td>Mancozeb 2 sdm/tangki + Sipermetrin 15–20 ml/tangki + Kalium cair 50 ml/tangki + Phosphate 3 sdm/tangki — TANPA Azoksistrobin (hanya untuk musim penghujan).</td>
+            <td><span class="muted">—</span></td>
+            <td class="small">31, 60; 61</td>
+            <td><a class="jump-link fert" href="#row-kemarau-80" data-scroll="row-kemarau-80">Pupuk 80</a> <a class="jump-link spray" href="#row-kemarau-74" data-scroll="row-kemarau-74">Semprot 74</a></td>
+          </tr>
+        
+          <tr id="row-kemarau-71" class="row-empty " style="">
+            <td style="text-align:center"><input type="checkbox" data-cb="kemarau_71" aria-label="Selesai 71 HST"></td>
+            <td><strong>71 HST</strong><br><span class="small">16 Jan</span> <span class="badge gen">Gen</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td class="small">—</td>
+            <td><a class="jump-link fert" href="#row-kemarau-80" data-scroll="row-kemarau-80">Pupuk 80</a> <a class="jump-link spray" href="#row-kemarau-74" data-scroll="row-kemarau-74">Semprot 74</a></td>
+          </tr>
+        
+          <tr id="row-kemarau-72" class="row-empty " style="">
+            <td style="text-align:center"><input type="checkbox" data-cb="kemarau_72" aria-label="Selesai 72 HST"></td>
+            <td><strong>72 HST</strong><br><span class="small">17 Jan</span> <span class="badge gen">Gen</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td class="small">—</td>
+            <td><a class="jump-link fert" href="#row-kemarau-80" data-scroll="row-kemarau-80">Pupuk 80</a> <a class="jump-link spray" href="#row-kemarau-74" data-scroll="row-kemarau-74">Semprot 74</a></td>
+          </tr>
+        
+          <tr id="row-kemarau-73" class="row-empty " style="">
+            <td style="text-align:center"><input type="checkbox" data-cb="kemarau_73" aria-label="Selesai 73 HST"></td>
+            <td><strong>73 HST</strong><br><span class="small">18 Jan</span> <span class="badge gen">Gen</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td class="small">—</td>
+            <td><a class="jump-link fert" href="#row-kemarau-80" data-scroll="row-kemarau-80">Pupuk 80</a> <a class="jump-link spray" href="#row-kemarau-74" data-scroll="row-kemarau-74">Semprot 74</a></td>
+          </tr>
+        
+          <tr id="row-kemarau-74" class=" " style="">
+            <td style="text-align:center"><input type="checkbox" data-cb="kemarau_74" aria-label="Selesai 74 HST"></td>
+            <td><strong>74 HST</strong><br><span class="small">19 Jan</span> <span class="badge gen">Gen</span></td>
+            <td><span class="muted">—</span></td>
+            <td>Mancozeb 2 sdm/tangki + Sipermetrin 15–20 ml/tangki + Kalium cair 50 ml/tangki + Phosphate 3 sdm/tangki — TANPA Azoksistrobin (hanya untuk musim penghujan).</td>
+            <td><span class="muted">—</span></td>
+            <td class="small">61</td>
+            <td><a class="jump-link fert" href="#row-kemarau-80" data-scroll="row-kemarau-80">Pupuk 80</a> <a class="jump-link spray" href="#row-kemarau-78" data-scroll="row-kemarau-78">Semprot 78</a></td>
+          </tr>
+        
+          <tr id="row-kemarau-75" class="row-empty " style="">
+            <td style="text-align:center"><input type="checkbox" data-cb="kemarau_75" aria-label="Selesai 75 HST"></td>
+            <td><strong>75 HST</strong><br><span class="small">20 Jan</span> <span class="badge gen">Gen</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td class="small">—</td>
+            <td><a class="jump-link fert" href="#row-kemarau-80" data-scroll="row-kemarau-80">Pupuk 80</a> <a class="jump-link spray" href="#row-kemarau-78" data-scroll="row-kemarau-78">Semprot 78</a></td>
+          </tr>
+        
+          <tr id="row-kemarau-76" class="row-empty " style="">
+            <td style="text-align:center"><input type="checkbox" data-cb="kemarau_76" aria-label="Selesai 76 HST"></td>
+            <td><strong>76 HST</strong><br><span class="small">21 Jan</span> <span class="badge gen">Gen</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td class="small">—</td>
+            <td><a class="jump-link fert" href="#row-kemarau-80" data-scroll="row-kemarau-80">Pupuk 80</a> <a class="jump-link spray" href="#row-kemarau-78" data-scroll="row-kemarau-78">Semprot 78</a></td>
+          </tr>
+        
+          <tr id="row-kemarau-77" class="row-empty " style="">
+            <td style="text-align:center"><input type="checkbox" data-cb="kemarau_77" aria-label="Selesai 77 HST"></td>
+            <td><strong>77 HST</strong><br><span class="small">22 Jan</span> <span class="badge gen">Gen</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td class="small">—</td>
+            <td><a class="jump-link fert" href="#row-kemarau-80" data-scroll="row-kemarau-80">Pupuk 80</a> <a class="jump-link spray" href="#row-kemarau-78" data-scroll="row-kemarau-78">Semprot 78</a></td>
+          </tr>
+        
+          <tr id="row-kemarau-78" class=" " style="">
+            <td style="text-align:center"><input type="checkbox" data-cb="kemarau_78" aria-label="Selesai 78 HST"></td>
+            <td><strong>78 HST</strong><br><span class="small">23 Jan</span> <span class="badge gen">Gen</span></td>
+            <td><span class="muted">—</span></td>
+            <td>Mancozeb 2 sdm/tangki + Sipermetrin 15–20 ml/tangki + Kalium cair 50 ml/tangki + Phosphate 3 sdm/tangki — TANPA Azoksistrobin (hanya untuk musim penghujan).</td>
+            <td><span class="muted">—</span></td>
+            <td class="small">61</td>
+            <td><a class="jump-link fert" href="#row-kemarau-80" data-scroll="row-kemarau-80">Pupuk 80</a> <a class="jump-link spray" href="#row-kemarau-82" data-scroll="row-kemarau-82">Semprot 82</a></td>
+          </tr>
+        
+          <tr id="row-kemarau-79" class="row-empty " style="">
+            <td style="text-align:center"><input type="checkbox" data-cb="kemarau_79" aria-label="Selesai 79 HST"></td>
+            <td><strong>79 HST</strong><br><span class="small">24 Jan</span> <span class="badge gen">Gen</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td class="small">—</td>
+            <td><a class="jump-link fert" href="#row-kemarau-80" data-scroll="row-kemarau-80">Pupuk 80</a> <a class="jump-link spray" href="#row-kemarau-82" data-scroll="row-kemarau-82">Semprot 82</a></td>
+          </tr>
+        
+          <tr id="row-kemarau-80" class=" " style="">
+            <td style="text-align:center"><input type="checkbox" data-cb="kemarau_80" aria-label="Selesai 80 HST"></td>
+            <td><strong>80 HST</strong><br><span class="small">25 Jan</span> <span class="badge gen">Gen</span></td>
+            <td>Kocor Kalsium 3 sdm + Mancozeb 3 sdm + Asam fosfit ('Asam Pospit') 50 ml / 20 L air (100–200 ml/tanaman).</td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td class="small">31, 60</td>
+            <td><a class="jump-link fert" href="#row-kemarau-90" data-scroll="row-kemarau-90">Pupuk 90</a> <a class="jump-link spray" href="#row-kemarau-82" data-scroll="row-kemarau-82">Semprot 82</a></td>
+          </tr>
+        
+          <tr id="row-kemarau-81" class="row-empty " style="">
+            <td style="text-align:center"><input type="checkbox" data-cb="kemarau_81" aria-label="Selesai 81 HST"></td>
+            <td><strong>81 HST</strong><br><span class="small">26 Jan</span> <span class="badge gen">Gen</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td class="small">—</td>
+            <td><a class="jump-link fert" href="#row-kemarau-90" data-scroll="row-kemarau-90">Pupuk 90</a> <a class="jump-link spray" href="#row-kemarau-82" data-scroll="row-kemarau-82">Semprot 82</a></td>
+          </tr>
+        
+          <tr id="row-kemarau-82" class=" " style="">
+            <td style="text-align:center"><input type="checkbox" data-cb="kemarau_82" aria-label="Selesai 82 HST"></td>
+            <td><strong>82 HST</strong><br><span class="small">27 Jan</span> <span class="badge gen">Gen</span></td>
+            <td><span class="muted">—</span></td>
+            <td>Mancozeb 2 sdm/tangki + Sipermetrin 15–20 ml/tangki + Kalium cair 50 ml/tangki + Phosphate 3 sdm/tangki — TANPA Azoksistrobin (hanya untuk musim penghujan).</td>
+            <td><span class="muted">—</span></td>
+            <td class="small">61</td>
+            <td><a class="jump-link fert" href="#row-kemarau-90" data-scroll="row-kemarau-90">Pupuk 90</a> <a class="jump-link spray" href="#row-kemarau-86" data-scroll="row-kemarau-86">Semprot 86</a></td>
+          </tr>
+        
+          <tr id="row-kemarau-83" class="row-empty " style="">
+            <td style="text-align:center"><input type="checkbox" data-cb="kemarau_83" aria-label="Selesai 83 HST"></td>
+            <td><strong>83 HST</strong><br><span class="small">28 Jan</span> <span class="badge gen">Gen</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td class="small">—</td>
+            <td><a class="jump-link fert" href="#row-kemarau-90" data-scroll="row-kemarau-90">Pupuk 90</a> <a class="jump-link spray" href="#row-kemarau-86" data-scroll="row-kemarau-86">Semprot 86</a></td>
+          </tr>
+        
+          <tr id="row-kemarau-84" class="row-empty " style="">
+            <td style="text-align:center"><input type="checkbox" data-cb="kemarau_84" aria-label="Selesai 84 HST"></td>
+            <td><strong>84 HST</strong><br><span class="small">29 Jan</span> <span class="badge gen">Gen</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td class="small">—</td>
+            <td><a class="jump-link fert" href="#row-kemarau-90" data-scroll="row-kemarau-90">Pupuk 90</a> <a class="jump-link spray" href="#row-kemarau-86" data-scroll="row-kemarau-86">Semprot 86</a></td>
+          </tr>
+        
+          <tr id="row-kemarau-85" class="row-empty " style="">
+            <td style="text-align:center"><input type="checkbox" data-cb="kemarau_85" aria-label="Selesai 85 HST"></td>
+            <td><strong>85 HST</strong><br><span class="small">30 Jan</span> <span class="badge gen">Gen</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td class="small">—</td>
+            <td><a class="jump-link fert" href="#row-kemarau-90" data-scroll="row-kemarau-90">Pupuk 90</a> <a class="jump-link spray" href="#row-kemarau-86" data-scroll="row-kemarau-86">Semprot 86</a></td>
+          </tr>
+        
+          <tr id="row-kemarau-86" class=" " style="">
+            <td style="text-align:center"><input type="checkbox" data-cb="kemarau_86" aria-label="Selesai 86 HST"></td>
+            <td><strong>86 HST</strong><br><span class="small">31 Jan</span> <span class="badge gen">Gen</span></td>
+            <td><span class="muted">—</span></td>
+            <td>Mancozeb 2 sdm/tangki + Sipermetrin 15–20 ml/tangki + Kalium cair 50 ml/tangki + Phosphate 3 sdm/tangki — TANPA Azoksistrobin (hanya untuk musim penghujan).</td>
+            <td><span class="muted">—</span></td>
+            <td class="small">61</td>
+            <td><a class="jump-link fert" href="#row-kemarau-90" data-scroll="row-kemarau-90">Pupuk 90</a> <a class="jump-link spray" href="#row-kemarau-90" data-scroll="row-kemarau-90">Semprot 90</a></td>
+          </tr>
+        
+          <tr id="row-kemarau-87" class="row-empty " style="">
+            <td style="text-align:center"><input type="checkbox" data-cb="kemarau_87" aria-label="Selesai 87 HST"></td>
+            <td><strong>87 HST</strong><br><span class="small">01 Feb</span> <span class="badge gen">Gen</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td class="small">—</td>
+            <td><a class="jump-link fert" href="#row-kemarau-90" data-scroll="row-kemarau-90">Pupuk 90</a> <a class="jump-link spray" href="#row-kemarau-90" data-scroll="row-kemarau-90">Semprot 90</a></td>
+          </tr>
+        
+          <tr id="row-kemarau-88" class="row-empty " style="">
+            <td style="text-align:center"><input type="checkbox" data-cb="kemarau_88" aria-label="Selesai 88 HST"></td>
+            <td><strong>88 HST</strong><br><span class="small">02 Feb</span> <span class="badge gen">Gen</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td class="small">—</td>
+            <td><a class="jump-link fert" href="#row-kemarau-90" data-scroll="row-kemarau-90">Pupuk 90</a> <a class="jump-link spray" href="#row-kemarau-90" data-scroll="row-kemarau-90">Semprot 90</a></td>
+          </tr>
+        
+          <tr id="row-kemarau-89" class="row-empty " style="">
+            <td style="text-align:center"><input type="checkbox" data-cb="kemarau_89" aria-label="Selesai 89 HST"></td>
+            <td><strong>89 HST</strong><br><span class="small">03 Feb</span> <span class="badge gen">Gen</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td class="small">—</td>
+            <td><a class="jump-link fert" href="#row-kemarau-90" data-scroll="row-kemarau-90">Pupuk 90</a> <a class="jump-link spray" href="#row-kemarau-90" data-scroll="row-kemarau-90">Semprot 90</a></td>
+          </tr>
+        
+          <tr id="row-kemarau-90" class="row-both " style="">
+            <td style="text-align:center"><input type="checkbox" data-cb="kemarau_90" aria-label="Selesai 90 HST"></td>
+            <td><strong>90 HST</strong><br><span class="small">04 Feb</span> <span class="badge gen">Gen</span></td>
+            <td>Kocor KCL 1 gelas + MKP 3 sdm + Asam humat 3 sdm / 20 L air (100–200 ml/tanaman). *Dapat dihentikan jika di 80 HST tumbuh sangat baik.</td>
+            <td>Mancozeb 2 sdm/tangki + Sipermetrin 15–20 ml/tangki + Kalium cair 50 ml/tangki + Phosphate 3 sdm/tangki — TANPA Azoksistrobin (hanya untuk musim penghujan).</td>
+            <td><span class="muted">—</span></td>
+            <td class="small">32, 61; 61</td>
+            <td><a class="jump-link spray" href="#row-kemarau-94" data-scroll="row-kemarau-94">Semprot 94</a></td>
+          </tr>
+        
+          <tr id="row-kemarau-91" class="row-empty " style="">
+            <td style="text-align:center"><input type="checkbox" data-cb="kemarau_91" aria-label="Selesai 91 HST"></td>
+            <td><strong>91 HST</strong><br><span class="small">05 Feb</span> <span class="badge gen">Gen</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td class="small">—</td>
+            <td><a class="jump-link spray" href="#row-kemarau-94" data-scroll="row-kemarau-94">Semprot 94</a></td>
+          </tr>
+        
+          <tr id="row-kemarau-92" class="row-empty " style="">
+            <td style="text-align:center"><input type="checkbox" data-cb="kemarau_92" aria-label="Selesai 92 HST"></td>
+            <td><strong>92 HST</strong><br><span class="small">06 Feb</span> <span class="badge gen">Gen</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td class="small">—</td>
+            <td><a class="jump-link spray" href="#row-kemarau-94" data-scroll="row-kemarau-94">Semprot 94</a></td>
+          </tr>
+        
+          <tr id="row-kemarau-93" class="row-empty " style="">
+            <td style="text-align:center"><input type="checkbox" data-cb="kemarau_93" aria-label="Selesai 93 HST"></td>
+            <td><strong>93 HST</strong><br><span class="small">07 Feb</span> <span class="badge gen">Gen</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td class="small">—</td>
+            <td><a class="jump-link spray" href="#row-kemarau-94" data-scroll="row-kemarau-94">Semprot 94</a></td>
+          </tr>
+        
+          <tr id="row-kemarau-94" class=" " style="">
+            <td style="text-align:center"><input type="checkbox" data-cb="kemarau_94" aria-label="Selesai 94 HST"></td>
+            <td><strong>94 HST</strong><br><span class="small">08 Feb</span> <span class="badge gen">Gen</span></td>
+            <td><span class="muted">—</span></td>
+            <td>Mancozeb 2 sdm/tangki + Sipermetrin 15–20 ml/tangki + Kalium cair 50 ml/tangki + Phosphate 3 sdm/tangki — TANPA Azoksistrobin (hanya untuk musim penghujan).</td>
+            <td><span class="muted">—</span></td>
+            <td class="small">61</td>
+            <td><a class="jump-link spray" href="#row-kemarau-98" data-scroll="row-kemarau-98">Semprot 98</a></td>
+          </tr>
+        
+          <tr id="row-kemarau-95" class="row-empty " style="">
+            <td style="text-align:center"><input type="checkbox" data-cb="kemarau_95" aria-label="Selesai 95 HST"></td>
+            <td><strong>95 HST</strong><br><span class="small">09 Feb</span> <span class="badge gen">Gen</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td class="small">—</td>
+            <td><a class="jump-link spray" href="#row-kemarau-98" data-scroll="row-kemarau-98">Semprot 98</a></td>
+          </tr>
+        
+          <tr id="row-kemarau-96" class="row-empty " style="">
+            <td style="text-align:center"><input type="checkbox" data-cb="kemarau_96" aria-label="Selesai 96 HST"></td>
+            <td><strong>96 HST</strong><br><span class="small">10 Feb</span> <span class="badge gen">Gen</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td class="small">—</td>
+            <td><a class="jump-link spray" href="#row-kemarau-98" data-scroll="row-kemarau-98">Semprot 98</a></td>
+          </tr>
+        
+          <tr id="row-kemarau-97" class="row-empty " style="">
+            <td style="text-align:center"><input type="checkbox" data-cb="kemarau_97" aria-label="Selesai 97 HST"></td>
+            <td><strong>97 HST</strong><br><span class="small">11 Feb</span> <span class="badge gen">Gen</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td class="small">—</td>
+            <td><a class="jump-link spray" href="#row-kemarau-98" data-scroll="row-kemarau-98">Semprot 98</a></td>
+          </tr>
+        
+          <tr id="row-kemarau-98" class=" " style="">
+            <td style="text-align:center"><input type="checkbox" data-cb="kemarau_98" aria-label="Selesai 98 HST"></td>
+            <td><strong>98 HST</strong><br><span class="small">12 Feb</span> <span class="badge gen">Gen</span></td>
+            <td><span class="muted">—</span></td>
+            <td>Mancozeb 2 sdm/tangki + Sipermetrin 15–20 ml/tangki + Kalium cair 50 ml/tangki + Phosphate 3 sdm/tangki — TANPA Azoksistrobin (hanya untuk musim penghujan).</td>
+            <td><span class="muted">—</span></td>
+            <td class="small">61</td>
+            <td><span class="small">—</span></td>
+          </tr>
+        
+          <tr id="row-kemarau-99" class="row-empty " style="">
+            <td style="text-align:center"><input type="checkbox" data-cb="kemarau_99" aria-label="Selesai 99 HST"></td>
+            <td><strong>99 HST</strong><br><span class="small">13 Feb</span> <span class="badge gen">Gen</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td><span class="muted">—</span></td>
+            <td class="small">—</td>
+            <td><span class="small">—</span></td>
+          </tr>
+        </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 3: KALKULATOR & SOP -->
+    <section id="tab-kalkulator" class="tab-panel">
+      <div class="card">
+        <h2>Kalkulator Pupuk Dasar (Per 1.000 m² — Hal. 4–5)</h2>
+        <p class="small" id="calc-dasar-info" style="margin-top:-4px">Dihitung otomatis untuk luas 1.000 m² (Dataran Tinggi).</p>
+        <div class="table-wrap">
+          <table class="compact">
+            <thead>
+              <tr><th>Bahan Dasar</th><th>Dataran Tinggi (DT)</th><th>Dataran Rendah (DR)</th><th>Estimasi Kebutuhan Anda</th></tr>
+            </thead>
+            <tbody id="calc-dasar-body"><tr><td><strong>Kapur Dolomit (sak @25 kg)</strong></td><td>5 sak</td><td>30 sak</td><td><strong>5 sak</strong></td></tr><tr><td><strong>Kohe Fermentasi (sak @25 kg)</strong></td><td>30 sak</td><td>20 sak</td><td><strong>30 sak</strong></td></tr><tr><td><strong>Phosphate Granul (sak @50 kg)</strong></td><td>1 sak</td><td>1 sak</td><td><strong>1 sak</strong></td></tr></tbody>
+          </table>
+        </div>
+        <div class="callout" style="margin-top:12px">
+          <strong>Pembenah Tanah Sebelum Tanam (Hal. 12–13, 56):</strong> Trichoderma 3 sdm + Asam humat 3 sdm + Carbon 4 sdm per 20 L air (kocor 100–150 ml/lubang tanam).
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Kalkulator Resep Kocor &amp; Konversi Tangki (16 L vs 20 L)</h2>
+        <div class="grid cols-3" style="margin-bottom:12px">
+          <div>
+            <label for="calc-resep">Pilih Resep Kocor</label>
+            <select id="calc-resep">
+              <option value="pra_tanam">Pra-tanam (Trichoderma + Asam Humat + Carbon)</option>
+              <option value="kocor_5_15" selected="">5, 10, 15 HST (Phosphate + Asam Amino)</option>
+              <option value="kocor_20">20 HST (KNO3 Merah + NPK 16-16-16 + Humat)</option>
+              <option value="kocor_30">30 HST Kemarau (Kalsium + Magnesium + Boron)</option>
+              <option value="kocor_40">40 HST Kemarau (NPK + KNO Nitrat + MKP)</option>
+              <option value="kocor_50">50 HST Kemarau (KCL + Kalsium + KNO Nitrat)</option>
+              <option value="kocor_60">60 HST Kemarau (Decomposer + EM4 + Molase)</option>
+              <option value="kocor_70">70 HST Kemarau (NPK Grower + P + Boron + Humat)</option>
+              <option value="kocor_80">80 HST Kemarau (Kalsium + Mancozeb + Asam Fosfit)</option>
+              <option value="kocor_90">90 HST Kemarau (KCL + MKP + Asam Humat)</option>
+            </select>
+          </div>
+          <div>
+            <label for="calc-ml">Dosis Kocor (ml/tanaman)</label>
+            <input type="number" id="calc-ml" min="50" max="300" value="100">
+          </div>
+          <div>
+            <label for="calc-tangki">Ukuran Tangki</label>
+            <select id="calc-tangki">
+              <option value="20">20 Liter (faktor 1,0× acuan)</option>
+              <option value="16">16 Liter (faktor 0,8× konversi)</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid cols-2" style="margin-bottom:12px">
+          <div>
+            <label for="calc-sdm">Kalibrasi Opsional: gram per sdm</label>
+            <input type="number" id="calc-sdm" min="1" placeholder="mis. 15">
+          </div>
+          <div>
+            <label for="calc-gelas">Kalibrasi Opsional: gram per gelas</label>
+            <input type="number" id="calc-gelas" min="1" placeholder="mis. 200">
+          </div>
+        </div>
+        <div id="calc-ringkas" class="callout">Populasi <strong>3.000</strong> × 100 ml = <strong>300 L air</strong> → <strong>15 tangki</strong> (20 L, faktor <strong>1×</strong>).</div>
+        <div class="table-wrap">
+          <table class="compact">
+            <thead>
+              <tr><th>Bahan</th><th>Dosis / 20 L</th><th>Dosis / Tangki Anda</th><th>TOTAL Bahan</th><th>Konversi Gram / Kg</th></tr>
+            </thead>
+            <tbody id="calc-resep-body"><tr><td><strong>Phosphate kristal bebas klor</strong></td><td>3 sdm</td><td>3 sdm</td><td><strong>45 sdm</strong></td><td>450 g</td></tr><tr><td><strong>Asam amino</strong></td><td>50 ml</td><td>50 ml</td><td><strong>750 ml</strong></td><td>750 ml</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid cols-2">
+        <div class="card">
+          <h2>🧪 Fermentasi Kohe Mandiri (Hal. 7)</h2>
+          <ul style="margin:0;padding-left:18px">
+            <li><strong>EM4 kuning:</strong> 100 ml</li>
+            <li><strong>Dekomposer:</strong> 50 ml</li>
+            <li><strong>Tetes tebu / Molase:</strong> 250 ml</li>
+            <li><strong>Pelarut:</strong> per tangki <strong>16 liter</strong> air</li>
+            <li>Semprot merata ke kohe, tutup rapat dengan plastik UV / terpal selama <strong>1–3 bulan</strong> hingga matang dan tidak berbau.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h2>⚠️ Overdosis &amp; SOP Darurat (Hal. 55, 62–63)</h2>
+          <ul style="margin:0;padding-left:18px">
+            <li><strong>Overdosis (Hal. 55):</strong> Kalsium tunggal semprot <strong>3 sdm / 16 L</strong> atau kocor <strong>4 sdm / 16 L</strong> (100–150 ml/tanaman).</li>
+            <li><strong>Kebanjiran (Hal. 62):</strong> Setelah air surut kocor fungisida tembaga (Copcide/Nordox/Kuproxat) 3 hari berturut-turut, lalu semprot Mancozeb + Azoksistrobin tiap 2 hari.</li>
+            <li><strong>Roboh angin (Hal. 62):</strong> Dirikan saat tanah basah agar akar serabut tidak putus.</li>
+            <li><strong>Kurang matahari (Hal. 63):</strong> Semprot tunggal Difenokonazol 15 ml/tangki mulai 40 HST tiap 15 hari.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: PASCA PANEN & OPT -->
+    <section id="tab-panen" class="tab-panel">
+      <div class="grid cols-2">
+        <div class="card">
+          <h2>🌧️ Pasca Panen Musim Hujan (Hal. 27–28)</h2>
+          <div class="task-item">
+            <div class="task-title">Rawit Merah Tipe Tegak &amp; Merah Besar</div>
+            <div class="small">• Interval petik: <strong>5 hari sekali</strong><br>• Setelah petik: <strong>NPK 15-10-20</strong> (1 sdm/lubang pupuk susulan)<br>• Setelah petik ke-10: tambahkan <strong>KCL</strong> (1 sdm)</div>
+          </div>
+          <div class="task-item">
+            <div class="task-title">Rawit Merah Tipe Merunduk &amp; Merah Keriting</div>
+            <div class="small">• Interval petik: <strong>3 hari sekali</strong><br>• Setelah petik ke-10: beri <strong>NPK 15-10-20</strong> (1 sdm)<br>• Setelah petik ke-20: tambahkan <strong>KCL</strong> (1 sdm)</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>☀️ Pasca Panen Musim Kemarau (Hal. 33)</h2>
+          <div class="task-item">
+            <div class="task-title">Rawit Merah Tipe Tegak &amp; Merah Besar</div>
+            <div class="small">• Pemupukan <strong>tiap 10 hari setelah petik ke-5</strong>, mengikuti resep kocor <strong>40–90 HST</strong>.</div>
+          </div>
+          <div class="task-item">
+            <div class="task-title">Rawit Merah Tipe Merunduk &amp; Merah Keriting</div>
+            <div class="small">• Pemupukan <strong>tiap 10 hari setelah petik ke-10</strong>, mengikuti resep kocor <strong>40–90 HST</strong>.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Referensi Cepat Hama &amp; Penyakit (OPT — Hal. 40–55)</h2>
+        <input type="search" id="opt-search" placeholder="Cari: Thrips, Tungau, Lalat buah, Antraknosa, Layu fusarium..." style="margin-bottom:10px;max-width:380px">
+        <div class="table-wrap">
+          <table class="compact">
+            <thead>
+              <tr><th>Hama / Penyakit</th><th>Bahan Aktif (Buku)</th><th>Dosis &amp; Cara Aplikasi</th><th>Hal.</th></tr>
+            </thead>
+            <tbody id="opt-tbody"><tr><td><strong>Siput</strong></td><td>Metaldehida (Siputox / Toxiput / Rostox)</td><td>Tabur granul di sekitar batang setelah tanam</td><td class="small">40</td></tr><tr><td><strong>Belalang &amp; Jangkrik</strong></td><td>Fipronil / Lamdasihalotrin</td><td>15 ml/tangki, interval 3 hari (1–2×)</td><td class="small">41</td></tr><tr><td><strong>Lalat Buah</strong></td><td>Sipermetrin</td><td>15–20 ml/tangki, interval 3–4 hari fase produktif</td><td class="small">41–42</td></tr><tr><td><strong>Thrips</strong></td><td>Abamectin; lanjutan + Imidakloprid / Tiametoksam</td><td>0,5–1 ml/L (hal. 35: 8–10 ml/tangki)</td><td class="small">35, 42</td></tr><tr><td><strong>Kutu Kebul / Gemini</strong></td><td>Imidakloprid / Dimetoat / Tiametoksam</td><td>1 g/L atau 1 ml/L; berat: Imidakloprid 2 g + Dimetoat 1 ml/L</td><td class="small">43, 50</td></tr><tr><td><strong>Kutu Daun</strong></td><td>Imidakloprid / Tiametoksam / Profenofos</td><td>1–2 g/L atau 1 ml/L + perekat</td><td class="small">44–45</td></tr><tr><td><strong>Tungau</strong></td><td>Diafentiuron / Piridaben</td><td>0,5–1 ml/L atau 1–1,5 ml/L</td><td class="small">46</td></tr><tr><td><strong>Ulat Cabai</strong></td><td>Emamektin benzoat / Klorantraniliprol / Metomil</td><td>1 ml/L atau 1 g/L</td><td class="small">47</td></tr><tr><td><strong>Layu Fusarium</strong></td><td>Mancozeb + Kalsium; lanjutan Tembaga hidroksida + Simoksanil</td><td>Kocor 3+3 sdm/tangki; lanjutan 3+2 sdm/tangki</td><td class="small">48</td></tr><tr><td><strong>Antraknosa (Pathek)</strong></td><td>Azoksistrobin + Difenokonazol (Paragon) + Mancozeb</td><td>15 ml + 3 sdm/tangki, interval 2 hari (musim hujan)</td><td class="small">49</td></tr><tr><td><strong>Bercak Daun</strong></td><td>Difenokonazol / Klorotalonil / Dimetomorf / Propamokab</td><td>15 ml / 2 sdm / 1 sdm / 20 ml per tangki (rotasi)</td><td class="small">52</td></tr><tr><td><strong>Busuk Batang</strong></td><td>Mancozeb + Azoksistrobin; parah: Metalaksil / Dimetomorf</td><td>Semprot batang 3 hari berturut-turut</td><td class="small">53</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: DATA TANAMAN KEBUN 2.1 (PENGATURAN & SIMPAN PERMANEN) -->
+    <section id="tab-data" class="tab-panel active">
+      <div class="card">
+        <h2>Data Tanaman Kebun 2.1 (Auto-Save Real-Time)</h2>
+        <p class="small" style="margin-top:-4px">Setiap perubahan otomatis tersimpan ke penyimpanan permanen dan langsung disinkronkan ke seluruh tab yang terbuka.</p>
+        <div class="grid cols-3">
+          <div><label for="cfg-nama">Nama Kebun</label><input type="text" id="cfg-nama" placeholder="Kebun 2.1"></div>
+          <div>
+            <label for="cfg-varietas">Varietas Cabai</label>
+            <select id="cfg-varietas">
+              <option value="tegak">Cabai Rawit Merah Tipe Tegak</option>
+              <option value="merunduk">Cabai Rawit Merah Tipe Merunduk</option>
+              <option value="keriting">Cabai Merah Keriting</option>
+              <option value="besar">Cabai Merah Besar</option>
+            </select>
+          </div>
+          <div><label for="cfg-tanggal">Tanggal Tanam (0 HST)</label><input type="date" id="cfg-tanggal"></div>
+          <div>
+            <label for="cfg-musim">Musim Aktif</label>
+            <select id="cfg-musim">
+              <option value="hujan">Musim Hujan (1–99 HST)</option>
+              <option value="kemarau">Musim Kemarau (1–99 HST)</option>
+            </select>
+          </div>
+          <div><label for="cfg-pop">Populasi Tanaman</label><input type="number" id="cfg-pop" min="1" placeholder="3000"></div>
+          <div><label for="cfg-luas">Luas Lahan (m²)</label><input type="number" id="cfg-luas" min="1" placeholder="1000"></div>
+          <div>
+            <label for="cfg-dataran">Tipe Lahan</label>
+            <select id="cfg-dataran">
+              <option value="tinggi">Dataran Tinggi (DT)</option>
+              <option value="rendah">Dataran Rendah (DR)</option>
+            </select>
+          </div>
+          <div>
+            <label for="cfg-tangki">Ukuran Tangki</label>
+            <select id="cfg-tangki">
+              <option value="20">20 Liter (1,0× acuan)</option>
+              <option value="16">16 Liter (0,8× konversi)</option>
+            </select>
+          </div>
+          <div><label for="cfg-ml">Dosis Kocor (ml/tanaman)</label><input type="number" id="cfg-ml" min="50" max="300" placeholder="100"></div>
+          <div><label for="cfg-sdm">Kalibrasi gram / sdm</label><input type="number" id="cfg-sdm" min="1" placeholder="mis. 15"></div>
+          <div><label for="cfg-gelas">Kalibrasi gram / gelas</label><input type="number" id="cfg-gelas" min="1" placeholder="mis. 200"></div>
+        </div>
+        <div style="margin-top:12px">
+          <label for="cfg-catatan">Catatan Kebun</label>
+          <textarea id="cfg-catatan" placeholder="Catat kondisi tanah, sumber air, atau pengamatan khusus..."></textarea>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Status &amp; Manajemen Data Permanen Multi-Tab</h2>
+        <div class="status-grid">
+          <div class="status-box"><strong>Cloud Sync (Firestore)</strong><br><span id="st-cloud" class="small">Mode Offline / Lokal (tanpa konfigurasi Cloud)</span></div>
+          <div class="status-box"><strong>IndexedDB Permanen</strong><br><span id="st-idb" class="small">Aktif &amp; Tersimpan</span></div>
+          <div class="status-box"><strong>localStorage (v5)</strong><br><span id="st-ls" class="small">Aktif &amp; Tersimpan</span></div>
+          <div class="status-box"><strong>Persistent Storage</strong><br><span id="st-persist" class="small">Standar Browser</span></div>
+        </div>
+        <div class="row" style="margin-bottom:12px">
+          <button class="btn small" id="btn-export-json">📤 Ekspor Backup JSON</button>
+          <button class="btn small ghost" id="btn-import-json">📥 Impor Backup JSON</button>
+          <input type="file" id="file-json" accept=".json,application/json" class="hidden">
+          <button class="btn small amber" id="btn-download-html">💾 Unduh HTML + Data Tertanam</button>
+          <button class="btn small danger" id="btn-reset-checks">🗑️ Reset Centang</button>
+        </div>
+        <h3>Log Sinkronisasi Antar-Tab &amp; Penyimpanan</h3>
+        <div class="sync-log" id="sync-log"><div>[07.48.55] Aplikasi siap • Penyimpanan permanen &amp; sinkronisasi multi-tab aktif</div></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- CUSTOM MODAL (NO alert/confirm) -->
+  <div class="modal-backdrop" id="modal-confirm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-box">
+      <h3 id="modal-title" style="margin:0 0 8px;color:var(--primary)">Konfirmasi</h3>
+      <p id="modal-msg" class="small" style="margin:0 0 16px;color:var(--ink)"></p>
+      <div class="row" style="justify-content:flex-end">
+        <button class="btn small ghost" id="modal-cancel">Batal</button>
+        <button class="btn small danger" id="modal-ok">Ya, Lanjutkan</button>
+      </div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const LS_KEY = "cabai_mas_udin_kebun_v5";
+    const LEGACY_KEYS = ["mas_udin_cabai_terpadu_v4", "cabai_mas_udin_v3", "cabai_mas_udin_v2", "cabai_mas_udin_v1"];
+    const IDB_NAME = "CabaiMasUdinPermanentDB";
+    const IDB_STORE = "stateStore";
+    const IDB_KEY = "main";
+    const BC_NAME = "cabai_mas_udin_sync_channel";
+    const TAB_ID = "tab_" + Math.random().toString(36).slice(2, 10);
+
+    const $ = id => document.getElementById(id);
+    const toast = msg => {
+      const t = $("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => t.classList.remove("show"), 2500);
+    };
+
+    function askConfirm(title, msg, onOk) {
+      $("modal-title").textContent = title;
+      $("modal-msg").textContent = msg;
+      const box = $("modal-confirm");
+      box.classList.add("open");
+      const close = () => { box.classList.remove("open"); $("modal-ok").onclick = null; $("modal-cancel").onclick = null; };
+      $("modal-cancel").onclick = close;
+      $("modal-ok").onclick = () => { close(); onOk(); };
+    }
+
+    const syncLogs = [];
+    function logSync(msg) {
+      const jam = new Date().toLocaleTimeString("id-ID", { hour12: false });
+      syncLogs.unshift(`[${jam}] ${msg}`);
+      if (syncLogs.length > 30) syncLogs.length = 30;
+      const el = $("sync-log");
+      if (el) el.innerHTML = syncLogs.map(l => `<div>${l}</div>`).join("");
+    }
+
+    function defaultState() {
+      return {
+        version: 5,
+        profileUpdatedAt: 0,
+        profile: {
+          nama: "Kebun 2.1",
+          varietas: "tegak",
+          tanggal: "",
+          musim: "hujan",
+          pop: 3000,
+          luas: 1000,
+          dataran: "tinggi",
+          tangki: 20,
+          ml: 100,
+          sdm: "",
+          gelas: "",
+          catatan: ""
+        },
+        completedChecks: {} // { "hujan_5": { done: true, ts: 1735000000000 } }
+      };
+    }
+
+    // Conflict-free merge based on per-item timestamp and profileUpdatedAt
+    function mergeStates(localSt, incomingSt) {
+      if (!incomingSt || typeof incomingSt !== "object") return { state: localSt, changed: false };
+      let changed = false;
+      const merged = {
+        version: 5,
+        profileUpdatedAt: localSt.profileUpdatedAt || 0,
+        profile: Object.assign({}, defaultState().profile, localSt.profile || {}),
+        completedChecks: Object.assign({}, localSt.completedChecks || {})
+      };
+
+      const incProfTs = Number(incomingSt.profileUpdatedAt || 0);
+      if (incProfTs > merged.profileUpdatedAt && incomingSt.profile) {
+        merged.profile = Object.assign({}, merged.profile, incomingSt.profile);
+        merged.profileUpdatedAt = incProfTs;
+        changed = true;
+      }
+
+      const incChecks = incomingSt.completedChecks || {};
+      for (const [k, val] of Object.entries(incChecks)) {
+        if (!val || typeof val !== "object") continue;
+        const cur = merged.completedChecks[k];
+        if (!cur || Number(val.ts || 0) > Number(cur.ts || 0)) {
+          merged.completedChecks[k] = { done: Boolean(val.done), ts: Number(val.ts || Date.now()) };
+          changed = true;
+        }
+      }
+      return { state: merged, changed };
+    }
+
+    // IndexedDB helpers
+    function openIDB() {
+      return new Promise((resolve, reject) => {
+        if (!("indexedDB" in window)) return reject(new Error("IndexedDB tidak didukung"));
+        const req = indexedDB.open(IDB_NAME, 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE);
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+    async function idbGet() {
+      try {
+        const db = await openIDB();
+        return await new Promise((res, rej) => {
+          const tx = db.transaction(IDB_STORE, "readonly");
+          const req = tx.objectStore(IDB_STORE).get(IDB_KEY);
+          req.onsuccess = () => res(req.result || null);
+          req.onerror = () => rej(req.error);
+        });
+      } catch (e) { return null; }
+    }
+    async function idbSet(val) {
+      try {
+        const db = await openIDB();
+        await new Promise((res, rej) => {
+          const tx = db.transaction(IDB_STORE, "readwrite");
+          tx.objectStore(IDB_STORE).put(val, IDB_KEY);
+          tx.oncomplete = () => res();
+          tx.onerror = () => rej(tx.error);
+        });
+        $("st-idb").textContent = "Aktif & Tersimpan";
+      } catch (e) {
+        $("st-idb").textContent = "Tidak tersedia";
+      }
+    }
+
+    function readEmbeddedState() {
+      try {
+        const el = $("embedded-state");
+        if (!el) return null;
+        const parsed = JSON.parse(el.textContent || "{}");
+        return parsed && parsed.profile ? parsed : null;
+      } catch (e) { return null; }
+    }
+
+    function migrateLegacyLS() {
+      for (const key of LEGACY_KEYS) {
+        try {
+          const raw = localStorage.getItem(key);
+          if (!raw) continue;
+          const old = JSON.parse(raw);
+          const st = defaultState();
+          const c = old.cfg || old.profil || {};
+          st.profile = Object.assign(st.profile, {
+            nama: c.nama || c.petak || "Kebun 2.1",
+            varietas: c.varietas || "tegak",
+            tanggal: c.tanggal || "",
+            musim: c.musim || "hujan",
+            pop: Number(c.pop || c.jumlah) || 3000,
+            luas: Number(c.luas) || 1000,
+            dataran: c.dataran || c.tipeLahan || "tinggi",
+            tangki: Number(c.tangki) || 20
+          });
+          st.profileUpdatedAt = Date.now();
+          if (old.done) {
+            for (const [k, v] of Object.entries(old.done)) {
+              st.completedChecks[k.replace("-", "_")] = { done: Boolean(v), ts: Date.now() };
+            }
+          }
+          logSync(`Migrasi otomatis dari ${key}`);
+          return st;
+        } catch (e) {}
+      }
+      return null;
+    }
+
+    let state = defaultState();
+    let cloudDocRef = null;
+    let cloudActive = false;
+    let activeSeasonView = "hujan";
+    let schedFilter = "all";
+    let schedSearch = "";
+    let showAllOverdue = false;
+
+    const bc = ("BroadcastChannel" in window) ? new BroadcastChannel(BC_NAME) : null;
+
+    function updateSyncHeader(saving = false) {
+      const jam = new Date().toLocaleTimeString("id-ID", { hour12: false });
+      const mode = cloudActive ? "Cloud + Lokal" : "Lokal IndexedDB";
+      $("header-sync-dot").classList.toggle("saving", saving);
+      $("header-sync-text").textContent = saving
+        ? "Menyimpan..."
+        : `Tersimpan Permanen (${jam}) • ${mode}`;
+    }
+
+    async function persistAll(source = "local") {
+      updateSyncHeader(true);
+      try {
+        localStorage.setItem(LS_KEY, JSON.stringify(state));
+        $("st-ls").textContent = "Aktif & Tersimpan";
+      } catch (e) {
+        $("st-ls").textContent = "Penuh / Diblokir";
+      }
+      await idbSet(state);
+
+      if (source === "local") {
+        if (bc) bc.postMessage({ type: "STATE_SYNC", sender: TAB_ID, payload: state });
+        if (cloudActive && cloudDocRef) {
+          try {
+            await setDoc(cloudDocRef, { data: JSON.stringify(state), updatedAt: Date.now() }, { merge: true });
+          } catch (e) {
+            logSync("Gagal kirim ke Cloud (offline), tersimpan di Lokal.");
+          }
+        }
+      }
+      updateSyncHeader(false);
+    }
+
+    let saveTimer = null;
+    function scheduleSave(instant = false) {
+      clearTimeout(saveTimer);
+      if (instant) { persistAll("local"); }
+      else { saveTimer = setTimeout(() => persistAll("local"), 250); }
+    }
+
+    // Layer 3: BroadcastChannel + storage event + visibilitychange
+    if (bc) {
+      bc.onmessage = (ev) => {
+        if (!ev.data || ev.data.sender === TAB_ID || ev.data.type !== "STATE_SYNC") return;
+        const res = mergeStates(state, ev.data.payload);
+        if (res.changed) {
+          state = res.state;
+          syncFormFromState();
+          renderAll();
+          logSync("Sinkron real-time dari tab lain (BroadcastChannel)");
+          toast("Sinkron dari tab lain");
+        }
+      };
+    }
+
+    window.addEventListener("storage", (ev) => {
+      if (ev.key !== LS_KEY || !ev.newValue) return;
+      try {
+        const incoming = JSON.parse(ev.newValue);
+        const res = mergeStates(state, incoming);
+        if (res.changed) {
+          state = res.state;
+          syncFormFromState();
+          renderAll();
+          logSync("Sinkron real-time dari tab lain (storage event)");
+          toast("Sinkron dari tab lain");
+        }
+      } catch (e) {}
+    });
+
+    async function refreshFromStorages() {
+      let changed = false;
+      try {
+        const raw = localStorage.getItem(LS_KEY);
+        if (raw) {
+          const r = mergeStates(state, JSON.parse(raw));
+          if (r.changed) { state = r.state; changed = true; }
+        }
+      } catch (e) {}
+      const idbSt = await idbGet();
+      if (idbSt) {
+        const r = mergeStates(state, idbSt);
+        if (r.changed) { state = r.state; changed = true; }
+      }
+      if (changed) {
+        syncFormFromState();
+        renderAll();
+        logSync("Memuat pembaruan terbaru saat tab aktif");
+      }
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "hidden") {
+        clearTimeout(saveTimer);
+        persistAll("local");
+      } else {
+        refreshFromStorages();
+      }
+    });
+    window.addEventListener("focus", refreshFromStorages);
+    window.addEventListener("pagehide", () => {
+      clearTimeout(saveTimer);
+      try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) {}
+    });
+
+    // Layer 1: Optional Firebase Cloud Sync
+    async function initCloudSync() {
+      try {
+        if (typeof __firebase_config === "undefined" || !__firebase_config) {
+          $("st-cloud").textContent = "Mode Offline / Lokal (tanpa konfigurasi Cloud)";
+          return;
+        }
+        const cfg = typeof __firebase_config === "string" ? JSON.parse(__firebase_config) : __firebase_config;
+        const appId = typeof __app_id !== "undefined" ? __app_id : "cabai-mas-udin";
+        const app = initializeApp(cfg);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        let userCred;
+        if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+          userCred = await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          userCred = await signInAnonymously(auth);
+        }
+        const user = userCred.user;
+        if (!user) return;
+
+        cloudDocRef = doc(db, "artifacts", appId, "users", user.uid, "cabai_state", "main");
+        cloudActive = true;
+        $("st-cloud").textContent = "Aktif (Firestore Real-Time)";
+        updateSyncHeader(false);
+        logSync("Terhubung ke Cloud Sync (Firestore)");
+
+        onSnapshot(cloudDocRef, (snap) => {
+          if (!snap.exists()) return;
+          const raw = snap.data()?.data;
+          if (!raw) return;
+          try {
+            const res = mergeStates(state, JSON.parse(raw));
+            if (res.changed) {
+              state = res.state;
+              persistAll("remote");
+              syncFormFromState();
+              renderAll();
+              logSync("Sinkron real-time dari Cloud");
+              toast("Sinkron dari Cloud");
+            }
+          } catch (e) {}
+        }, (err) => {
+          cloudActive = false;
+          $("st-cloud").textContent = "Offline (fallback Lokal)";
+          updateSyncHeader(false);
+          logSync("Cloud listener terputus: " + (err?.message || "offline"));
+        });
+      } catch (e) {
+        $("st-cloud").textContent = "Mode Offline / Lokal";
+      }
+    }
+
+    // BOOK DATA (EXACT FROM PDF)
+    const MILESTONES = [5, 10, 15, 20, 25, 30, 40, 50, 60, 70, 75, 80, 90, 98];
+    const VEG_DAYS = [15, 19, 23, 27, 31, 35, 39, 43, 47];
+    const GEN_DAYS = [50, 54, 58, 62, 66, 70, 74, 78, 82, 86, 90, 94, 98];
+
+    function buildScheduleData(season) {
+      const isRain = season === "hujan";
+      const fertRain = {
+        5:  { t: "Kocor Phosphate kristal bebas klor 3 sdm + Asam amino 50 ml / 20 L air (100–150 ml/lubang).", h: "20–21" },
+        10: { t: "Kocor Phosphate kristal bebas klor 3 sdm + Asam amino 50 ml / 20 L air (100–150 ml/lubang).", h: "20–21" },
+        15: { t: "Kocor Phosphate kristal bebas klor 3 sdm + Asam amino 50 ml / 20 L air (100–150 ml/lubang).", h: "20–21" },
+        20: { t: "Kocor KNO3 merah 200 g + NPK 16-16-16 200 g + Asam humat 3 sdm / 20 L air (100–150 ml/tanaman).", h: "22, 56" },
+        25: { t: "Tabur NPK 16-16-16 (biru, chelated TE) 1 sdm/lubang pupuk susulan.", h: "23, 57" },
+        50: { t: "Tabur NPK 15-10-20 (hijau, chelated TE) 1 sdm/lubang pupuk susulan.", h: "24, 57" },
+        75: { t: "Tabur KCL / K2O 1 sdm/tanaman pada lubang pupuk susulan.", h: "25, 57" }
+      };
+      const fertDry = {
+        5:  { t: "Kocor Phosphate kristal bebas klor 3 sdm + Asam amino 50 ml / 20 L air (100–150 ml/lubang) — sama dengan musim hujan.", h: "20–21, 59" },
+        10: { t: "Kocor Phosphate kristal bebas klor 3 sdm + Asam amino 50 ml / 20 L air (100–150 ml/lubang).", h: "20–21, 59" },
+        15: { t: "Kocor Phosphate kristal bebas klor 3 sdm + Asam amino 50 ml / 20 L air (100–150 ml/lubang).", h: "20–21, 59" },
+        20: { t: "Kocor KNO3 merah 200 g + NPK 16-16-16 200 g + Asam humat 3 sdm / 20 L air (100–150 ml/tanaman).", h: "29, 59" },
+        30: { t: "Kocor Kalsium 3 sdm + Magnesium 3 sdm + Boron 3 sdm / 20 L air (100–200 ml/tanaman).", h: "30, 59" },
+        40: { t: "Kocor NPK 16-16-16 1 gelas + KNO Nitrat 3 sdm + MKP 3 sdm / 20 L air (100–200 ml/tanaman).", h: "30, 59" },
+        50: { t: "Kocor KCL 1 gelas + Kalsium 3 sdm + KNO Nitrat 3 sdm / 20 L air (100–200 ml/tanaman).", h: "30, 60" },
+        60: { t: "Kocor Decomposer 50 ml + EM4 50 ml + Tetes tebu/Molase 200 ml / 20 L air (100–200 ml/tanaman).", h: "31, 60" },
+        70: { t: "Kocor NPK Grower 2 gelas + Phosphate 3 sdm + Boron 3 sdm + Asam humat 3 sdm / 20 L air (100–200 ml/tanaman).", h: "31, 60" },
+        80: { t: "Kocor Kalsium 3 sdm + Mancozeb 3 sdm + Asam fosfit ('Asam Pospit') 50 ml / 20 L air (100–200 ml/tanaman).", h: "31, 60" },
+        90: { t: "Kocor KCL 1 gelas + MKP 3 sdm + Asam humat 3 sdm / 20 L air (100–200 ml/tanaman). *Dapat dihentikan jika di 80 HST tumbuh sangat baik.", h: "32, 61" }
+      };
+
+      const spVegRain = "Abamectin 8–10 ml/tangki (hal. 58: 10–15 ml) + Propineb (Antracol) 2 sdm/tangki + Pupuk daun cair 50 ml/tangki. (Interval 4 hari; 3 hari saat hujan lebat).";
+      const spGenRain = "Mancozeb 3 sdm/tangki (hal. 58: 2 sdm) + Fungisida sistemik (Azoksistrobin 1 ml/L atau 10–15 ml/tangki / Metiltiofanat 2 sdm / Simoksanil 2 sdm) + Sipermetrin 15 ml/tangki (hal. 58: 15–20 ml) + Kalium cair 50 ml/tangki + Phosphate 3 sdm/tangki (hal. 38–39: 5 bahan dapat dilarutkan bersamaan dalam 1 tangki).";
+      const spVegDry = "Imidakloprid 10–15 ml/tangki + Propineb (Antracol) 2 sdm/tangki + Pupuk daun cair 50 ml/tangki.";
+      const spGenDry = "Mancozeb 2 sdm/tangki + Sipermetrin 15–20 ml/tangki + Kalium cair 50 ml/tangki + Phosphate 3 sdm/tangki — TANPA Azoksistrobin (hanya untuk musim penghujan).";
+
+      const fMap = isRain ? fertRain : fertDry;
+      const rows = [];
+      for (let h = 1; h <= 99; h++) {
+        const f = fMap[h] || null;
+        let s = "", sH = "";
+        if (VEG_DAYS.includes(h)) { s = isRain ? spVegRain : spVegDry; sH = isRain ? "34–36, 58" : "61"; }
+        else if (GEN_DAYS.includes(h)) { s = isRain ? spGenRain : spGenDry; sH = isRain ? "37–39, 58" : "61"; }
+
+        let phys = "", pH = "";
+        if (h >= 1 && h <= 14) { phys = "Tidak ada penyemprotan (hal. 21). Pemasangan ajir di sela kocor."; pH = "21"; }
+        else if (h === 15) { phys = "Batas akhir tanpa semprot. Selesaikan pemasangan ajir."; pH = "21"; }
+        else if (h === 50) {
+          phys = isRain
+            ? "Perempelan tunas air (sisakan 2–3 batang utama) & daun tua bawah cabang Y + semprot protektif Mancozeb 3 sdm + Metalaksil 1 sdm/tangki (1×) + pasang tali kait antar ajir 2×."
+            : "Perempelan tunas air & daun tua bawah cabang Y jika lebat + pasang tali kait antar ajir.";
+          pH = "24, 26";
+        }
+
+        const halSet = new Set([f ? f.h : "", sH, pH].filter(Boolean));
+        rows.push({ hst: h, fert: f ? f.t : "", spray: s, phys, hal: halSet.size ? Array.from(halSet).join("; ") : "—" });
+      }
+      return rows;
+    }
+
+    const DATA = { hujan: buildScheduleData("hujan"), kemarau: buildScheduleData("kemarau") };
+
+    const OPT_LIST = [
+      ["Siput", "Metaldehida (Siputox / Toxiput / Rostox)", "Tabur granul di sekitar batang setelah tanam", "40"],
+      ["Belalang & Jangkrik", "Fipronil / Lamdasihalotrin", "15 ml/tangki, interval 3 hari (1–2×)", "41"],
+      ["Lalat Buah", "Sipermetrin", "15–20 ml/tangki, interval 3–4 hari fase produktif", "41–42"],
+      ["Thrips", "Abamectin; lanjutan + Imidakloprid / Tiametoksam", "0,5–1 ml/L (hal. 35: 8–10 ml/tangki)", "35, 42"],
+      ["Kutu Kebul / Gemini", "Imidakloprid / Dimetoat / Tiametoksam", "1 g/L atau 1 ml/L; berat: Imidakloprid 2 g + Dimetoat 1 ml/L", "43, 50"],
+      ["Kutu Daun", "Imidakloprid / Tiametoksam / Profenofos", "1–2 g/L atau 1 ml/L + perekat", "44–45"],
+      ["Tungau", "Diafentiuron / Piridaben", "0,5–1 ml/L atau 1–1,5 ml/L", "46"],
+      ["Ulat Cabai", "Emamektin benzoat / Klorantraniliprol / Metomil", "1 ml/L atau 1 g/L", "47"],
+      ["Layu Fusarium", "Mancozeb + Kalsium; lanjutan Tembaga hidroksida + Simoksanil", "Kocor 3+3 sdm/tangki; lanjutan 3+2 sdm/tangki", "48"],
+      ["Antraknosa (Pathek)", "Azoksistrobin + Difenokonazol (Paragon) + Mancozeb", "15 ml + 3 sdm/tangki, interval 2 hari (musim hujan)", "49"],
+      ["Bercak Daun", "Difenokonazol / Klorotalonil / Dimetomorf / Propamokab", "15 ml / 2 sdm / 1 sdm / 20 ml per tangki (rotasi)", "52"],
+      ["Busuk Batang", "Mancozeb + Azoksistrobin; parah: Metalaksil / Dimetomorf", "Semprot batang 3 hari berturut-turut", "53"]
+    ];
+
+    const RESEP = {
+      pra_tanam:  { items: [{ n: "Trichoderma", q: 3, u: "sdm" }, { n: "Asam humat", q: 3, u: "sdm" }, { n: "Carbon", q: 4, u: "sdm" }] },
+      kocor_5_15: { items: [{ n: "Phosphate kristal bebas klor", q: 3, u: "sdm" }, { n: "Asam amino", q: 50, u: "ml" }] },
+      kocor_20:   { items: [{ n: "KNO3 merah", q: 200, u: "g" }, { n: "NPK 16-16-16", q: 200, u: "g" }, { n: "Asam humat", q: 3, u: "sdm" }] },
+      kocor_30:   { items: [{ n: "Kalsium", q: 3, u: "sdm" }, { n: "Magnesium", q: 3, u: "sdm" }, { n: "Boron", q: 3, u: "sdm" }] },
+      kocor_40:   { items: [{ n: "NPK 16-16-16", q: 1, u: "gelas" }, { n: "KNO Nitrat", q: 3, u: "sdm" }, { n: "MKP", q: 3, u: "sdm" }] },
+      kocor_50:   { items: [{ n: "KCL", q: 1, u: "gelas" }, { n: "Kalsium", q: 3, u: "sdm" }, { n: "KNO Nitrat", q: 3, u: "sdm" }] },
+      kocor_60:   { items: [{ n: "Decomposer", q: 50, u: "ml" }, { n: "EM4", q: 50, u: "ml" }, { n: "Tetes tebu / Molase", q: 200, u: "ml" }] },
+      kocor_70:   { items: [{ n: "NPK Grower", q: 2, u: "gelas" }, { n: "Phosphate", q: 3, u: "sdm" }, { n: "Boron", q: 3, u: "sdm" }, { n: "Asam humat", q: 3, u: "sdm" }] },
+      kocor_80:   { items: [{ n: "Kalsium", q: 3, u: "sdm" }, { n: "Mancozeb", q: 3, u: "sdm" }, { n: "Asam fosfit", q: 50, u: "ml" }] },
+      kocor_90:   { items: [{ n: "KCL", q: 1, u: "gelas" }, { n: "MKP", q: 3, u: "sdm" }, { n: "Asam humat", q: 3, u: "sdm" }] }
+    };
+
+    // DATE & FORMAT HELPERS
+    const parseYMD = s => { if (!s) return null; const p = s.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); };
+    const todayDate = () => { const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); };
+    const addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+    const diffDays = (a, b) => Math.round((b - a) / 86400000);
+    const fmtShort = d => d.toLocaleDateString("id-ID", { day: "2-digit", month: "short" });
+    const fmtNum = n => Number(n).toLocaleString("id-ID", { maximumFractionDigits: 2 });
+    const isChecked = (season, hst) => Boolean(state.completedChecks[`${season}_${hst}`]?.done);
+
+    function toggleCheck(season, hst, forceVal) {
+      const k = `${season}_${hst}`;
+      const next = typeof forceVal === "boolean" ? forceVal : !isChecked(season, hst);
+      state.completedChecks[k] = { done: next, ts: Date.now() };
+      scheduleSave(true);
+      renderAll();
+    }
+
+    // LIVE WIB CLOCK
+    function tickClock() {
+      const now = new Date();
+      const tgl = now.toLocaleDateString("id-ID", { weekday: "short", day: "2-digit", month: "short", year: "numeric" });
+      const jam = now.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false });
+      $("live-clock").textContent = `${tgl} • ${jam} WIB`;
+    }
+    setInterval(tickClock, 1000);
+    tickClock();
+
+    // TAB NAVIGATION
+    function openTab(tabId) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === "tab-" + tabId));
+      if (tabId === "jadwal") renderSchedule();
+      if (tabId === "kalkulator") renderCalculator();
+      if (tabId === "dashboard") renderDashboard();
+    }
+    document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => openTab(b.dataset.tab)));
+    $("btn-open-settings").addEventListener("click", () => openTab("data"));
+
+    // SYNC FORM <-> STATE (2-WAY AUTO-SAVE)
+    function syncFormFromState() {
+      const p = state.profile;
+      $("cfg-nama").value = p.nama || "Kebun 2.1";
+      $("cfg-varietas").value = p.varietas || "tegak";
+      $("cfg-tanggal").value = p.tanggal || "";
+      $("cfg-musim").value = p.musim || "hujan";
+      $("cfg-pop").value = p.pop || 3000;
+      $("cfg-luas").value = p.luas || 1000;
+      $("cfg-dataran").value = p.dataran || "tinggi";
+      $("cfg-tangki").value = String(p.tangki || 20);
+      $("cfg-ml").value = p.ml || 100;
+      $("cfg-sdm").value = p.sdm || "";
+      $("cfg-gelas").value = p.gelas || "";
+      $("cfg-catatan").value = p.catatan || "";
+
+      $("calc-tangki").value = String(p.tangki || 20);
+      $("calc-ml").value = p.ml || 100;
+      $("calc-sdm").value = p.sdm || "";
+      $("calc-gelas").value = p.gelas || "";
+      activeSeasonView = p.musim || "hujan";
+    }
+
+    function updateProfileField(field, val, instant = false) {
+      state.profile[field] = val;
+      state.profileUpdatedAt = Date.now();
+      if (field === "musim") activeSeasonView = val;
+      if (field === "tangki") { $("cfg-tangki").value = String(val); $("calc-tangki").value = String(val); }
+      if (field === "ml") { $("cfg-ml").value = val; $("calc-ml").value = val; }
+      if (field === "sdm") { $("cfg-sdm").value = val; $("calc-sdm").value = val; }
+      if (field === "gelas") { $("cfg-gelas").value = val; $("calc-gelas").value = val; }
+      scheduleSave(instant);
+      renderAll();
+    }
+
+    const bindCfg = (id, field, isNum = false, instant = false) => {
+      const el = $(id);
+      const evt = (el.tagName === "SELECT" || el.type === "date") ? "change" : "input";
+      el.addEventListener(evt, () => updateProfileField(field, isNum ? (Number(el.value) || 0) : el.value, instant || evt === "change"));
+    };
+    bindCfg("cfg-nama", "nama");
+    bindCfg("cfg-varietas", "varietas", false, true);
+    bindCfg("cfg-tanggal", "tanggal", false, true);
+    bindCfg("cfg-musim", "musim", false, true);
+    bindCfg("cfg-pop", "pop", true);
+    bindCfg("cfg-luas", "luas", true);
+    bindCfg("cfg-dataran", "dataran", false, true);
+    bindCfg("cfg-tangki", "tangki", true, true);
+    bindCfg("cfg-ml", "ml", true);
+    bindCfg("cfg-sdm", "sdm");
+    bindCfg("cfg-gelas", "gelas");
+    bindCfg("cfg-catatan", "catatan");
+
+    // 2-way sync from Kalkulator inputs back to profile
+    $("calc-tangki").addEventListener("change", () => updateProfileField("tangki", Number($("calc-tangki").value) || 20, true));
+    $("calc-ml").addEventListener("input", () => updateProfileField("ml", Number($("calc-ml").value) || 100));
+    $("calc-sdm").addEventListener("input", () => updateProfileField("sdm", $("calc-sdm").value));
+    $("calc-gelas").addEventListener("input", () => updateProfileField("gelas", $("calc-gelas").value));
+    $("calc-resep").addEventListener("change", renderCalculator);
+
+    // RENDER DASHBOARD
+    function renderDashboard() {
+      const p = state.profile;
+      const tgl = parseYMD(p.tanggal);
+      const today = todayDate();
+      const hst = tgl ? diffDays(tgl, today) : null;
+      const rows = DATA[p.musim || "hujan"];
+      const activeTasks = rows.filter(r => r.fert || r.spray);
+      const doneCount = activeTasks.filter(r => isChecked(p.musim, r.hst)).length;
+      const pct = activeTasks.length ? Math.round((doneCount / activeTasks.length) * 100) : 0;
+
+      $("header-hst").textContent = hst === null ? "HST: -" : (hst < 0 ? `Pra-tanam (${hst})` : `HST ke-${hst}`);
+      $("dash-hst").textContent = hst === null ? "-" : (hst < 0 ? `${hst} HST` : `HST ${hst}`);
+      $("dash-kebun").textContent = p.nama || "Kebun 2.1";
+      $("dash-fase").textContent = hst === null ? "-" : (hst <= 49 ? "Vegetatif" : (hst <= 99 ? "Generatif" : "Pasca Panen"));
+      $("dash-musim").textContent = p.musim === "hujan" ? "Hujan" : "Kemarau";
+      $("dash-tangki").textContent = `Tangki ${p.tangki} L (${Number(p.tangki) === 16 ? "0,8×" : "1,0×"})`;
+      $("dash-pop").textContent = Number(p.pop || 0).toLocaleString("id-ID");
+      $("dash-luas").textContent = `${Number(p.luas || 0).toLocaleString("id-ID")} m² • ${p.dataran === "tinggi" ? "DT" : "DR"}`;
+      $("dash-progress").textContent = `${pct}%`;
+      $("dash-progress-sub").textContent = `${doneCount}/${activeTasks.length} kegiatan`;
+
+      $("dash-no-date").classList.toggle("hidden", Boolean(tgl));
+
+      // Overdue
+      const overdue = tgl ? activeTasks.filter(r => r.hst < hst && !isChecked(p.musim, r.hst)) : [];
+      $("dash-overdue-wrap").classList.toggle("hidden", overdue.length === 0);
+      $("dash-overdue-count").textContent = overdue.length;
+      const btnToggleOv = $("btn-toggle-overdue");
+      btnToggleOv.classList.toggle("hidden", overdue.length <= 5);
+      btnToggleOv.textContent = showAllOverdue ? "Ringkas (5)" : `Tampilkan Semua (${overdue.length})`;
+      const ovShow = showAllOverdue ? overdue : overdue.slice(-5);
+      $("dash-overdue-list").innerHTML = ovShow.map(r => dashCardHTML(p.musim, r, tgl, hst, true)).join("");
+
+      // Today
+      const todayRows = tgl ? rows.filter(r => r.hst === hst && (r.fert || r.spray || r.phys)) : [];
+      $("dash-today-list").innerHTML = !tgl
+        ? `<p class="small">Atur tanggal tanam untuk melihat tugas hari ini.</p>`
+        : (todayRows.length
+            ? todayRows.map(r => dashCardHTML(p.musim, r, tgl, hst, false)).join("")
+            : `<div class="callout">Tidak ada jadwal pemupukan/penyemprotan tepat hari ini (${hst} HST).</div>`);
+
+      // Next nearest fert & next nearest spray
+      const fromH = tgl ? Math.max(0, hst) : 0;
+      const nextFert = rows.find(r => r.hst > fromH && r.fert);
+      const nextSpray = rows.find(r => r.hst > fromH && r.spray);
+      const nextList = [];
+      if (nextFert) nextList.push(nextFert);
+      if (nextSpray && (!nextFert || nextSpray.hst !== nextFert.hst)) nextList.push(nextSpray);
+      nextList.sort((a, b) => a.hst - b.hst);
+      $("dash-next-list").innerHTML = nextList.length
+        ? nextList.map(r => dashCardHTML(p.musim, r, tgl, hst, false)).join("")
+        : `<p class="small">Seluruh jadwal 1–99 HST telah terlewati. Lanjutkan panduan di tab Pasca Panen.</p>`;
+
+      // Physical reminders
+      const phys = [];
+      if (hst === null || (hst >= 1 && hst <= 15)) {
+        phys.push(`<div class="callout warn"><strong>1–15 HST (Hal. 21):</strong> Tidak ada penyemprotan. Lakukan <strong>pemasangan ajir</strong> di sela kegiatan kocor.</div>`);
+      }
+      if (hst === null || (hst >= 48 && hst <= 55)) {
+        phys.push(`<div class="callout warn"><strong>48–55 HST (Hal. 24–26):</strong> Awal generatif — perempelan tunas air (sisakan 2–3 batang utama), buang daun tua bawah cabang Y, pasang tali kait antar ajir 2×${p.musim === "hujan" ? ", dan semprot protektif Mancozeb 3 sdm + Metalaksil 1 sdm/tangki (1×)." : "."}</div>`);
+      }
+      $("dash-phys-list").innerHTML = phys.length ? phys.join("") : `<p class="small">Tidak ada pengingat SOP fisik khusus pada ${hst} HST.</p>`;
+    }
+
+    function dashCardHTML(season, r, tgl, curHst, isOverdue) {
+      const done = isChecked(season, r.hst);
+      const dt = tgl ? fmtShort(addDays(tgl, r.hst)) : "";
+      const diff = curHst !== null
+        ? (r.hst === curHst ? "Hari ini" : (r.hst > curHst ? `${r.hst - curHst} hari lagi` : `${curHst - r.hst} hari lalu`))
+        : "";
+      return `
+        <div class="task-item ${done ? "done" : ""} ${isOverdue ? "overdue" : ""}">
+          <div class="task-head">
+            <div style="flex:1;min-width:200px">
+              <div class="task-title">${r.hst} HST ${dt ? `• ${dt}` : ""} ${diff ? `<span class="badge ${isOverdue ? "danger" : "veg"}">${diff}</span>` : ""}</div>
+              ${r.fert ? `<div class="small" style="color:var(--ink);margin-top:3px"><strong>🌱 Pupuk:</strong> ${r.fert}</div>` : ""}
+              ${r.spray ? `<div class="small" style="color:var(--ink);margin-top:3px"><strong>💨 Semprot:</strong> ${r.spray}</div>` : ""}
+            </div>
+            <div class="row noprint">
+              <button class="btn small ${done ? "ghost" : ""}" data-toggle="${season}_${r.hst}">${done ? "✓ Selesai" : "Tandai Selesai"}</button>
+              <button class="btn small ghost" data-jump-sched="${season}_${r.hst}">Lihat di Jadwal</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // RENDER SCHEDULE 1–99 HST
+    function findNext(rows, fromHst, field) {
+      for (let i = fromHst; i < rows.length; i++) if (rows[i][field]) return rows[i].hst;
+      return null;
+    }
+
+    function renderSchedule() {
+      const s = activeSeasonView;
+      const rows = DATA[s];
+      const tgl = parseYMD(state.profile.tanggal);
+      const today = todayDate();
+      const curHst = tgl ? diffDays(tgl, today) : null;
+      const q = schedSearch.trim().toLowerCase();
+
+      document.querySelectorAll(".subtab-btn").forEach(b => b.classList.toggle("active", b.dataset.season === s));
+      $("sched-table-wrap").className = "table-wrap " + (s === "hujan" ? "theme-rain" : "theme-dry");
+      $("sched-note").className = "callout " + (s === "hujan" ? "rain" : "warn");
+      $("sched-note").innerHTML = s === "hujan"
+        ? "<strong>Musim Hujan (Hal. 20–26, 34–39, 58):</strong> Semprot generatif 5 bahan dapat dilarutkan bersamaan dalam 1 tangki sesuai hal. 38–39."
+        : "<strong>Musim Kemarau (Hal. 20–21, 29–32, 59–61):</strong> Termasuk kocor 5, 10, 15 HST (hal. 59). Semprot generatif <strong>TANPA Azoksistrobin</strong> (hal. 61).";
+
+      $("sched-jumps").innerHTML = MILESTONES.map(h =>
+        `<a class="jump-link" href="#row-${s}-${h}" data-scroll="row-${s}-${h}">${h} HST</a>`
+      ).join("");
+
+      $("sched-tbody").innerHTML = rows.map(r => {
+        const done = isChecked(s, r.hst);
+        const hasAny = Boolean(r.fert || r.spray || r.phys);
+        let show = true;
+        if (schedFilter === "active" && !hasAny) show = false;
+        if (schedFilter === "fert" && !r.fert) show = false;
+        if (schedFilter === "spray" && !r.spray) show = false;
+        if (schedFilter === "undone" && (done || !(r.fert || r.spray))) show = false;
+        if (schedFilter === "week") {
+          const baseH = curHst !== null ? curHst : 1;
+          if (r.hst < baseH || r.hst > baseH + 7) show = false;
+        }
+        if (q && !`${r.hst} hst ${r.fert} ${r.spray} ${r.phys} ${r.hal}`.toLowerCase().includes(q)) show = false;
+
+        const nf = findNext(rows, r.hst, "fert");
+        const ns = findNext(rows, r.hst, "spray");
+        const nextLinks = [
+          nf ? `<a class="jump-link fert" href="#row-${s}-${nf}" data-scroll="row-${s}-${nf}">Pupuk ${nf}</a>` : "",
+          ns ? `<a class="jump-link spray" href="#row-${s}-${ns}" data-scroll="row-${s}-${ns}">Semprot ${ns}</a>` : ""
+        ].filter(Boolean).join(" ") || `<span class="small">—</span>`;
+
+        const dtStr = tgl ? fmtShort(addDays(tgl, r.hst)) : "—";
+        const cls = [r.fert && r.spray ? "row-both" : (!hasAny ? "row-empty" : ""), done ? "row-done" : ""].join(" ");
+        return `
+          <tr id="row-${s}-${r.hst}" class="${cls}" style="${show ? "" : "display:none"}">
+            <td style="text-align:center"><input type="checkbox" data-cb="${s}_${r.hst}" ${done ? "checked" : ""} aria-label="Selesai ${r.hst} HST"></td>
+            <td><strong>${r.hst} HST</strong><br><span class="small">${dtStr}</span> <span class="badge ${r.hst <= 49 ? "veg" : "gen"}">${r.hst <= 49 ? "Veg" : "Gen"}</span></td>
+            <td>${r.fert || `<span class="muted">—</span>`}</td>
+            <td>${r.spray || `<span class="muted">—</span>`}</td>
+            <td>${r.phys || `<span class="muted">—</span>`}</td>
+            <td class="small">${r.hal}</td>
+            <td>${nextLinks}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    // RENDER CALCULATOR
+    function renderCalculator() {
+      const p = state.profile;
+      const luas = Number(p.luas) || 1000;
+      const fLuas = luas / 1000;
+      const isDT = p.dataran === "tinggi";
+      $("calc-dasar-info").textContent = `Dihitung otomatis untuk luas ${luas.toLocaleString("id-ID")} m² (${isDT ? "Dataran Tinggi" : "Dataran Rendah"}).`;
+      $("calc-dasar-body").innerHTML = [
+        ["Kapur Dolomit (sak @25 kg)", "5 sak", "30 sak", `${fmtNum((isDT ? 5 : 30) * fLuas)} sak`],
+        ["Kohe Fermentasi (sak @25 kg)", "30 sak", "20 sak", `${fmtNum((isDT ? 30 : 20) * fLuas)} sak`],
+        ["Phosphate Granul (sak @50 kg)", "1 sak", "1 sak", `${fmtNum(1 * fLuas)} sak`]
+      ].map(r => `<tr><td><strong>${r[0]}</strong></td><td>${r[1]}</td><td>${r[2]}</td><td><strong>${r[3]}</strong></td></tr>`).join("");
+
+      const resep = RESEP[$("calc-resep").value];
+      const ml = Number($("calc-ml").value) || 100;
+      const tangki = Number($("calc-tangki").value) || 20;
+      const pop = Number(p.pop) || 3000;
+      const fTangki = tangki / 20;
+      const totalAir = (pop * ml) / 1000;
+      const jmlTangki = totalAir / tangki;
+      const gSdm = Number($("calc-sdm").value) || 0;
+      const gGelas = Number($("calc-gelas").value) || 0;
+
+      $("calc-ringkas").innerHTML = `Populasi <strong>${pop.toLocaleString("id-ID")}</strong> × ${ml} ml = <strong>${fmtNum(totalAir)} L air</strong> → <strong>${fmtNum(jmlTangki)} tangki</strong> (${tangki} L, faktor <strong>${fmtNum(fTangki)}×</strong>).`;
+      $("calc-resep-body").innerHTML = resep.items.map(it => {
+        const perT = it.q * fTangki;
+        const tot = perT * jmlTangki;
+        let conv = "—";
+        if (it.u === "g") conv = tot >= 1000 ? `${fmtNum(tot / 1000)} kg` : `${fmtNum(tot)} g`;
+        else if (it.u === "ml") conv = tot >= 1000 ? `${fmtNum(tot / 1000)} L` : `${fmtNum(tot)} ml`;
+        else if (it.u === "sdm" && gSdm > 0) conv = `${fmtNum(tot * gSdm)} g`;
+        else if (it.u === "gelas" && gGelas > 0) conv = `${fmtNum((tot * gGelas) / 1000)} kg`;
+        return `<tr><td><strong>${it.n}</strong></td><td>${it.q} ${it.u}</td><td>${fmtNum(perT)} ${it.u}</td><td><strong>${fmtNum(tot)} ${it.u}</strong></td><td>${conv}</td></tr>`;
+      }).join("");
+    }
+
+    function renderOPT() {
+      const q = ($("opt-search").value || "").trim().toLowerCase();
+      $("opt-tbody").innerHTML = OPT_LIST.filter(r => !q || r.join(" ").toLowerCase().includes(q))
+        .map(r => `<tr><td><strong>${r[0]}</strong></td><td>${r[1]}</td><td>${r[2]}</td><td class="small">${r[3]}</td></tr>`).join("");
+    }
+    $("opt-search").addEventListener("input", renderOPT);
+
+    function renderAll() {
+      renderDashboard();
+      renderSchedule();
+      renderCalculator();
+      renderOPT();
+    }
+
+    // SCROLL & HIGHLIGHT HELPER
+    function scrollToRow(id) {
+      let el = document.getElementById(id);
+      if (el && el.style.display === "none") {
+        schedFilter = "all"; schedSearch = ""; $("sched-search").value = "";
+        document.querySelectorAll("#sched-filters .pill-btn").forEach(b => b.classList.toggle("active", b.dataset.filter === "all"));
+        renderSchedule();
+        el = document.getElementById(id);
+      }
+      if (!el) return;
+      el.scrollIntoView({ behavior: "smooth", block: "center" });
+      el.classList.remove("row-highlight");
+      void el.offsetWidth;
+      el.classList.add("row-highlight");
+    }
+
+    // GLOBAL CLICK & CHANGE DELEGATION
+    document.addEventListener("click", e => {
+      const tg = e.target.closest("[data-toggle]");
+      if (tg) { const [s, h] = tg.dataset.toggle.split("_"); toggleCheck(s, Number(h)); return; }
+
+      const js = e.target.closest("[data-jump-sched]");
+      if (js) {
+        const [s, h] = js.dataset.jumpSched.split("_");
+        activeSeasonView = s; schedFilter = "all"; schedSearch = ""; $("sched-search").value = "";
+        document.querySelectorAll("#sched-filters .pill-btn").forEach(b => b.classList.toggle("active", b.dataset.filter === "all"));
+        openTab("jadwal");
+        setTimeout(() => scrollToRow(`row-${s}-${h}`), 60);
+        return;
+      }
+
+      const sc = e.target.closest("[data-scroll]");
+      if (sc) { e.preventDefault(); scrollToRow(sc.dataset.scroll); return; }
+
+      const sb = e.target.closest(".subtab-btn");
+      if (sb) { activeSeasonView = sb.dataset.season; renderSchedule(); return; }
+
+      const pb = e.target.closest("#sched-filters .pill-btn");
+      if (pb) {
+        schedFilter = pb.dataset.filter;
+        document.querySelectorAll("#sched-filters .pill-btn").forEach(b => b.classList.toggle("active", b === pb));
+        renderSchedule();
+      }
+    });
+
+    document.addEventListener("change", e => {
+      const cb = e.target.closest("[data-cb]");
+      if (cb) { const [s, h] = cb.dataset.cb.split("_"); toggleCheck(s, Number(h), cb.checked); }
+    });
+
+    $("btn-toggle-overdue").addEventListener("click", () => { showAllOverdue = !showAllOverdue; renderDashboard(); });
+    $("sched-search").addEventListener("input", e => { schedSearch = e.target.value; renderSchedule(); });
+
+    // LAYER 4: BACKUP JSON, IMPORT JSON, SELF-SAVING HTML, RESET
+    $("btn-export-json").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `backup_cabai_${(state.profile.nama || "kebun").replace(/[^a-z0-9]+/gi, "_")}.json`;
+      a.click();
+      toast("Backup JSON diekspor.");
+    });
+
+    $("btn-import-json").addEventListener("click", () => $("file-json").click());
+    $("file-json").addEventListener("change", e => {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || "{}"));
+          const res = mergeStates(state, parsed);
+          state = res.state;
+          syncFormFromState();
+          persistAll("local");
+          renderAll();
+          logSync("Impor backup JSON berhasil");
+          toast("Backup JSON berhasil diimpor.");
+        } catch (err) { toast("File JSON tidak valid."); }
+      };
+      reader.readAsText(f);
+      e.target.value = "";
+    });
+
+    $("btn-download-html").addEventListener("click", () => {
+      const clone = document.documentElement.cloneNode(true);
+      const emb = clone.querySelector("#embedded-state");
+      if (emb) emb.textContent = JSON.stringify(state);
+      const htmlStr = "<!DOCTYPE html>\n" + clone.outerHTML;
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([htmlStr], { type: "text/html;charset=utf-8" }));
+      a.download = "Aplikasi_Terpadu_Budidaya_Cabai_Metode_Mas_Udin.html";
+      a.click();
+      logSync("Unduh HTML + Data Tertanam selesai");
+      toast("File HTML + data tertanam diunduh.");
+    });
+
+    $("btn-reset-checks").addEventListener("click", () => {
+      askConfirm("Reset semua centang selesai?", "Seluruh tanda centang 1–99 HST akan dikosongkan dan disinkronkan ke semua tab.", () => {
+        const now = Date.now();
+        for (const k of Object.keys(state.completedChecks)) {
+          state.completedChecks[k] = { done: false, ts: now };
+        }
+        persistAll("local");
+        renderAll();
+        logSync("Semua centang direset");
+        toast("Centang selesai telah direset.");
+      });
+    });
+
+    // BOOTSTRAP
+    async function bootstrap() {
+      if (navigator.storage && navigator.storage.persist) {
+        try {
+          const granted = await navigator.storage.persist();
+          $("st-persist").textContent = granted ? "Aktif (Dilindungi Browser)" : "Standar Browser";
+        } catch (e) { $("st-persist").textContent = "Tidak didukung"; }
+      } else {
+        $("st-persist").textContent = "Tidak didukung";
+      }
+
+      let lsState = null;
+      try { const raw = localStorage.getItem(LS_KEY); if (raw) lsState = JSON.parse(raw); } catch (e) {}
+      const idbState = await idbGet();
+      const embState = readEmbeddedState();
+
+      if (lsState) state = mergeStates(state, lsState).state;
+      if (idbState) state = mergeStates(state, idbState).state;
+      if (!lsState && !idbState) {
+        const migrated = migrateLegacyLS();
+        if (migrated) state = mergeStates(state, migrated).state;
+        else if (embState) { state = mergeStates(state, embState).state; logSync("Memulihkan data tertanam dari HTML"); }
+      }
+
+      syncFormFromState();
+      renderAll();
+      await persistAll("remote");
+      initCloudSync();
+      logSync("Aplikasi siap • Penyimpanan permanen & sinkronisasi multi-tab aktif");
+    }
+
+    bootstrap();
+  </script>
+
+</body></html>
