@@ -391,6 +391,50 @@ body { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px)) !important;
   color: #ffffff;
 }
 @media print { .bottom-nav { display: none !important; } }
+
+/* DESAIN 2: KONTRAS TINGGI LAPANGAN (OUTDOOR) */
+:root {
+  --bg: #ffffff !important;
+  --surface: #ffffff !important;
+  --card: #ffffff !important;
+  --text: #0f172a !important;
+  --ink: #0f172a !important;
+  --muted: #334155 !important;
+  --accent: #15803d !important;
+  --primary: #15803d !important;
+  --primary-2: #16a34a !important;
+  --border: #14532d !important;
+  --line: #14532d !important;
+}
+body {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  font-size: 16.5px !important;
+}
+.card, section.card {
+  background: #ffffff !important;
+  border: 2px solid #14532d !important;
+  border-radius: 14px !important;
+  box-shadow: none !important;
+}
+.btn, button:not(.ghost):not(.chip):not(.icon-btn) {
+  background: #16a34a !important;
+  color: #ffffff !important;
+  border: 2px solid #14532d !important;
+  font-weight: 700 !important;
+}
+.btn:hover, button:not(.ghost):not(.chip):not(.icon-btn):hover {
+  background: #15803d !important;
+}
+.bottom-nav {
+  background: #ffffff !important;
+  border-top: 2px solid #14532d !important;
+}
+.bottom-nav a.active {
+  background: #16a34a !important;
+  color: #ffffff !important;
+}
+
 </style>
 </head>
 <body>
