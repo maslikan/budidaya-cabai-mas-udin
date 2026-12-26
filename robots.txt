@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://maslikan.github.io/budidaya-cabai-mas-udin/sitemap.xml
