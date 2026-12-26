@@ -59,13 +59,21 @@
     th, td { border-color:#999; }
   }
 
-/* TOP NAVIGATION BAR */
-.top-nav {
+/* TOP SHELL: NAV LEFT + INFO RIGHT */
+.top-shell {
   position: sticky;
-  top: 8px;
+  top: 6px;
   z-index: 999;
-  width: fit-content;
-  margin: 8px auto;
+  max-width: 1100px;
+  margin: 6px auto;
+  padding: 0 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.top-nav {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   gap: 4px;
@@ -80,11 +88,11 @@
 .top-nav a {
   display: grid;
   place-items: center;
-  width: 42px;
-  height: 38px;
-  border-radius: 10px;
+  width: 38px;
+  height: 36px;
+  border-radius: 9px;
   text-decoration: none;
-  font-size: 1.2rem;
+  font-size: 1.15rem;
   color: #14532d;
   transition: background 0.15s ease;
 }
@@ -95,7 +103,32 @@
   background: #16a34a;
   color: #ffffff;
 }
-@media print { .top-nav { display: none !important; } }
+.top-info {
+  flex: 1;
+  min-width: 210px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 6px 12px;
+  background: rgba(255, 255, 255, 0.20);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 2px solid #14532d;
+  border-radius: 14px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+.top-info .pill {
+  background: rgba(220, 252, 231, 0.85);
+  color: #14532d;
+  padding: 3px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+@media print { .top-shell { display: none !important; } }
 /* DESAIN 2: KONTRAS TINGGI LAPANGAN (OUTDOOR) */
 :root {
   --bg: #ffffff !important;
@@ -133,13 +166,20 @@ body {
 </style>
 </head>
 <body>
-<nav class="top-nav" aria-label="Navigasi Utama">
-  <a href="index.html" title="Beranda" aria-label="Beranda">🏠</a>
-  <a href="kalender-hst.html" class="active" title="Kalender HST" aria-label="Kalender HST">📅</a>
-  <a href="aplikasi-terpadu.html" title="Aplikasi Terpadu" aria-label="Aplikasi Terpadu">📘</a>
-  <a href="panduan-lapangan.html" title="Panduan Lapangan" aria-label="Panduan Lapangan">🌱</a>
-  <a href="kalender-hst.html#setup-card" title="Input Data Tanaman" aria-label="Input Data Tanaman">⚙️</a>
-</nav>
+<div class="top-shell">
+  <nav class="top-nav" aria-label="Navigasi Utama">
+    <a href="index.html" title="Beranda" aria-label="Beranda">🏠</a>
+    <a href="kalender-hst.html" class="active" title="Kalender HST" aria-label="Kalender HST">📅</a>
+    <a href="aplikasi-terpadu.html" title="Aplikasi Terpadu" aria-label="Aplikasi Terpadu">📘</a>
+    <a href="panduan-lapangan.html" title="Panduan Lapangan" aria-label="Panduan Lapangan">🌱</a>
+    <a href="kalender-hst.html#setup-card" title="Input Data Tanaman" aria-label="Input Data Tanaman">⚙️</a>
+  </nav>
+  <div class="top-info">
+    <span class="pill" id="hdr-date">📆 ...</span>
+    <span class="pill" id="hdr-hst">🌱 HST: -</span>
+    <span class="pill" id="hdr-weather">🌡️ ...</span>
+  </div>
+</div>
 
 <header>
   <h1>Kalender HST Cabai</h1>
@@ -674,6 +714,70 @@ body {
   cekStatusNotif();
   renderSemua();
   kirimPengingat();
+})();
+</script>
+
+
+<script>
+(function() {
+  const elDate = document.getElementById("hdr-date");
+  const elHst = document.getElementById("hdr-hst");
+  const elWeather = document.getElementById("hdr-weather");
+  if (elDate) {
+    elDate.textContent = "📆 " + new Date().toLocaleDateString("id-ID", {
+      weekday: "short", day: "numeric", month: "short", year: "numeric"
+    });
+  }
+  if (elHst) {
+    try {
+      let tgl = null;
+      const rawK = localStorage.getItem("kalender_hst_cabai_v1");
+      if (rawK) {
+        const d = JSON.parse(rawK);
+        if (d && d.tanggal) tgl = d.tanggal;
+      }
+      if (!tgl) {
+        const rawA = localStorage.getItem("cabai_mas_udin_v1") || localStorage.getItem("app_cabai_v1");
+        if (rawA) {
+          const d = JSON.parse(rawA);
+          if (d && (d.tanggalTanam || d.tanggal)) tgl = d.tanggalTanam || d.tanggal;
+        }
+      }
+      if (tgl) {
+        const start = new Date(tgl + "T00:00:00");
+        const now = new Date();
+        const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        const diff = Math.floor((today - start) / 86400000);
+        elHst.textContent = diff >= 0 ? "🌱 " + diff + " HST" : "🌱 H" + diff;
+      } else {
+        elHst.textContent = "🌱 HST: -";
+      }
+    } catch (e) {
+      elHst.textContent = "🌱 HST: -";
+    }
+  }
+  if (elWeather && navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(
+      function(pos) {
+        const lat = pos.coords.latitude.toFixed(4);
+        const lon = pos.coords.longitude.toFixed(4);
+        fetch("https://api.open-meteo.com/v1/forecast?latitude=" + lat + "&longitude=" + lon + "&current=temperature_2m,relative_humidity_2m")
+          .then(r => r.json())
+          .then(data => {
+            if (data && data.current) {
+              const t = Math.round(data.current.temperature_2m);
+              const h = Math.round(data.current.relative_humidity_2m);
+              elWeather.textContent = "🌡️ " + t + "°C · 💧 " + h + "%";
+            }
+          })
+          .catch(() => { elWeather.textContent = "🌡️ -°C · 💧 -%"; });
+      },
+      function() { elWeather.textContent = "📍 Lokasi off"; },
+      { timeout: 8000 }
+    );
+  } else if (elWeather) {
+    elWeather.textContent = "🌡️ -°C · 💧 -%";
+  }
 })();
 </script>
 
