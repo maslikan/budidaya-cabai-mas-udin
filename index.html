@@ -2,378 +2,87 @@
 <html lang="id">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#14532d">
-  <title>Budidaya Cabai — Metode Mas Udin</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#16723c">
+  <meta name="description" content="Panduan, kalender HST, aplikasi terpadu, dan toko kebutuhan budidaya cabai Metode Mas Udin.">
+  <title>Budidaya Cabai Mas Udin | Modern Fresh</title>
   <style>
-    :root {
-      --bg: #f3f7f4;
-      --surface: #ffffff;
-      --ink: #102418;
-      --muted: #4f6458;
-      --line: #d4e1d9;
-      --primary: #14532d;
-      --primary-2: #166534;
-      --primary-soft: #dcfce7;
-      --amber: #b45309;
-      --amber-bg: #fef3c7;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      line-height: 1.5;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-    header {
-      background: linear-gradient(135deg, #0c351c 0%, var(--primary) 55%, var(--primary-2) 100%);
-      color: #fff;
-      padding: 28px 18px 24px;
-      text-align: center;
-    }
-    header h1 {
-      margin: 0 0 6px;
-      font-size: clamp(1.35rem, 4vw, 1.85rem);
-      font-weight: 800;
-    }
-    header p {
-      margin: 0 auto;
-      max-width: 560px;
-      color: #d1fae5;
-      font-size: 0.95rem;
-    }
-    main {
-      flex: 1;
-      max-width: 720px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 22px 16px 36px;
-    }
-    .cards {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
-    }
-    @media (min-width: 640px) {
-      .cards { grid-template-columns: 1fr 1fr; }
-    }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 22px 18px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      box-shadow: 0 6px 20px -10px rgba(16, 36, 24, 0.14);
-    }
-    .badge {
-      display: inline-block;
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-      width: fit-content;
-    }
-    .badge.green { background: var(--primary-soft); color: var(--primary); }
-    .badge.amber { background: var(--amber-bg); color: var(--amber); }
-    .card h2 {
-      margin: 0 0 8px;
-      font-size: 1.2rem;
-      color: var(--ink);
-    }
-    .card p {
-      margin: 0 0 18px;
-      color: var(--muted);
-      font-size: 0.94rem;
-    }
-    .btn {
-      display: block;
-      text-align: center;
-      text-decoration: none;
-      background: var(--primary);
-      color: #fff;
-      font-weight: 700;
-      padding: 14px 16px;
-      border-radius: 12px;
-      font-size: 1rem;
-      min-height: 48px;
-      transition: background 0.15s ease;
-    }
-    .btn:hover { background: var(--primary-2); }
-    .tips {
-      margin-top: 22px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-left: 4px solid var(--primary);
-      border-radius: 12px;
-      padding: 14px 16px;
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-    .tips strong { color: var(--ink); }
-    footer {
-      text-align: center;
-      padding: 16px;
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
-  
-/* TOP NAVIGATION BAR */
-.top-nav {
-  position: sticky;
-  top: 8px;
-  z-index: 999;
-  width: fit-content;
-  margin: 8px auto;
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 4px;
-  padding: 4px 6px;
-  background: rgba(255, 255, 255, 0.20);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 2px solid #14532d;
-  border-radius: 14px;
-  box-shadow: 0 4px 16px rgba(16, 36, 24, 0.12);
-}
-.top-nav a {
-  display: grid;
-  place-items: center;
-  width: 42px;
-  height: 38px;
-  border-radius: 10px;
-  text-decoration: none;
-  font-size: 1.2rem;
-  color: #14532d;
-  transition: background 0.15s ease;
-}
-.top-nav a:hover { background: rgba(220, 252, 231, 0.7); }
-.top-nav a.active { background: #16a34a; color: #ffffff; }
-@media print { .top-nav { display: none !important; } }
-/* DESAIN 2: KONTRAS TINGGI LAPANGAN (OUTDOOR) */
-:root {
-  --bg: #ffffff !important;
-  --surface: #ffffff !important;
-  --card: #ffffff !important;
-  --text: #0f172a !important;
-  --ink: #0f172a !important;
-  --muted: #334155 !important;
-  --accent: #15803d !important;
-  --primary: #15803d !important;
-  --primary-2: #16a34a !important;
-  --border: #14532d !important;
-  --line: #14532d !important;
-}
-body {
-  background: #ffffff !important;
-  color: #0f172a !important;
-  font-size: 16.5px !important;
-}
-.card, section.card {
-  background: #ffffff !important;
-  border: 2px solid #14532d !important;
-  border-radius: 14px !important;
-  box-shadow: none !important;
-}
-.btn, button:not(.ghost):not(.chip):not(.icon-btn) {
-  background: #16a34a !important;
-  color: #ffffff !important;
-  border: 2px solid #14532d !important;
-  font-weight: 700 !important;
-}
-.btn:hover, button:not(.ghost):not(.chip):not(.icon-btn):hover {
-  background: #15803d !important;
-}
-
-/* PANEL INFO & CUACA BERANDA */
-.info-panel {
-  background: #ffffff;
-  border: 2px solid #14532d;
-  border-radius: 14px;
-  padding: 16px;
-  margin-bottom: 18px;
-}
-.info-top {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 12px;
-}
-.info-pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-.info-pill {
-  background: #dcfce7;
-  color: #14532d;
-  border: 1px solid #14532d;
-  padding: 4px 10px;
-  border-radius: 999px;
-  font-size: 0.85rem;
-  font-weight: 700;
-}
-.weather-now {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-  margin-bottom: 14px;
-}
-.w-box {
-  border: 1px solid #14532d;
-  border-radius: 10px;
-  padding: 8px;
-  text-align: center;
-  background: #f8fafc;
-}
-.w-box .w-val { font-size: 1.15rem; font-weight: 800; color: #14532d; }
-.w-box .w-lbl { font-size: 0.75rem; color: #334155; font-weight: 600; }
-.sub-title {
-  font-size: 0.92rem;
-  font-weight: 800;
-  color: #14532d;
-  margin: 12px 0 8px;
-}
-.hourly-strip {
-  display: flex;
-  gap: 8px;
-  overflow-x: auto;
-  padding-bottom: 6px;
-  -webkit-overflow-scrolling: touch;
-}
-.h-item {
-  min-width: 72px;
-  border: 1px solid #14532d;
-  border-radius: 10px;
-  padding: 8px 6px;
-  text-align: center;
-  background: #ffffff;
-  font-size: 0.8rem;
-  flex-shrink: 0;
-}
-.h-item .h-time { font-weight: 700; color: #0f172a; }
-.h-item .h-ico { font-size: 1.2rem; margin: 2px 0; }
-.h-item .h-temp { font-weight: 800; color: #15803d; }
-.h-item .h-rain { font-size: 0.72rem; color: #1d4ed8; font-weight: 600; }
-.daily-list {
-  display: grid;
-  gap: 6px;
-}
-.d-row {
-  display: grid;
-  grid-template-columns: 1.3fr 0.6fr 1fr 0.8fr;
-  align-items: center;
-  padding: 7px 10px;
-  border: 1px solid #d4e1d9;
-  border-radius: 10px;
-  font-size: 0.85rem;
-}
-.d-row .d-day { font-weight: 700; color: #0f172a; }
-.d-row .d-ico { text-align: center; font-size: 1.1rem; }
-.d-row .d-temp { text-align: right; font-weight: 700; color: #14532d; }
-.d-row .d-rain { text-align: right; color: #1d4ed8; font-weight: 600; font-size: 0.8rem; }
-
-</style>
+    :root{--bg:#f5f8f4;--surface:#fff;--ink:#183326;--muted:#64756a;--line:#e1e9e2;--green:#187443;--green2:#239653;--soft:#e8f5eb;--lime:#c9e8a4;--shadow:0 16px 40px rgba(24,67,42,.08)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+    a{color:inherit}.shell{width:min(1160px,calc(100% - 36px));margin:auto}
+    .site-header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(16px);border-bottom:1px solid rgba(225,233,226,.9)}
+    .nav-wrap{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:850;letter-spacing:-.03em}
+    .brand-mark{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#d9f2d7,#a9dcae);display:grid;place-items:center;font-size:23px}
+    .brand small{display:block;color:var(--muted);font-size:11px;font-weight:650;letter-spacing:.02em}
+    .nav-links{display:flex;align-items:center;gap:5px}.nav-links a{padding:9px 12px;border-radius:999px;text-decoration:none;color:#52665a;font-size:13px;font-weight:700}.nav-links a:hover{background:var(--soft);color:var(--green)}
+    .nav-links .nav-cta{background:var(--green);color:white;padding-inline:17px}
+    .hero{padding:54px 0 38px}.hero-panel{position:relative;overflow:hidden;border-radius:30px;padding:clamp(28px,5vw,62px);background:radial-gradient(circle at 85% 18%,rgba(207,239,167,.8),transparent 25%),linear-gradient(115deg,#e7f4e7 0%,#f2f8ec 52%,#d9efce 100%);display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:28px;box-shadow:var(--shadow)}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--green);background:rgba(255,255,255,.78);border:1px solid #d7ead6;border-radius:999px;padding:7px 12px;font-size:12px;font-weight:800}
+    h1{font-size:clamp(34px,5vw,58px);line-height:1.08;letter-spacing:-.055em;margin:18px 0 15px;max-width:650px}
+    h1 span{color:var(--green)}.hero-copy{max-width:570px;color:#536b5a;font-size:16px;margin:0 0 24px}
+    .hero-actions{display:flex;gap:11px;flex-wrap:wrap}.button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 19px;border-radius:13px;text-decoration:none;font-weight:800;font-size:14px;transition:transform .18s,box-shadow .18s}
+    .button:hover{transform:translateY(-2px)}.button.primary{background:var(--green);color:white;box-shadow:0 8px 18px rgba(24,116,67,.2)}.button.secondary{background:white;color:var(--green);border:1px solid #d6e7d7}
+    .hero-art{min-height:250px;display:grid;place-items:center;position:relative}.sun{position:absolute;width:210px;height:210px;border-radius:50%;background:rgba(255,255,255,.5);right:8%;top:4%}
+    .plant{position:relative;font-size:clamp(110px,18vw,190px);filter:drop-shadow(0 18px 12px rgba(46,93,48,.16));transform:rotate(-9deg)}
+    .floating-note{position:absolute;bottom:18px;left:2%;background:white;padding:11px 15px;border-radius:15px;box-shadow:var(--shadow);font-size:12px;font-weight:800;color:var(--green)}
+    .section{padding:24px 0 42px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:20px}.section-head h2{font-size:clamp(23px,3vw,30px);letter-spacing:-.04em;margin:0}.section-head p{margin:5px 0 0;color:var(--muted)}
+    .weather{background:white;border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:var(--shadow);margin-bottom:12px}
+    .weather-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:15px}.weather-title{font-weight:850;font-size:17px}.pills{display:flex;gap:7px;flex-wrap:wrap}.pill{font-size:12px;color:#46624e;background:var(--soft);border-radius:999px;padding:6px 10px;font-weight:750}
+    .weather-now{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}.w-box{background:#f7faf6;border:1px solid #e7eee6;border-radius:15px;padding:13px}.w-val{font-size:25px;font-weight:900;letter-spacing:-.04em;color:var(--green)}.w-lbl{font-size:12px;color:var(--muted);font-weight:650}
+    .sub-title{font-size:13px;font-weight:850;margin:16px 0 9px}.hourly-strip{display:flex;gap:9px;overflow-x:auto;padding-bottom:5px}.h-item{flex:0 0 78px;text-align:center;background:#f7faf6;border:1px solid var(--line);border-radius:13px;padding:10px 6px;font-size:12px}.h-time{font-weight:800}.h-ico{font-size:20px}.h-temp{font-weight:850;color:var(--green)}.h-rain{font-size:11px;color:#3975b9}
+    .daily-list{display:grid;gap:7px}.d-row{display:grid;grid-template-columns:1.3fr .5fr 1fr .8fr;gap:8px;align-items:center;padding:9px 12px;background:#f8faf7;border-radius:11px;font-size:12px}.d-day{font-weight:800}.d-ico{text-align:center}.d-temp{text-align:right;font-weight:800}.d-rain{text-align:right;color:#3975b9;font-weight:700}
+    .feature-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.feature{background:white;border:1px solid var(--line);border-radius:20px;padding:20px;min-height:218px;display:flex;flex-direction:column;box-shadow:0 8px 24px rgba(24,67,42,.045);transition:transform .18s,box-shadow .18s}.feature:hover{transform:translateY(-4px);box-shadow:var(--shadow)}.feature-icon{width:47px;height:47px;border-radius:15px;background:var(--soft);display:grid;place-items:center;font-size:24px;margin-bottom:17px}.feature-tag{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--green);font-weight:900}.feature h3{font-size:17px;line-height:1.25;margin:6px 0 8px;letter-spacing:-.02em}.feature p{font-size:13px;color:var(--muted);margin:0 0 18px}.feature a{margin-top:auto;text-decoration:none;color:var(--green);font-size:13px;font-weight:850}
+    .tip{margin:0 0 42px;border-radius:18px;padding:18px 20px;background:#eaf4e6;border:1px solid #d8e9d2;color:#536a57;font-size:13px}.tip strong{color:#244b30}
+    footer{background:#173c29;color:#d8e9dc;padding:28px 0;font-size:12px}footer .foot{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+    @media(max-width:900px){.feature-grid{grid-template-columns:repeat(2,1fr)}.hero-panel{grid-template-columns:1fr .65fr}.nav-links a{padding:8px}}
+    @media(max-width:640px){.shell{width:min(100% - 26px,1160px)}.nav-wrap{min-height:64px}.brand{font-size:14px}.brand-mark{width:38px;height:38px}.nav-links{gap:2px}.nav-links a{font-size:11px;padding:7px 8px}.nav-links a:not(.nav-cta){display:none}.hero{padding:22px 0 25px}.hero-panel{grid-template-columns:1fr;padding:28px 22px 14px;border-radius:23px;gap:0}.hero-art{min-height:150px}.sun{width:145px;height:145px;right:22%;top:0}.plant{font-size:125px}.floating-note{bottom:0;left:4%}.hero-copy{font-size:14px}.weather{padding:15px}.weather-now{gap:6px}.w-box{padding:10px 7px}.w-val{font-size:21px}.w-lbl{font-size:10px}.feature-grid{gap:10px}.feature{padding:15px;min-height:220px;border-radius:17px}.feature h3{font-size:15px}.feature p{font-size:12px}.section{padding:18px 0 30px}.section-head{display:block}.daily-list{gap:5px}.d-row{grid-template-columns:1.2fr .4fr 1fr .8fr;padding:8px;font-size:11px}}
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+  </style>
 </head>
 <body>
-<nav class="top-nav" aria-label="Navigasi Utama">
-  <a href="index.html" class="active" title="Beranda" aria-label="Beranda">🏠</a>
-  <a href="kalender-hst.html" title="Kalender HST" aria-label="Kalender HST">📅</a>
-  <a href="aplikasi-terpadu.html" title="Aplikasi Terpadu" aria-label="Aplikasi Terpadu">📘</a>
-  <a href="panduan-lapangan.html" title="Panduan Lapangan" aria-label="Panduan Lapangan">🌱</a>
-  <a href="kalender-hst.html#setup-card" title="Input Data Tanaman" aria-label="Input Data Tanaman">⚙️</a>
-</nav>
-
-  <header>
-    <h1>🌶️ Budidaya Cabai — Metode Mas Udin</h1>
-    <p>Alat bantu praktis untuk petani cabai Indonesia. Data tersimpan otomatis di HP Anda.</p>
-  </header>
-
-  <main>
-
-    <section class="info-panel" id="panel-cuaca">
-      <div class="info-top" style="margin-bottom:6px;">
-        <div class="info-pills">
-          <span class="info-pill" id="home-date">📆 ...</span>
-          <span class="info-pill" id="home-coord">📍 Memuat koordinat...</span>
-        </div>
+<header class="site-header">
+  <div class="shell nav-wrap">
+    <a class="brand" href="index.html"><span class="brand-mark">🌶️</span><span>Cabai Mas Udin<small>PANDUAN • KALENDER • TOKO</small></span></a>
+    <nav class="nav-links" aria-label="Navigasi utama">
+      <a href="#fitur">Jelajahi</a><a href="panduan-lapangan.html">Panduan</a><a href="kalender-hst.html">Kalender HST</a><a class="nav-cta" href="toko.html">Kunjungi Toko ↗</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="hero shell">
+    <div class="hero-panel">
+      <div>
+        <span class="eyebrow">🌱 Teman bertani setiap hari</span>
+        <h1>Rawat tanaman dengan lebih <span>terarah.</span></h1>
+        <p class="hero-copy">Satu tempat untuk belajar budidaya cabai, mengatur kegiatan berdasarkan HST, memantau cuaca, dan menemukan kebutuhan pertanian.</p>
+        <div class="hero-actions"><a class="button primary" href="kalender-hst.html">Mulai dari Kalender HST →</a><a class="button secondary" href="panduan-lapangan.html">Baca Panduan</a></div>
       </div>
-      <div id="home-addr" style="font-size:0.82rem;color:#334155;font-weight:600;margin-bottom:12px;">📌 Memuat perkiraan alamat...</div>
-
-      <div class="weather-now">
-        <div class="w-box"><div class="w-val" id="w-temp">-°C</div><div class="w-lbl">Suhu Saat Ini</div></div>
-        <div class="w-box"><div class="w-val" id="w-hum">-%</div><div class="w-lbl">Kelembaban</div></div>
-        <div class="w-box"><div class="w-val" id="w-rain">-%</div><div class="w-lbl">Peluang Hujan</div></div>
-      </div>
-
-      <div class="sub-title">⏱️ Prakiraan 24 Jam ke Depan</div>
-      <div class="hourly-strip" id="hourly-strip">
-        <div style="font-size:0.85rem;color:#334155;">Memuat data 24 jam...</div>
-      </div>
-
-      <div class="sub-title">📅 Prakiraan Cuaca 7 Hari ke Depan</div>
-      <div class="daily-list" id="daily-list">
-        <div style="font-size:0.85rem;color:#334155;">Memuat data 7 hari...</div>
-      </div>
-    </section>
-
-    <div class="cards">
-      <section class="card">
-        <div>
-          <span class="badge green">Harian &amp; Pengingat</span>
-          <h2>📅 Kalender HST Cabai</h2>
-          <p>Hitung Hari Setelah Tanam (HST) otomatis, lihat jadwal pemupukan/penyemprotan hari ini, dan cetak jadwal.</p>
-        </div>
-        <a class="btn" href="kalender-hst.html">Buka Kalender HST</a>
-      </section>
-
-      <section class="card">
-        <div>
-          <span class="badge amber">Panduan Lengkap</span>
-          <h2>📘 Aplikasi Terpadu Budidaya</h2>
-          <p>Panduan lengkap fase vegetatif &amp; generatif, penyesuaian musim hujan/kemarau, dan referensi lapangan.</p>
-        </div>
-        <a class="btn" href="aplikasi-terpadu.html">Buka Aplikasi Terpadu</a>
-      </section>
-
-      <section class="card">
-        <div>
-          <span class="badge green">Lapangan &amp; Fakta</span>
-          <h2>🌱 Panduan Lapangan &amp; Fakta Cabai</h2>
-          <p>Perempelan, pasang ajir &amp; penalian, kondisi ideal HST, antisipasi hujan panjang, cara spray, panen, akar, dan fakta jamur.</p>
-        </div>
-        <a class="btn" href="panduan-lapangan.html">Buka Panduan Lapangan</a>
-      </section>
-
-      <section class="card">
-        <div>
-          <span class="badge amber">Belanja Obat Tani</span>
-          <h2>🛒 Toko Obat Pertanian</h2>
-          <p>Pilih fungisida, insektisida, nutrisi &amp; perekat, transfer ke rekening BRI, lalu kirim bukti transfer ke WhatsApp penjual.</p>
-        </div>
-        <a class="btn" href="toko.html">Buka Toko Pertanian</a>
-      </section>
+      <div class="hero-art" aria-hidden="true"><div class="sun"></div><div class="plant">🌶️</div><div class="floating-note">Tumbuh sehat, panen terencana ✨</div></div>
     </div>
-
-    <div class="tips">
-      <strong>Tips di Lahan:</strong> Simpan halaman ini ke layar utama HP (Menu Chrome → <em>Tambahkan ke layar utama</em>) agar mudah dibuka kapan saja saat di kebun.
+  </section>
+  <section class="section shell" aria-labelledby="weather-heading">
+    <div class="section-head"><div><h2 id="weather-heading">Kondisi cuaca sekitar</h2><p>Informasi cuaca membantu merencanakan pekerjaan di kebun.</p></div></div>
+    <div class="weather" id="panel-cuaca">
+      <div class="weather-top"><div class="weather-title">⛅ Ringkasan cuaca</div><div class="pills"><span class="pill" id="home-date">Memuat tanggal...</span><span class="pill" id="home-coord">Memuat lokasi...</span></div></div>
+      <div id="home-addr" style="font-size:12px;color:#64756a;margin-bottom:13px">Lokasi perkiraan akan ditampilkan jika izin lokasi diberikan.</div>
+      <div class="weather-now"><div class="w-box"><div class="w-val" id="w-temp">–°C</div><div class="w-lbl">Suhu saat ini</div></div><div class="w-box"><div class="w-val" id="w-hum">–%</div><div class="w-lbl">Kelembapan</div></div><div class="w-box"><div class="w-val" id="w-rain">–%</div><div class="w-lbl">Peluang hujan</div></div></div>
+      <div class="sub-title">Prakiraan beberapa jam ke depan</div><div class="hourly-strip" id="hourly-strip"><div class="pill">Memuat data cuaca...</div></div>
+      <div class="sub-title">Prakiraan 7 hari</div><div class="daily-list" id="daily-list"><div class="pill">Memuat data cuaca...</div></div>
     </div>
-  </main>
-
-  <footer>
-    Berdasarkan buku <em>Panduan Sukses Berbudidaya Tanaman Cabai</em> — Mas Udin. Selalu cek label produk sebelum digunakan.
-  </footer>
-
-
-
+  </section>
+  <section class="section shell" id="fitur">
+    <div class="section-head"><div><h2>Semua kebutuhan budidaya</h2><p>Pilih alat bantu yang ingin Anda gunakan.</p></div></div>
+    <div class="feature-grid">
+      <article class="feature"><div class="feature-icon">📅</div><div class="feature-tag">Jadwal & pengingat</div><h3>Kalender HST Cabai</h3><p>Hitung umur tanaman dan lihat jadwal pemupukan, perawatan, serta kegiatan kebun.</p><a href="kalender-hst.html">Buka kalender →</a></article>
+      <article class="feature"><div class="feature-icon">🧑‍🌾</div><div class="feature-tag">Alat bantu budidaya</div><h3>Aplikasi Terpadu</h3><p>Gunakan modul budidaya dan referensi teknis yang sudah tersedia dalam aplikasi.</p><a href="aplikasi-terpadu.html">Buka aplikasi →</a></article>
+      <article class="feature"><div class="feature-icon">📗</div><div class="feature-tag">Belajar di lapangan</div><h3>Panduan Lapangan</h3><p>Pelajari tahapan budidaya, perawatan, pengendalian OPT, hingga panen.</p><a href="panduan-lapangan.html">Baca panduan →</a></article>
+      <article class="feature"><div class="feature-icon">🛒</div><div class="feature-tag">Kebutuhan pertanian</div><h3>Toko Pertanian</h3><p>Lihat katalog produk pertanian dan gunakan alur pemesanan yang tersedia.</p><a href="toko.html">Jelajahi toko →</a></article>
+    </div>
+  </section>
+  <section class="shell tip"><strong>💡 Tips praktis:</strong> Anda dapat menambahkan website ini ke layar utama Android melalui menu Chrome → “Tambahkan ke layar utama”, agar mudah dibuka saat berada di kebun.</section>
+</main>
+<footer><div class="shell foot"><span>© Budidaya Cabai — Metode Mas Udin</span><span>Belajar • Merawat • Merencanakan Panen</span></div></footer>
 <script>
 (function() {
   function wmoIcon(code) {
@@ -508,6 +217,5 @@ body {
   }
 })();
 </script>
-
 </body>
 </html>
