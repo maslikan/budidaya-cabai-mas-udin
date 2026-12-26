@@ -189,6 +189,21 @@ body {
 .btn:hover, button:not(.ghost):not(.chip):not(.icon-btn):hover {
   background: #15803d !important;
 }
+
+/* MODERN FRESH — shared visual layer; existing page logic is unchanged */
+:root{--mf-green:#187443;--mf-green-2:#239653;--mf-soft:#e8f5eb;--mf-bg:#f5f8f4;--mf-line:#e1e9e2;--mf-shadow:0 10px 28px rgba(24,67,42,.07)}
+html{scroll-behavior:smooth}
+body{background:var(--mf-bg)!important;color:#183326!important;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif!important}
+header,header.app-header,header.site-header{background:linear-gradient(115deg,#17452e 0%,#187443 62%,#239653 100%)!important;color:#fff!important;box-shadow:0 5px 22px rgba(24,67,42,.12)!important}
+.top-nav{background:rgba(255,255,255,.94)!important;border:1px solid #dce9de!important;border-radius:16px!important;box-shadow:0 8px 24px rgba(24,67,42,.10)!important;backdrop-filter:blur(14px)!important}
+.top-nav a{color:#376448!important;border-radius:11px!important}
+.top-nav a.active{background:#187443!important;color:#fff!important}
+.card,section.card,.info-panel,.weather,.modal{border:1px solid var(--mf-line)!important;border-radius:17px!important;box-shadow:var(--mf-shadow)!important}
+button,.btn{border-radius:12px!important}
+input,select,textarea{border-radius:11px!important}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #9bd6a8!important;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
 </style>
 </head>
 <body>
