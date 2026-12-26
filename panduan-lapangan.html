@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#14532d">
+  <title>Panduan Lapangan &amp; Fakta Cabai</title>
+  <style>
+    :root {
+      --bg: #f3f7f4;
+      --surface: #ffffff;
+      --ink: #102418;
+      --muted: #4f6458;
+      --line: #d4e1d9;
+      --primary: #14532d;
+      --primary-2: #166534;
+      --primary-soft: #dcfce7;
+      --amber: #b45309;
+      --amber-bg: #fef3c7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --blue: #1d4ed8;
+      --blue-bg: #dbeafe;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      font-size: 15px;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: linear-gradient(135deg, #0c351c 0%, var(--primary) 55%, var(--primary-2) 100%);
+      color: #fff;
+      padding: 14px 16px;
+      box-shadow: 0 4px 16px rgba(16, 36, 24, 0.16);
+    }
+    .header-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      color: #fff;
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.28);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .back-btn:hover { background: rgba(255,255,255,0.26); }
+    header h1 {
+      margin: 0;
+      font-size: clamp(1.1rem, 3vw, 1.45rem);
+      font-weight: 800;
+    }
+    main {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 18px 14px 42px;
+    }
+    .search-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 16px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .search-box input {
+      flex: 1;
+      min-width: 200px;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      font: inherit;
+      font-size: 1rem;
+    }
+    .chips {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 16px;
+    }
+    .chip {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .chip.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 4px 14px -8px rgba(16, 36, 24, 0.12);
+    }
+    .card.hidden { display: none; }
+    .tag {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .tag.green { background: var(--primary-soft); color: var(--primary); }
+    .tag.amber { background: var(--amber-bg); color: var(--amber); }
+    .tag.danger { background: var(--danger-bg); color: var(--danger); }
+    .tag.blue { background: var(--blue-bg); color: var(--blue); }
+    .card h2 {
+      margin: 0 0 10px;
+      font-size: 1.15rem;
+      color: var(--ink);
+    }
+    .card ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+    .card li {
+      margin-bottom: 6px;
+      color: #1e293b;
+    }
+    .alert {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      background: var(--amber-bg);
+      color: #78350f;
+      border-left: 4px solid var(--amber);
+    }
+    .alert.danger {
+      background: var(--danger-bg);
+      color: #7f1d1d;
+      border-left-color: var(--danger);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a class="back-btn" href="index.html">← Beranda</a>
+      <h1>🌱 Panduan Lapangan &amp; Fakta Cabai</h1>
+    </div>
+  </header>
+
+  <main>
+    <div class="search-box">
+      <input type="search" id="cari" placeholder="Cari topik... (misal: ajir, rempel, hujan, jamur, panen)">
+    </div>
+
+    <div class="chips" id="filter-chips">
+      <button class="chip active" data-cat="all">Semua</button>
+      <button class="chip" data-cat="perawatan">Perawatan &amp; Ajir</button>
+      <button class="chip" data-cat="hst">Kondisi Ideal HST</button>
+      <button class="chip" data-cat="darurat">Cuaca Ekstrem</button>
+      <button class="chip" data-cat="teknik">Spray, Akar &amp; Panen</button>
+      <button class="chip" data-cat="fakta">Fakta Jamur &amp; Cabai</button>
+    </div>
+
+    <div class="grid" id="daftar-kartu">
+      <article class="card" data-cat="perawatan">
+        <span class="tag green">Perawatan Tanaman</span>
+        <h2>✂️ Perempelan (Pewiwilan) Daun &amp; Tunas Air</h2>
+        <ul>
+          <li><strong>Kapan dilakukan:</strong> Mulai usia <strong>14–25 HST</strong> (sebelum cabang utama/cabang Y terbentuk penuh).</li>
+          <li><strong>Bagian yang dibuang:</strong> Tunas air yang tumbuh di ketiak daun di bawah cabang Y, serta daun tua/kuning yang menyentuh tanah.</li>
+          <li><strong>Tujuan:</strong> Fokuskan nutrisi ke batang utama dan bakal buah, memperlancar sirkulasi udara, dan mengurangi kelembapan di sekitar pangkal batang.</li>
+        </ul>
+        <div class="alert">Jangan merempel saat hujan atau pagi masih berembun agar luka bekas rempelan tidak mudah dimasuki jamur/bakteri.</div>
+      </article>
+
+      <article class="card" data-cat="perawatan">
+        <span class="tag green">Perawatan Tanaman</span>
+        <h2>🎋 Pemasangan Ajir / Lanjaran &amp; Penalian</h2>
+        <ul>
+          <li><strong>Usia pasang ajir:</strong> Idealnya pada <strong>14–21 HST</strong> (atau sejak awal tanam) sebelum perakaran melebar agar akar tidak putus tertusuk ajir.</li>
+          <li><strong>Jarak ajir:</strong> Tancapkan sekitar <strong>10–15 cm</strong> dari batang utama, miring atau tegak kokoh.</li>
+          <li><strong>Usia penalian:</strong> Mulai ditali saat tinggi tanaman mencapai <strong>25–30 cm</strong> (sekitar 21–28 HST), lalu diulang bertahap tiap naik 20–25 cm.</li>
+          <li><strong>Cara menali yang benar:</strong> Gunakan ikatan <strong>angka 8</strong> (longgar di batang, kencang di ajir) agar batang tetap bisa membesar dan tidak tercekik.</li>
+        </ul>
+      </article>
+
+      <article class="card" data-cat="hst">
+        <span class="tag blue">Kondisi Ideal</span>
+        <h2>📊 Kondisi Ideal Tanaman Sesuai HST</h2>
+        <ul>
+          <li><strong>0–14 HST (Adaptasi):</strong> Bibit tegak, tidak layu di siang hari, mulai muncul daun baru yang segar.</li>
+          <li><strong>15–35 HST (Vegetatif Aktif):</strong> Batang kokoh, daun hijau cerah tidak menggulung, cabang Y mulai terbentuk di sekitar 25–35 HST.</li>
+          <li><strong>35–60 HST (Generatif Awal):</strong> Bunga muncul serempak, bakal buah mulai terbentuk, daun tidak rontok.</li>
+          <li><strong>60+ HST (Pembuahan &amp; Panen):</strong> Buah padat berisi, kulit mengkilap, tanaman tetap mampu menopang beban buah tanpa patah.</li>
+        </ul>
+      </article>
+
+      <article class="card" data-cat="darurat">
+        <span class="tag danger">Kondisi Berbahaya</span>
+        <h2>🌧️ Waspada Hujan Panjang (Misal 20 Hari Berturut-turut)</h2>
+        <ul>
+          <li><strong>Risiko utama:</strong> Kelembapan tinggi memicu ledakan <strong>antraknosa (patek)</strong>, <strong>busuk akar</strong>, <strong>layu bakteri</strong>, dan kerontokan bunga.</li>
+          <li><strong>Tindakan darurat parit:</strong> Pastikan parit/drainase lancar 100%, jangan sampai ada air menggenang di bedengan lebih dari 2 jam.</li>
+          <li><strong>Penyesuaian perawatan:</strong> Kurangi pupuk N (urea/ZA) berlebih, tingkatkan kalsium (Ca) untuk memperkuat dinding sel, dan perpendek interval fungisida protektif dengan tambahan perekat.</li>
+        </ul>
+        <div class="alert danger">Jika ada tanaman layu mendadak di musim hujan panjang, segera cabut dan buang jauh dari lahan agar tidak menular lewat aliran air.</div>
+      </article>
+
+      <article class="card" data-cat="teknik">
+        <span class="tag green">Teknik Lapangan</span>
+        <h2>💦 Cara Spray (Penyemprotan) yang Benar</h2>
+        <ul>
+          <li><strong>Waktu terbaik:</strong> Pagi hari (06.00–09.00) saat stomata daun terbuka, atau sore hari (15.30–17.30) saat angin tenang.</li>
+          <li><strong>Arah semprot:</strong> Arahkan nozzle dari <strong>bawah ke atas</strong> (mengenai bagian bawah daun) karena di sanalah hama (thrips, kutu daun, tungau) bersembunyi.</li>
+          <li><strong>Ukuran butiran:</strong> Gunakan nozzle kabut halus agar merata dan tidak boros larutan.</li>
+          <li><strong>Urutan campur:</strong> Air → pH adjuster (jika perlu) → Pupuk/ZPT → Pestisida bentuk tepung (WP) → Bentuk cair (EC/SL) → Perekat/perata paling akhir.</li>
+        </ul>
+      </article>
+
+      <article class="card" data-cat="teknik">
+        <span class="tag green">Teknik Lapangan</span>
+        <h2>🌱 Cara Perawatan Akar</h2>
+        <ul>
+          <li><strong>Cegah genangan:</strong> Akar cabai sangat sensitif terhadap kekurangan oksigen; tanah becek terus-menerus membuat akar membusuk.</li>
+          <li><strong>Penggemburan ringan:</strong> Jika tanah memadat, gemburkan perlahan di area pinggir bedengan tanpa melukai akar serabut.</li>
+          <li><strong>Biologis:</strong> Aplikasi <em>Trichoderma</em> atau agen hayati secara berkala membantu melindungi perakaran dari jamur patogen tanah.</li>
+        </ul>
+      </article>
+
+      <article class="card" data-cat="teknik">
+        <span class="tag amber">Panen</span>
+        <h2>🧺 Cara Pemetikan Buah yang Benar</h2>
+        <ul>
+          <li><strong>Waktu petik:</strong> Pagi hari setelah embun kering (atau sore hari), hindari memetik saat buah basah hujan karena mudah busuk saat disimpan.</li>
+          <li><strong>Teknik petik:</strong> Petik buah <strong>beserta tangkainya</strong> dengan cara dipatahkan perlahan ke arah berlawanan agar cabang tidak ikut patah.</li>
+          <li><strong>Sortasi di lahan:</strong> Pisahkan wadah untuk buah sehat dan buah busuk/terkena patek. Jangan membuang buah busuk di bawah pohon!</li>
+        </ul>
+      </article>
+
+      <article class="card" data-cat="fakta">
+        <span class="tag amber">Fakta Penyakit</span>
+        <h2>🍄 Fakta-Fakta Jamur pada Cabai</h2>
+        <ul>
+          <li><strong>Antraknosa (Patek):</strong> Disebabkan jamur <em>Colletotrichum</em>; bercak cokelat kehitaman melingkar pada buah. Menyebar sangat cepat lewat percikan air hujan.</li>
+          <li><strong>Layu Fusarium:</strong> Menyerang pembuluh batang; jika batang dipotong melintang terlihat cincin kecokelatan.</li>
+          <li><strong>Bercak Daun (Cercospora):</strong> Bercak bulat dengan pusat pucat ("mata katak"), membuat daun menguning lalu rontok.</li>
+          <li><strong>Kunci pengendalian:</strong> Jamur tidak bisa disembuhkan hanya dengan 1 kali semprot saat sudah parah; pencegahan lewat sanitasi lahan, drainase, dan rotasi bahan aktif fungisida jauh lebih efektif.</li>
+        </ul>
+      </article>
+
+      <article class="card" data-cat="fakta">
+        <span class="tag blue">Pengetahuan Dasar</span>
+        <h2>🌶️ Fakta Penting Tentang Tanaman Cabai</h2>
+        <ul>
+          <li><strong>Suhu &amp; bunga:</strong> Suhu terlalu panas (&gt;35°C) atau hujan deras terus-menerus membuat serbuk sari rusak sehingga bunga rontok.</li>
+          <li><strong>Kebutuhan Kalsium (Ca):</strong> Kekurangan kalsium menyebabkan ujung buah membusuk (<em>blossom end rot</em>) dan kulit buah mudah pecah.</li>
+          <li><strong>Keseimbangan pupuk:</strong> Terlalu banyak Nitrogen saat fase generatif membuat tanaman rimbun daun tapi miskin buah dan rentan penyakit.</li>
+        </ul>
+      </article>
+    </div>
+  </main>
+
+  <script>
+    const inputCari = document.getElementById('cari');
+    const chips = document.querySelectorAll('.chip');
+    const cards = document.querySelectorAll('.card');
+    let activeCat = 'all';
+
+    function filterCards() {
+      const q = inputCari.value.trim().toLowerCase();
+      cards.forEach(card => {
+        const cat = card.dataset.cat;
+        const text = card.textContent.toLowerCase();
+        const matchCat = activeCat === 'all' || cat === activeCat;
+        const matchText = !q || text.includes(q);
+        card.classList.toggle('hidden', !(matchCat && matchText));
+      });
+    }
+
+    inputCari.addEventListener('input', filterCards);
+    chips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        chips.forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        activeCat = chip.dataset.cat;
+        filterCards();
+      });
+    });
+  </script>
+</body>
+</html>

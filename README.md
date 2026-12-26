@@ -6,6 +6,7 @@ Kumpulan alat bantu web ringan untuk petani cabai Indonesia berdasarkan buku *Pa
 - **`index.html`** — Halaman utama (portal) yang ramah HP untuk memilih alat bantu.
 - **`kalender-hst.html`** — Kalender Hari Setelah Tanam (HST) dengan ringkasan harian, pengingat notifikasi, mode gelap, dan fitur cetak.
 - **`aplikasi-terpadu.html`** — Aplikasi terpadu budidaya cabai (panduan fase vegetatif & generatif, musim hujan/kemarau, dll.).
+- **`panduan-lapangan.html`** — Panduan lapangan (perempelan, ajir, kondisi ideal HST, cuaca ekstrem, cara spray, perawatan akar, panen, dan fakta jamur/cabai).
 
 ## Cara Menggunakan via GitHub Pages
 1. Buka **Settings → Pages** di repository ini.
