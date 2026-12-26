@@ -25,6 +25,55 @@
     .hero-actions{display:flex;gap:11px;flex-wrap:wrap}.button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 19px;border-radius:13px;text-decoration:none;font-weight:800;font-size:14px;transition:transform .18s,box-shadow .18s}
     .button:hover{transform:translateY(-2px)}.button.primary{background:var(--green);color:white;box-shadow:0 8px 18px rgba(24,116,67,.2)}.button.secondary{background:white;color:var(--green);border:1px solid #d6e7d7}
     .hero-art{min-height:310px;display:grid;place-items:center;position:relative}.sun{position:absolute;width:270px;height:270px;border-radius:50%;background:rgba(255,255,255,.42);right:5%;top:0}.chili-illustration{position:relative;width:min(100%,470px);height:auto;filter:drop-shadow(0 14px 18px rgba(42,91,48,.12))}.floating-note{position:absolute;bottom:5px;left:5%;background:rgba(255,255,255,.94);padding:10px 14px;border:1px solid rgba(214,234,211,.9);border-radius:15px;box-shadow:var(--shadow);font-size:12px;font-weight:850;color:var(--green)}
+
+    /* Pusat pencarian sebagai hero utama */
+    .search-hero{padding:26px 0 30px}
+    .search-panel{display:block;min-height:0;padding:clamp(28px,5vw,56px);background:radial-gradient(ellipse at 88% 8%,rgba(195,235,151,.85),transparent 34%),radial-gradient(ellipse at 4% 100%,rgba(174,222,170,.7),transparent 42%),linear-gradient(118deg,#e1f2e2 0%,#f4f8eb 52%,#d3edca 100%)}
+    .search-intro{text-align:center;max-width:760px;margin:0 auto 25px}
+    .search-intro h1{max-width:none;margin:16px auto 12px;font-size:clamp(32px,5vw,54px)}
+    .search-intro .hero-copy{max-width:700px;margin:0 auto;color:#526a59;font-size:15px}
+    .site-search-wrap{max-width:780px;margin:0 auto}
+    .site-search{display:flex;align-items:center;gap:10px;padding:9px 10px 9px 18px;background:#fff;border:1px solid #cfe2d0;border-radius:19px;box-shadow:0 14px 32px rgba(32,91,48,.13)}
+    .search-symbol{font-size:32px;line-height:1;color:#25804b;transform:rotate(-20deg);width:28px;text-align:center}
+    .site-search input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:#183326;font:600 15px/1.4 inherit;padding:11px 0}
+    .site-search input::placeholder{color:#718276;opacity:1}
+    .site-search button{border:0;border-radius:13px;background:#187443;color:#fff;padding:13px 19px;font:800 14px inherit;cursor:pointer;white-space:nowrap}
+    .site-search button:hover{background:#105d35}
+    .search-hint{text-align:center;color:#526a59;font-size:12px;margin:12px 0 10px}
+    .search-popular{display:flex;justify-content:center;align-items:center;gap:7px;flex-wrap:wrap;color:#536b5a;font-size:12px}
+    .search-popular button{border:1px solid #cfe2d0;background:rgba(255,255,255,.78);color:#24643c;border-radius:999px;padding:7px 11px;font:750 12px inherit;cursor:pointer}
+    .search-popular button:hover{background:#fff;border-color:#8fbe99}
+    .search-results{margin:14px auto 0;max-width:780px;background:rgba(255,255,255,.96);border:1px solid #d5e6d6;border-radius:17px;padding:8px;box-shadow:0 12px 28px rgba(32,91,48,.10);max-height:330px;overflow:auto}
+    .search-result{display:flex;align-items:flex-start;gap:12px;padding:12px;border-radius:12px;text-decoration:none;color:#183326}
+    .search-result+.search-result{border-top:1px solid #edf2ed}
+    .search-result:hover{background:#f0f7ef}
+    .result-icon{width:34px;height:34px;flex:0 0 34px;border-radius:11px;background:#e8f5eb;display:grid;place-items:center}
+    .result-copy strong{display:block;color:#17643a;font-size:13px}
+    .result-copy small{display:block;color:#5d7063;font-size:11px;line-height:1.5;margin-top:2px}
+    .result-type{margin-left:auto;white-space:nowrap;font-size:10px;color:#53715b;background:#edf6ed;border-radius:999px;padding:4px 8px}
+    .search-bottom-note{display:flex;justify-content:center;align-items:center;gap:8px;color:#3e6549;font-size:12px;font-weight:750;margin-top:22px}
+    .search-bottom-note span{font-size:20px}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    @media(max-width:640px){
+      .search-hero{padding:12px 0 18px}
+      .search-panel{padding:24px 17px 18px;border-radius:23px}
+      .search-intro{margin-bottom:19px}
+      .search-intro h1{font-size:32px;margin:13px auto 10px}
+      .search-intro .hero-copy{font-size:13px;line-height:1.55}
+      .site-search{gap:7px;padding:7px 7px 7px 12px;border-radius:15px}
+      .search-symbol{font-size:27px;width:23px}
+      .site-search input{font-size:13px;padding:10px 0}
+      .site-search button{padding:12px 13px;font-size:12px}
+      .search-hint{font-size:11px;line-height:1.45;margin:10px 0}
+      .search-popular{gap:6px;font-size:11px}
+      .search-popular button{padding:6px 9px;font-size:11px}
+      .search-bottom-note{font-size:11px;margin-top:16px;text-align:center}
+      .search-results{max-height:300px}
+      .search-result{padding:10px 8px;gap:8px}
+      .result-type{display:none}
+    }
+    @media(prefers-reduced-motion:reduce){.search-popular button{transition:none!important}}
+
     .section{padding:24px 0 42px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:20px}.section-head h2{font-size:clamp(23px,3vw,30px);letter-spacing:-.04em;margin:0}.section-head p{margin:5px 0 0;color:var(--muted)}
     .weather{background:white;border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:var(--shadow);margin-bottom:12px}
     .weather-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:15px}.weather-title{font-weight:850;font-size:17px}.pills{display:flex;gap:7px;flex-wrap:wrap}.pill{font-size:12px;color:#46624e;background:var(--soft);border-radius:999px;padding:6px 10px;font-weight:750}
@@ -49,67 +98,31 @@
   </div>
 </header>
 <main>
-  <section class="hero shell">
-    <div class="hero-panel">
-      <div>
-        <span class="eyebrow">🌱 Teman bertani setiap hari</span>
-        <h1>Rawat tanaman dengan lebih <span>terarah.</span></h1>
-        <p class="hero-copy">Satu tempat untuk belajar budidaya cabai, mengatur kegiatan berdasarkan HST, memantau cuaca, dan menemukan kebutuhan pertanian.</p>
-        <div class="hero-actions"><a class="button primary" href="kalender-hst.html">Mulai dari Kalender HST →</a><a class="button secondary" href="panduan-lapangan.html">Baca Panduan</a></div>
+  <section class="hero shell search-hero">
+    <div class="hero-panel search-panel">
+      <div class="search-intro">
+        <span class="eyebrow">🌱 Pusat pencarian budidaya cabai</span>
+        <h1>Cari solusi <span>masalah kebun</span> Anda.</h1>
+        <p class="hero-copy">Temukan panduan hama dan penyakit, bahan aktif pestisida, pemupukan, jadwal HST, hingga kebutuhan pertanian dari seluruh konten Cabai Mas Udin.</p>
       </div>
-      <div class="hero-art" aria-hidden="true">
-        <div class="sun"></div>
-        <svg class="chili-illustration" viewBox="0 0 520 420" role="presentation" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="leafA" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a8d95b"/><stop offset="1" stop-color="#27834b"/></linearGradient>
-            <linearGradient id="leafB" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d2ed83"/><stop offset="1" stop-color="#3d9b50"/></linearGradient>
-            <linearGradient id="pepperRed" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff6542"/><stop offset=".55" stop-color="#ed3027"/><stop offset="1" stop-color="#b90f2b"/></linearGradient>
-            <linearGradient id="pepperGold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffd85c"/><stop offset="1" stop-color="#f28c19"/></linearGradient>
-            <filter id="softShadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="10" stdDeviation="9" flood-color="#245b35" flood-opacity=".18"/></filter>
-          </defs>
-          <circle cx="270" cy="205" r="175" fill="#ffffff" opacity=".34"/>
-          <g fill="none" stroke="#397e43" stroke-width="8" stroke-linecap="round">
-            <path d="M266 365 C250 280 275 210 255 130 C247 98 225 68 204 45"/>
-            <path d="M258 260 C205 220 150 194 92 166"/>
-            <path d="M260 224 C320 188 372 145 407 92"/>
-            <path d="M253 310 C315 286 365 264 431 226"/>
-            <path d="M250 180 C210 145 172 113 148 73"/>
-          </g>
-          <g filter="url(#softShadow)">
-            <g fill="url(#leafA)">
-              <path d="M207 158 C140 151 112 105 122 65 C177 67 218 99 207 158Z"/>
-              <path d="M275 174 C280 110 321 72 370 72 C366 128 331 170 275 174Z"/>
-              <path d="M220 246 C156 252 111 224 91 181 C151 166 203 193 220 246Z"/>
-              <path d="M289 279 C319 220 369 199 423 215 C394 267 345 291 289 279Z"/>
-              <path d="M247 123 C210 83 215 39 245 12 C282 51 282 92 247 123Z"/>
-            </g>
-            <g fill="url(#leafB)">
-              <path d="M267 205 C313 151 365 148 403 176 C363 222 313 237 267 205Z"/>
-              <path d="M240 300 C196 265 145 269 112 302 C155 337 205 337 240 300Z"/>
-              <path d="M291 116 C292 67 326 31 366 26 C365 73 335 111 291 116Z"/>
-              <path d="M183 104 C139 91 116 55 124 19 C166 32 190 65 183 104Z"/>
-            </g>
-            <g fill="none" stroke="#e6f5b1" stroke-width="3" opacity=".7">
-              <path d="M130 74 Q165 105 199 145"/><path d="M365 84 Q326 120 283 163"/>
-              <path d="M105 187 Q162 205 210 238"/><path d="M414 224 Q354 239 296 273"/>
-            </g>
-          </g>
-          <g filter="url(#softShadow)">
-            <path d="M202 143 C220 139 226 154 222 171 C217 197 205 220 184 242 C164 263 145 278 139 302 C135 322 148 337 167 333 C205 325 233 281 246 245 C258 209 256 171 243 145 C233 125 212 126 202 143Z" fill="url(#pepperRed)"/>
-            <path d="M330 172 C345 164 356 176 350 195 C343 219 328 244 310 265 C292 286 274 300 271 321 C268 339 282 349 298 341 C333 323 354 281 365 247 C376 211 372 180 356 164 C345 153 334 158 330 172Z" fill="url(#pepperRed)"/>
-            <path d="M117 220 C130 207 144 216 143 233 C140 256 128 280 111 301 C95 322 78 335 78 354 C78 370 92 379 106 369 C138 346 153 306 159 274 C166 241 158 215 142 205 C130 197 119 205 117 220Z" fill="url(#pepperGold)"/>
-            <path d="M391 113 C405 105 414 116 408 132 C400 154 385 174 369 189 C353 205 337 214 333 232 C329 247 340 256 354 250 C383 235 404 202 416 175 C428 147 425 123 411 110 C402 102 393 104 391 113Z" fill="url(#pepperRed)"/>
-          </g>
-          <g fill="#287746">
-            <path d="M203 146 Q216 128 239 139 Q228 153 220 164 Q216 150 203 146Z"/>
-            <path d="M331 175 Q339 155 359 158 Q352 172 350 184 Q342 174 331 175Z"/>
-            <path d="M119 222 Q128 204 147 207 Q139 222 140 234 Q130 224 119 222Z"/>
-            <path d="M391 116 Q401 99 418 105 Q409 118 408 129 Q400 119 391 116Z"/>
-          </g>
-          <g fill="#fff4d6" opacity=".7"><path d="M174 185 Q184 170 185 155" stroke="#fff4d6" stroke-width="5" stroke-linecap="round"/><path d="M299 252 Q311 235 314 219" stroke="#fff4d6" stroke-width="4" stroke-linecap="round"/></g>
-        </svg>
-        <div class="floating-note">🌶️ Cabai segar, panen melimpah</div>
+      <div class="site-search-wrap">
+        <form class="site-search" id="site-search-form" role="search" autocomplete="off">
+          <span class="search-symbol" aria-hidden="true">⌕</span>
+          <label class="sr-only" for="site-search-input">Cari konten budidaya cabai</label>
+          <input id="site-search-input" type="search" placeholder="Cari antraknosa, thrips, abamektin..." aria-label="Cari hama, penyakit, obat, pupuk, atau panduan" autocomplete="off">
+          <button type="submit" aria-label="Cari">Cari <span aria-hidden="true">→</span></button>
+        </form>
+        <div class="search-hint" id="search-hint">Coba ketik nama hama, gejala, penyakit, bahan aktif, atau kegiatan budidaya.</div>
+        <div class="search-results" id="search-results" aria-live="polite" hidden></div>
+        <div class="search-popular" id="search-popular">
+          <span>Sering dicari:</span>
+          <button type="button" data-query="antraknosa">Antraknosa</button>
+          <button type="button" data-query="thrips">Thrips</button>
+          <button type="button" data-query="abamectin">Abamectin</button>
+          <button type="button" data-query="pemupukan">Pemupukan</button>
+        </div>
       </div>
+      <div class="search-bottom-note"><span>🌶️</span> Satu pencarian untuk panduan, kalender, aplikasi, dan toko pertanian.</div>
     </div>
   </section>
   <section class="section shell" aria-labelledby="weather-heading">
@@ -268,5 +281,81 @@
   }
 })();
 </script>
+
+<script>
+(function(){
+  const input=document.getElementById("site-search-input");
+  const form=document.getElementById("site-search-form");
+  const results=document.getElementById("search-results");
+  const hint=document.getElementById("search-hint");
+  const popular=document.getElementById("search-popular");
+  if(!input||!form||!results)return;
+  const entries=[
+    {t:"Antraknosa (patek)",d:"Gejala dan pembahasan penyakit antraknosa pada cabai.",k:"penyakit jamur patek buah busuk bercak",u:"panduan-lapangan.html#penyakit-antraknosa",c:"Penyakit",i:"🦠"},
+    {t:"Layu fusarium",d:"Panduan mengenali gangguan layu fusarium.",k:"penyakit layu fusarium akar",u:"panduan-lapangan.html#penyakit-fusarium",c:"Penyakit",i:"🍂"},
+    {t:"Virus gemini",d:"Pembahasan penyakit gemini dan kaitannya dengan kutu kebul.",k:"penyakit virus kuning gemini keriting daun",u:"panduan-lapangan.html#penyakit-gemini",c:"Penyakit",i:"🦠"},
+    {t:"Bercak daun",d:"Kenali gangguan bercak pada daun cabai.",k:"penyakit bercak cercospora daun",u:"panduan-lapangan.html#penyakit-bercak",c:"Penyakit",i:"🍃"},
+    {t:"Busuk batang",d:"Panduan gangguan busuk batang pada tanaman cabai.",k:"penyakit busuk batang",u:"panduan-lapangan.html#penyakit-busuk-batang",c:"Penyakit",i:"🌱"},
+    {t:"Busuk daun",d:"Pembahasan penyakit busuk daun.",k:"penyakit busuk daun",u:"panduan-lapangan.html#penyakit-busuk-daun",c:"Penyakit",i:"🍃"},
+    {t:"Thrips",d:"Hama thrips dan pembahasan pengendaliannya.",k:"hama trips thrips daun keriting",u:"panduan-lapangan.html#hama-thrips",c:"Hama",i:"🐛"},
+    {t:"Tungau",d:"Kenali hama tungau pada tanaman cabai.",k:"hama mites tungau daun",u:"panduan-lapangan.html#hama-tungau",c:"Hama",i:"🐜"},
+    {t:"Kutu kebul",d:"Hama pengisap dan kaitannya dengan penularan virus gemini.",k:"hama kutu putih kebul bemisia",u:"panduan-lapangan.html#hama-kutukebul",c:"Hama",i:"🪰"},
+    {t:"Kutu daun",d:"Pembahasan hama kutu daun.",k:"hama aphid kutu daun",u:"panduan-lapangan.html#hama-kutudaun",c:"Hama",i:"🐜"},
+    {t:"Ulat",d:"Jenis gangguan ulat pada tanaman cabai.",k:"hama ulat daun grayak",u:"panduan-lapangan.html#hama-ulat",c:"Hama",i:"🐛"},
+    {t:"Ulat tanah",d:"Pembahasan hama ulat tanah.",k:"hama ulat tanah",u:"panduan-lapangan.html#hama-ulat-tanah",c:"Hama",i:"🐛"},
+    {t:"Lalat buah",d:"Hama lalat buah dan kerusakan pada buah cabai.",k:"hama lalat buah busuk buah",u:"panduan-lapangan.html#hama-lalat",c:"Hama",i:"🪰"},
+    {t:"Nematoda",d:"Gangguan nematoda pada perakaran.",k:"hama nematoda akar puru",u:"panduan-lapangan.html#hama-nematoda",c:"Hama",i:"🪱"},
+    {t:"Siput",d:"Pembahasan gangguan siput di kebun.",k:"hama siput bekicot",u:"panduan-lapangan.html#hama-siput",c:"Hama",i:"🐌"},
+    {t:"Abamectin / abamektin",d:"Indeks bahan aktif untuk hama pengisap, tungau, dan thrips.",k:"obat insektisida akarisida abamectin abamektin",u:"panduan-lapangan.html#ba-abamectin",c:"Bahan aktif",i:"🧪"},
+    {t:"Mancozeb / mankozeb",d:"Indeks bahan aktif fungisida mancozeb.",k:"obat fungisida mancozeb mankozeb",u:"panduan-lapangan.html#ba-mancozeb",c:"Bahan aktif",i:"🧴"},
+    {t:"Propineb (Antracol)",d:"Indeks bahan aktif fungisida propineb.",k:"obat fungisida propineb antracol",u:"panduan-lapangan.html#ba-propineb",c:"Bahan aktif",i:"🧴"},
+    {t:"Pemupukan cabai",d:"Panduan pemupukan musim hujan, kemarau, dan setelah panen.",k:"pupuk pemupukan nutrisi susulan kocor tabur",u:"panduan-lapangan.html#pemupukan",c:"Pemupukan",i:"🌿"},
+    {t:"Penyemprotan fase vegetatif",d:"Panduan perawatan dan penyemprotan fase vegetatif 15–50 HST.",k:"semprot pestisida vegetatif 15 50 hst",u:"panduan-lapangan.html#fase-vegetatif",c:"Perawatan",i:"💧"},
+    {t:"Penyemprotan fase generatif",d:"Panduan penyemprotan mulai fase generatif hingga panen.",k:"semprot pestisida generatif panen 50 hst",u:"panduan-lapangan.html#fase-generatif",c:"Perawatan",i:"🌶️"},
+    {t:"Kalender HST Cabai",d:"Hitung umur tanaman dan lihat jadwal kegiatan berdasarkan HST.",k:"kalender jadwal hari setelah tanam pengingat",u:"kalender-hst.html",c:"Kalender",i:"📅"},
+    {t:"Aplikasi Terpadu",d:"Kalkulator pupuk, konversi tangki, ringkasan kebun, dan referensi OPT.",k:"kalkulator pupuk tangki kebun hama penyakit",u:"aplikasi-terpadu.html",c:"Aplikasi",i:"🧮"},
+    {t:"Toko Pertanian",d:"Lihat katalog obat dan nutrisi pertanian yang tersedia.",k:"toko belanja produk obat pupuk nutrisi",u:"toko.html",c:"Toko",i:"🛒"},
+    {t:"Panduan Lapangan",d:"Buka panduan lengkap budidaya cabai Metode Mas Udin.",k:"buku sop budidaya tanam lahan panen",u:"panduan-lapangan.html",c:"Panduan",i:"📗"}
+  ];
+  const examples=["Cari hama thrips...","Cari penyakit antraknosa...","Cari obat abamectin...","Cari fungisida mancozeb...","Cari virus gemini...","Cari jadwal pemupukan...","Cari kutu kebul...","Cari propineb / Antracol..."];
+  let placeholderIndex=0;
+  const reduceMotion=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(!reduceMotion){
+    input.placeholder=examples[0];
+    window.setInterval(()=>{
+      if(document.activeElement!==input&&!input.value){
+        placeholderIndex=(placeholderIndex+1)%examples.length;
+        input.placeholder=examples[placeholderIndex];
+      }
+    },2300);
+  }
+  function normalize(v){return v.toLocaleLowerCase("id").normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim();}
+  function render(query){
+    const q=normalize(query);
+    if(!q){results.hidden=true;results.innerHTML="";hint.textContent="Coba ketik nama hama, gejala, penyakit, bahan aktif, atau kegiatan budidaya.";popular.hidden=false;return;}
+    const words=q.split(/\s+/).filter(Boolean);
+    const found=entries.map(e=>({e,hay:normalize(e.t+" "+e.d+" "+e.k)}))
+      .map(x=>({...x,score:words.reduce((n,w)=>n+(x.hay.includes(w)?1:0),0)}))
+      .filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,8);
+    results.innerHTML="";
+    results.hidden=false;
+    popular.hidden=true;
+    hint.textContent=found.length?found.length+" hasil paling relevan ditemukan di konten Cabai Mas Udin.":"Belum ditemukan. Coba kata lain, misalnya thrips, antraknosa, atau pupuk.";
+    found.forEach(({e})=>{
+      const a=document.createElement("a");a.className="search-result";a.href=e.u;
+      const icon=document.createElement("span");icon.className="result-icon";icon.textContent=e.i;
+      const copy=document.createElement("span");copy.className="result-copy";
+      const strong=document.createElement("strong");strong.textContent=e.t;
+      const small=document.createElement("small");small.textContent=e.d;
+      const type=document.createElement("span");type.className="result-type";type.textContent=e.c;
+      copy.append(strong,small);a.append(icon,copy,type);results.appendChild(a);
+    });
+  }
+  input.addEventListener("input",()=>render(input.value));
+  form.addEventListener("submit",e=>{e.preventDefault();render(input.value);if(!input.value.trim())input.focus();else{const first=results.querySelector("a");if(first)first.focus();}});
+  popular.addEventListener("click",e=>{const b=e.target.closest("button[data-query]");if(!b)return;input.value=b.dataset.query;render(input.value);input.focus();});
+})();
+</script>
+
 </body>
 </html>
