@@ -359,27 +359,34 @@
 /* TOP NAVIGATION BAR */
 .top-nav {
   position: sticky;
-  top: 0;
+  top: 8px;
   z-index: 999;
+  width: fit-content;
+  margin: 8px auto;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  background: #ffffff;
-  border-bottom: 2px solid #14532d;
-  padding: 6px 8px;
-  box-shadow: 0 4px 12px rgba(16, 36, 24, 0.08);
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+  padding: 4px 6px;
+  background: rgba(255, 255, 255, 0.20);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 2px solid #14532d;
+  border-radius: 14px;
+  box-shadow: 0 4px 16px rgba(16, 36, 24, 0.12);
 }
 .top-nav a {
   display: grid;
   place-items: center;
-  height: 44px;
+  width: 42px;
+  height: 38px;
   border-radius: 10px;
   text-decoration: none;
-  font-size: 1.35rem;
+  font-size: 1.2rem;
   color: #14532d;
   transition: background 0.15s ease;
 }
 .top-nav a:hover {
-  background: #dcfce7;
+  background: rgba(220, 252, 231, 0.7);
 }
 .top-nav a.active {
   background: #16a34a;
@@ -428,6 +435,7 @@ body {
   <a href="kalender-hst.html" title="Kalender HST" aria-label="Kalender HST">📅</a>
   <a href="aplikasi-terpadu.html" class="active" title="Aplikasi Terpadu" aria-label="Aplikasi Terpadu">📘</a>
   <a href="panduan-lapangan.html" title="Panduan Lapangan" aria-label="Panduan Lapangan">🌱</a>
+  <a href="kalender-hst.html#setup-card" title="Input Data Tanaman" aria-label="Input Data Tanaman">⚙️</a>
 </nav>
 
 
