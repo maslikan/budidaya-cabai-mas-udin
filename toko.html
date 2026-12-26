@@ -181,7 +181,7 @@
       border-radius: 6px;
       cursor: pointer;
     }
-    .qris-box {
+    .payment-box {
       text-align: center;
       border: 2px dashed #14532d;
       border-radius: 12px;
@@ -211,7 +211,7 @@
 
   <header>
     <h1>🛒 Toko Obat &amp; Nutrisi Pertanian</h1>
-    <p>Pilih produk, bayar via QRIS, dan kirim bukti order otomatis ke WhatsApp toko.</p>
+    <p>Pilih produk, transfer ke rekening BRI, lalu kirim detail pesanan dan bukti transfer ke WhatsApp penjual.</p>
   </header>
 
   <main>
@@ -228,7 +228,7 @@
 
   <div class="cart-bar hidden" id="cart-bar" onclick="openCheckout()">
     <div><strong id="cart-count">0</strong> Barang · <strong id="cart-total">Rp 0</strong></div>
-    <div style="font-weight:800;">Checkout QRIS →</div>
+    <div style="font-weight:800;">Checkout · Transfer BRI →</div>
   </div>
 
   <div class="modal-bg" id="modal-bg">
@@ -236,8 +236,14 @@
   </div>
 
   <script>
-    // GANTI NOMOR WA TOKO DI SINI (format: 628...)
-    const WA_TOKO = "6281234567890";
+    // Kontak dan rekening pembayaran resmi toko.
+    const WA_TOKO = "6285171090220";
+    const BANK_INFO = {
+      bank: "BRI",
+      accountName: "MASLIKAN",
+      accountNumber: "219601000602500",
+      alias: "@bakulpupuk"
+    };
 
     const PRODUCTS = [
       { id: 1, cat: "fungisida", name: "Fungisida Protektif (Mankozeb 80%)", desc: "Untuk pencegahan patek (antraknosa) & bercak daun di musim hujan.", price: 65000 },
@@ -327,13 +333,22 @@
         <div class="field"><label>Nama Pembeli</label><input id="inp-nama" placeholder="Contoh: Pak Budi"></div>
         <div class="field"><label>No. HP / WhatsApp</label><input id="inp-hp" type="tel" placeholder="0812..."></div>
         <div class="field"><label>Alamat Lengkap Pengiriman</label><textarea id="inp-alamat" rows="2" placeholder="Desa, Kecamatan, Kabupaten"></textarea></div>
-        <button class="btn" onclick="showQRIS()">Lanjut ke Pembayaran QRIS →</button>
+        <button class="btn" onclick="showPayment()">Lihat Rekening BRI →</button>
         <button class="btn secondary" style="margin-top:8px;" onclick="closeModal()">Tutup</button>
       `;
       document.getElementById("modal-bg").classList.add("open");
     }
 
-    function showQRIS() {
+    async function copyText(value) {
+      try {
+        await navigator.clipboard.writeText(value);
+        alert("Berhasil disalin: " + value);
+      } catch (error) {
+        window.prompt("Salin teks berikut:", value);
+      }
+    }
+
+    function showPayment() {
       const nama = document.getElementById("inp-nama").value.trim();
       const hp = document.getElementById("inp-hp").value.trim();
       const alamat = document.getElementById("inp-alamat").value.trim();
@@ -344,14 +359,21 @@
       const { total } = getCartSummary();
       const modal = document.getElementById("modal-content");
       modal.innerHTML = `
-        <h3>📱 Pembayaran QRIS</h3>
-        <div class="qris-box">
-          <div style="font-weight:800;color:#14532d;margin-bottom:6px;">Scan QRIS Toko Pertanian</div>
-          <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=QRIS-TOKO-MAS-UDIN-TOTAL-${total}" alt="QRIS Pembayaran" style="border-radius:8px;border:1px solid #d4e1d9;">
-          <div style="margin-top:8px;font-size:1.15rem;font-weight:800;color:#15803d;">Nominal: ${rupiah(total)}</div>
-          <small style="color:#475569;">Silakan scan &amp; bayar sesuai nominal di atas.</small>
+        <h3>🏦 Pembayaran Transfer Bank</h3>
+        <p style="color:#475569;margin:0 0 12px;">Silakan transfer sesuai total pesanan ke rekening resmi berikut. Pastikan nama penerima sesuai sebelum mengirim uang.</p>
+        <div class="payment-box">
+          <div style="font-weight:800;color:#14532d;margin-bottom:10px;">Rekening Pembayaran</div>
+          <div style="font-size:1.15rem;font-weight:800;color:#14532d;">Bank ${BANK_INFO.bank}</div>
+          <div style="font-size:1.35rem;font-weight:900;letter-spacing:.04em;color:#0f172a;margin:7px 0;">${BANK_INFO.accountNumber}</div>
+          <div style="color:#334155;">Atas Nama: <strong>${BANK_INFO.accountName}</strong></div>
+          <div style="color:#334155;margin-top:4px;">Alias: <strong>${BANK_INFO.alias}</strong></div>
+          <button class="btn secondary" style="margin-top:10px;" onclick="copyText('${BANK_INFO.accountNumber}')">Salin Nomor Rekening</button>
+          <hr style="border:0;border-top:1px solid #cbd5e1;margin:14px 0;">
+          <div style="font-size:1.05rem;font-weight:800;color:#15803d;">Total Transfer: ${rupiah(total)}</div>
+          <small style="display:block;color:#475569;margin-top:6px;">Transfer manual melalui BRImo, ATM, atau bank lain. QRIS tidak digunakan pada checkout ini.</small>
         </div>
-        <button class="btn" onclick="confirmPayment('${encodeURIComponent(nama)}','${encodeURIComponent(hp)}','${encodeURIComponent(alamat)}')">✅ Saya Sudah Bayar</button>
+        <p style="font-size:.88rem;color:#475569;">Setelah transfer, tekan tombol di bawah untuk mengirim detail pesanan ke WhatsApp. Lampirkan bukti transfer pada chat. Pesanan baru diproses setelah penjual memeriksa pembayaran.</p>
+        <button class="btn" onclick="confirmPayment('${encodeURIComponent(nama)}','${encodeURIComponent(hp)}','${encodeURIComponent(alamat)}')">Saya Sudah Transfer · Kirim Pesanan →</button>
         <button class="btn secondary" style="margin-top:8px;" onclick="openCheckout()">← Kembali</button>
       `;
     }
@@ -362,34 +384,34 @@
       const alamat = decodeURIComponent(alamatEnc);
       const { items, total } = getCartSummary();
       const orderId = "ORD-" + Date.now().toString().slice(-6);
-
       const daftarTeks = items.map(i => `- ${i.name} (${i.qty}x) = ${rupiah(i.sub)}`).join("\n");
       const waText = encodeURIComponent(
-        `Halo Toko Pertanian, saya sudah melakukan pembayaran QRIS.\n\n` +
+        `Halo Toko Pertanian, saya ingin mengirim pesanan dan konfirmasi transfer bank.\n\n` +
         `No. Order: ${orderId}\n` +
         `Nama: ${nama}\n` +
         `No. HP: ${hp}\n` +
         `Alamat: ${alamat}\n\n` +
         `Daftar Pesanan:\n${daftarTeks}\n\n` +
-        `Total Sudah Dibayar: ${rupiah(total)}\n` +
-        `Mohon segera disiapkan barangnya. Terima kasih.`
+        `Rekening tujuan: Bank ${BANK_INFO.bank} / ${BANK_INFO.accountNumber} / ${BANK_INFO.accountName}\n` +
+        `Total transfer: ${rupiah(total)}\n\n` +
+        `Saya akan melampirkan bukti transfer pada chat ini. Mohon periksa pembayaran sebelum memproses pesanan.`
       );
       const waUrl = `https://wa.me/${WA_TOKO}?text=${waText}`;
-
       const modal = document.getElementById("modal-content");
       modal.innerHTML = `
-        <h3>✅ Pembayaran Dikonfirmasi</h3>
+        <h3>🕒 Menunggu Verifikasi Pembayaran</h3>
         <div class="receipt">
-          <strong>Bukti Pembayaran (${orderId})</strong><br>
+          <strong>Ringkasan Pesanan (${orderId})</strong><br>
           Nama: ${nama}<br>
           No. HP: ${hp}<br>
           Alamat: ${alamat}<br><br>
           <strong>Pesanan:</strong><br>
           ${items.map(i => `• ${i.name} (${i.qty}x) — ${rupiah(i.sub)}`).join("<br>")}<br><br>
-          <strong>Total Dibayar: ${rupiah(total)}</strong><br>
+          <strong>Total Transfer: ${rupiah(total)}</strong><br>
+          Status: <strong>Menunggu verifikasi penjual</strong><br>
           Kontak WA Penjual: <strong>+${WA_TOKO}</strong>
         </div>
-        <a class="btn" href="${waUrl}" target="_blank" rel="noopener">📲 Kirim Pesanan ke WA Penjual</a>
+        <a class="btn" href="${waUrl}" target="_blank" rel="noopener">📲 Kirim Pesanan &amp; Bukti Transfer ke WhatsApp</a>
         <button class="btn secondary" style="margin-top:8px;" onclick="finishOrder()">Selesai &amp; Tutup</button>
       `;
     }
