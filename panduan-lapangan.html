@@ -85,9 +85,57 @@ tr:target td { background: var(--warn-soft); }
 .tag { display: inline-block; font-size: 0.78rem; padding: 1px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); margin-left: 4px; }
 .back { font-size: 0.85rem; display: inline-block; margin-top: 6px; }
 ul, ol { padding-left: 22px; }
+header.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: linear-gradient(135deg, #0c351c 0%, #14532d 55%, #166534 100%);
+  color: #fff;
+  box-shadow: 0 4px 16px rgba(16, 36, 24, 0.16);
+}
+.site-header-inner {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.site-nav {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.site-nav a {
+  text-decoration: none;
+  color: #e2f5e9;
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.22);
+  padding: 6px 11px;
+  border-radius: 9px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.site-nav a:hover { background: rgba(255,255,255,0.24); color: #fff; }
+.site-nav a.active { background: #fff; color: #14532d; border-color: #fff; }
+html { scroll-padding-top: 72px; }
 </style>
 </head>
 <body>
+<header class="site-header">
+  <div class="site-header-inner">
+    <strong style="font-size:1rem;">🌶️ Budidaya Cabai — Mas Udin</strong>
+    <nav class="site-nav" aria-label="Navigasi Halaman">
+      <a href="index.html">← Beranda</a>
+      <a href="kalender-hst.html">📅 Kalender HST</a>
+      <a href="aplikasi-terpadu.html">📘 Aplikasi Terpadu</a>
+      <a href="panduan-lapangan.html" class="active">🌱 Panduan Lapangan</a>
+    </nav>
+  </div>
+</header>
 <main>
 
 <h1>Panduan Budidaya Cabai Rawit Metode Mas Udin</h1>
