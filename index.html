@@ -379,6 +379,7 @@ body {
 
   const elDate = document.getElementById("home-date");
   const elHst = document.getElementById("home-hst");
+  const elLoc = document.getElementById("home-loc");
   if (elDate) {
     elDate.textContent = "📆 " + new Date().toLocaleDateString("id-ID", {
       weekday: "long", day: "numeric", month: "short", year: "numeric"
@@ -403,70 +404,90 @@ body {
     } catch (e) {}
   }
 
-  const elLoc = document.getElementById("home-loc");
-  if (!navigator.geolocation) {
-    if (elLoc) elLoc.textContent = "📍 Browser tidak mendukung GPS";
-    return;
+  function renderWeather(data, label) {
+    if (!data) return;
+    if (elLoc && label) elLoc.textContent = label;
+    if (data.current) {
+      document.getElementById("w-temp").textContent = Math.round(data.current.temperature_2m) + "°C";
+      document.getElementById("w-hum").textContent = Math.round(data.current.relative_humidity_2m) + "%";
+      const pr = data.current.precipitation_probability ?? (data.hourly?.precipitation_probability?.[0] ?? 0);
+      document.getElementById("w-rain").textContent = Math.round(pr) + "%";
+    }
+    if (data.hourly && data.hourly.time) {
+      const nowMs = Date.now();
+      const strip = document.getElementById("hourly-strip");
+      let h = "";
+      let count = 0;
+      for (let i = 0; i < data.hourly.time.length && count < 8; i++) {
+        const tMs = new Date(data.hourly.time[i]).getTime();
+        if (tMs >= nowMs - 3600000 && i % 3 === 0) {
+          const jam = data.hourly.time[i].slice(11, 16);
+          const tmp = Math.round(data.hourly.temperature_2m[i]);
+          const rn = Math.round(data.hourly.precipitation_probability[i] || 0);
+          const ico = wmoIcon(data.hourly.weather_code[i]);
+          h += "<div class=\"h-item\"><div class=\"h-time\">" + jam + "</div><div class=\"h-ico\">" + ico + "</div><div class=\"h-temp\">" + tmp + "°C</div><div class=\"h-rain\">💧" + rn + "%</div></div>";
+          count++;
+        }
+      }
+      strip.innerHTML = h || "<div>Data tidak tersedia</div>";
+    }
+    if (data.daily && data.daily.time) {
+      const list = document.getElementById("daily-list");
+      let dhtml = "";
+      for (let i = 0; i < data.daily.time.length; i++) {
+        const dt = new Date(data.daily.time[i] + "T00:00:00");
+        const dayStr = i === 0 ? "Hari Ini" : dt.toLocaleDateString("id-ID", { weekday: "short", day: "numeric", month: "short" });
+        const ico = wmoIcon(data.daily.weather_code[i]);
+        const tmin = Math.round(data.daily.temperature_2m_min[i]);
+        const tmax = Math.round(data.daily.temperature_2m_max[i]);
+        const rn = Math.round(data.daily.precipitation_probability_max[i] || 0);
+        dhtml += "<div class=\"d-row\"><div class=\"d-day\">" + dayStr + "</div><div class=\"d-ico\">" + ico + "</div><div class=\"d-temp\">" + tmin + "°–" + tmax + "°C</div><div class=\"d-rain\">💧 " + rn + "%</div></div>";
+      }
+      list.innerHTML = dhtml;
+    }
   }
 
-  navigator.geolocation.getCurrentPosition(
-    function(pos) {
-      const lat = pos.coords.latitude.toFixed(4);
-      const lon = pos.coords.longitude.toFixed(4);
-      if (elLoc) elLoc.textContent = "📍 " + lat + ", " + lon;
-      const url = "https://api.open-meteo.com/v1/forecast?latitude=" + lat + "&longitude=" + lon +
-        "&current=temperature_2m,relative_humidity_2m,precipitation_probability" +
-        "&hourly=temperature_2m,precipitation_probability,weather_code" +
-        "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max" +
-        "&timezone=auto&forecast_days=7";
+  function fetchWeather(lat, lon, label) {
+    const url = "https://api.open-meteo.com/v1/forecast?latitude=" + lat + "&longitude=" + lon +
+      "&current=temperature_2m,relative_humidity_2m,precipitation_probability" +
+      "&hourly=temperature_2m,precipitation_probability,weather_code" +
+      "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max" +
+      "&timezone=auto&forecast_days=7";
+    fetch(url)
+      .then(r => r.json())
+      .then(data => {
+        renderWeather(data, label);
+        try {
+          localStorage.setItem("cuaca_cache_v1", JSON.stringify({ ts: Date.now(), lat, lon, label, data }));
+        } catch (e) {}
+      })
+      .catch(() => {});
+  }
 
-      fetch(url)
-        .then(r => r.json())
-        .then(data => {
-          if (data.current) {
-            document.getElementById("w-temp").textContent = Math.round(data.current.temperature_2m) + "°C";
-            document.getElementById("w-hum").textContent = Math.round(data.current.relative_humidity_2m) + "%";
-            const pr = data.current.precipitation_probability ?? (data.hourly?.precipitation_probability?.[0] ?? 0);
-            document.getElementById("w-rain").textContent = Math.round(pr) + "%";
-          }
-          if (data.hourly && data.hourly.time) {
-            const nowMs = Date.now();
-            const strip = document.getElementById("hourly-strip");
-            let html = "";
-            let count = 0;
-            for (let i = 0; i < data.hourly.time.length && count < 8; i++) {
-              const tMs = new Date(data.hourly.time[i]).getTime();
-              if (tMs >= nowMs - 3600000 && i % 3 === 0) {
-                const jam = data.hourly.time[i].slice(11, 16);
-                const tmp = Math.round(data.hourly.temperature_2m[i]);
-                const rn = Math.round(data.hourly.precipitation_probability[i] || 0);
-                const ico = wmoIcon(data.hourly.weather_code[i]);
-                html += "<div class="h-item"><div class="h-time">" + jam + "</div><div class="h-ico">" + ico + "</div><div class="h-temp">" + tmp + "°C</div><div class="h-rain">💧" + rn + "%</div></div>";
-                count++;
-              }
-            }
-            strip.innerHTML = html || "<div>Data tidak tersedia</div>";
-          }
-          if (data.daily && data.daily.time) {
-            const list = document.getElementById("daily-list");
-            let dhtml = "";
-            for (let i = 0; i < data.daily.time.length; i++) {
-              const dt = new Date(data.daily.time[i] + "T00:00:00");
-              const dayStr = i === 0 ? "Hari Ini" : dt.toLocaleDateString("id-ID", { weekday: "short", day: "numeric", month: "short" });
-              const ico = wmoIcon(data.daily.weather_code[i]);
-              const tmin = Math.round(data.daily.temperature_2m_min[i]);
-              const tmax = Math.round(data.daily.temperature_2m_max[i]);
-              const rn = Math.round(data.daily.precipitation_probability_max[i] || 0);
-              dhtml += "<div class="d-row"><div class="d-day">" + dayStr + "</div><div class="d-ico">" + ico + "</div><div class="d-temp">" + tmin + "°–" + tmax + "°C</div><div class="d-rain">💧 " + rn + "%</div></div>";
-            }
-            list.innerHTML = dhtml;
-          }
-        })
-        .catch(() => { if (elLoc) elLoc.textContent = "📍 Gagal memuat cuaca"; });
-    },
-    function() { if (elLoc) elLoc.textContent = "📍 Izinkan lokasi untuk cuaca"; },
-    { timeout: 8000 }
-  );
+  // 1. Tampilkan cache instan jika ada (< 30 menit)
+  try {
+    const cached = JSON.parse(localStorage.getItem("cuaca_cache_v1") || "null");
+    if (cached && cached.data && (Date.now() - cached.ts < 1800000)) {
+      renderWeather(cached.data, cached.label);
+    }
+  } catch (e) {}
+
+  // 2. Ambil lokasi cepat (low accuracy + cache 10 menit + timeout 4 detik)
+  if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(
+      function(pos) {
+        const lat = pos.coords.latitude.toFixed(4);
+        const lon = pos.coords.longitude.toFixed(4);
+        fetchWeather(lat, lon, "📍 " + lat + ", " + lon);
+      },
+      function() {
+        fetchWeather("-7.3000", "110.2000", "📍 Default (Jawa Tengah)");
+      },
+      { enableHighAccuracy: false, maximumAge: 600000, timeout: 4000 }
+    );
+  } else {
+    fetchWeather("-7.3000", "110.2000", "📍 Default (Jawa Tengah)");
+  }
 })();
 </script>
 
