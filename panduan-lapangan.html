@@ -204,6 +204,86 @@ input,select,textarea{border-radius:11px!important}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #9bd6a8!important;outline-offset:2px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
+
+/* FIX KONTRAS MENYELURUH — Panduan Lapangan */
+:root{
+  --bg:#f5f8f4!important;
+  --surface:#ffffff!important;
+  --text:#183326!important;
+  --muted:#465b4c!important;
+  --accent:#17643a!important;
+  --accent-soft:#eaf5ec!important;
+  --warn:#99520b!important;
+  --warn-soft:#fff3df!important;
+  --border:#d5e2d7!important;
+  --link:#17643a!important;
+}
+body,main{background:#f5f8f4!important;color:#183326!important}
+main p,main li,main label,main td,main th,main summary,main figcaption{color:#24392c!important}
+main h1,main h2,main h3,main h4{color:#17643a!important}
+main .lead,main .muted,main small,.toc .sub{color:#465b4c!important;opacity:1!important}
+main .note,main .warn,main .card,main section.card,main blockquote,
+main .callout,main .info-box,main .tip,main .alert{
+  color:#20382a!important;
+  opacity:1!important;
+}
+main .note{
+  background:#eaf5ec!important;
+  border:1px solid #c7dfcc!important;
+  border-left:5px solid #23834b!important;
+  border-radius:12px!important;
+  padding:14px 16px!important;
+  box-shadow:0 5px 16px rgba(24,67,42,.06)!important;
+}
+main .note strong,main .note b{color:#14532d!important}
+main .note li{color:#263d2e!important;line-height:1.7!important}
+main .warn{
+  background:#fff3df!important;
+  border:1px solid #f0d4a8!important;
+  border-left:5px solid #c47a18!important;
+  color:#603b12!important;
+}
+main .warn strong,main .warn li{color:#603b12!important}
+main .card,main section.card{
+  background:#ffffff!important;
+  border-color:#dce7de!important;
+  color:#20382a!important;
+}
+main .table-wrap{background:#fff!important;border-color:#d5e2d7!important}
+main table{background:#fff!important;color:#24392c!important}
+main th{background:#e8f3eb!important;color:#174b2d!important;border-color:#d1e1d4!important}
+main td{background:#fff!important;color:#24392c!important;border-color:#e0e9e1!important}
+main tr:nth-child(even) td{background:#f6faf6!important}
+main tr:target td{background:#fff0cf!important;color:#553b0b!important}
+main a{color:#17643a!important;text-decoration-color:#9ac5a2}
+main a:hover{color:#0f4d2b!important}
+main code,main pre{
+  background:#f0f4f0!important;color:#20382a!important;
+  border:1px solid #dce7de!important;border-radius:7px!important;
+}
+main input,main select,main textarea{
+  background:#fff!important;color:#183326!important;
+  border:1px solid #a9c4ae!important;
+}
+main input::placeholder,main textarea::placeholder{color:#68796d!important;opacity:1!important}
+main .tag{background:#e8f3eb!important;color:#17643a!important}
+.top-nav{background:rgba(255,255,255,.97)!important}
+.top-nav a{color:#245b39!important}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#f5f8f4!important;--surface:#fff!important;--text:#183326!important;
+    --muted:#465b4c!important;--accent:#17643a!important;--accent-soft:#eaf5ec!important;
+    --warn:#99520b!important;--warn-soft:#fff3df!important;--border:#d5e2d7!important;
+    --link:#17643a!important;
+  }
+  body,main{background:#f5f8f4!important;color:#183326!important}
+}
+:root[data-theme="dark"]{color-scheme:light!important}
+@media(max-width:560px){
+  main .note,main .warn{padding:13px 14px!important}
+  main .note li{line-height:1.65!important}
+}
+
 </style>
 </head>
 <body>
