@@ -124,47 +124,41 @@
       color: var(--muted);
     }
   
-/* FLOATING PILL NAV */
-body { padding-bottom: 88px !important; }
-.floating-nav {
+/* BOTTOM NAVIGATION BAR */
+body { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px)) !important; }
+.bottom-nav {
   position: fixed;
-  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
-  left: 50%;
-  transform: translateX(-50%);
+  bottom: 0;
+  left: 0;
+  right: 0;
   z-index: 999;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 12px;
-  background: rgba(255, 255, 255, 0.92);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(20, 83, 45, 0.18);
-  border-radius: 999px;
-  box-shadow: 0 10px 30px -6px rgba(16, 36, 24, 0.28);
+  border-top: 1px solid #d4e1d9;
+  padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+  box-shadow: 0 -4px 20px rgba(16, 36, 24, 0.1);
 }
-.floating-nav a {
+.bottom-nav a {
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 999px;
+  height: 48px;
+  border-radius: 12px;
   text-decoration: none;
-  font-size: 1.25rem;
+  font-size: 1.35rem;
   color: #14532d;
-  transition: transform 0.15s ease, background 0.15s ease;
+  transition: background 0.15s ease;
 }
-.floating-nav a:hover {
+.bottom-nav a:hover {
   background: #dcfce7;
-  transform: translateY(-2px);
 }
-.floating-nav a.active {
+.bottom-nav a.active {
   background: #14532d;
   color: #ffffff;
-  box-shadow: 0 4px 12px rgba(20, 83, 45, 0.35);
 }
-@media print { .floating-nav { display: none !important; } }
-
+@media print { .bottom-nav { display: none !important; } }
 </style>
 </head>
 <body>
@@ -212,7 +206,7 @@ body { padding-bottom: 88px !important; }
     Berdasarkan buku <em>Panduan Sukses Berbudidaya Tanaman Cabai</em> — Mas Udin. Selalu cek label produk sebelum digunakan.
   </footer>
 
-<nav class="floating-nav" aria-label="Navigasi Utama">
+<nav class="bottom-nav" aria-label="Navigasi Utama">
   <a href="index.html" class="active" title="Beranda" aria-label="Beranda">🏠</a>
   <a href="kalender-hst.html" title="Kalender HST" aria-label="Kalender HST">📅</a>
   <a href="aplikasi-terpadu.html" title="Aplikasi Terpadu" aria-label="Aplikasi Terpadu">📘</a>
