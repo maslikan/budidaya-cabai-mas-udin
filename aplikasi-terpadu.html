@@ -356,42 +356,36 @@
       thead th { background: #14532d !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     }
   
-/* BOTTOM NAVIGATION BAR */
-body { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px)) !important; }
-.bottom-nav {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
+/* TOP NAVIGATION BAR */
+.top-nav {
+  position: sticky;
+  top: 0;
   z-index: 999;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-top: 1px solid #d4e1d9;
-  padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
-  box-shadow: 0 -4px 20px rgba(16, 36, 24, 0.1);
+  background: #ffffff;
+  border-bottom: 2px solid #14532d;
+  padding: 6px 8px;
+  box-shadow: 0 4px 12px rgba(16, 36, 24, 0.08);
 }
-.bottom-nav a {
+.top-nav a {
   display: grid;
   place-items: center;
-  height: 48px;
-  border-radius: 12px;
+  height: 44px;
+  border-radius: 10px;
   text-decoration: none;
   font-size: 1.35rem;
   color: #14532d;
   transition: background 0.15s ease;
 }
-.bottom-nav a:hover {
+.top-nav a:hover {
   background: #dcfce7;
 }
-.bottom-nav a.active {
-  background: #14532d;
+.top-nav a.active {
+  background: #16a34a;
   color: #ffffff;
 }
-@media print { .bottom-nav { display: none !important; } }
-
+@media print { .top-nav { display: none !important; } }
 /* DESAIN 2: KONTRAS TINGGI LAPANGAN (OUTDOOR) */
 :root {
   --bg: #ffffff !important;
@@ -426,18 +420,16 @@ body {
 .btn:hover, button:not(.ghost):not(.chip):not(.icon-btn):hover {
   background: #15803d !important;
 }
-.bottom-nav {
-  background: #ffffff !important;
-  border-top: 2px solid #14532d !important;
-}
-.bottom-nav a.active {
-  background: #16a34a !important;
-  color: #ffffff !important;
-}
-
 </style>
 </head>
 <body>
+<nav class="top-nav" aria-label="Navigasi Utama">
+  <a href="index.html" title="Beranda" aria-label="Beranda">🏠</a>
+  <a href="kalender-hst.html" title="Kalender HST" aria-label="Kalender HST">📅</a>
+  <a href="aplikasi-terpadu.html" class="active" title="Aplikasi Terpadu" aria-label="Aplikasi Terpadu">📘</a>
+  <a href="panduan-lapangan.html" title="Panduan Lapangan" aria-label="Panduan Lapangan">🌱</a>
+</nav>
+
 
   <!-- EMBEDDED STATE FOR SELF-SAVING HTML BACKUP -->
   <script id="embedded-state" type="application/json">{"version":5,"profileUpdatedAt":1798073566010,"profile":{"nama":"Kebun 2.1","varietas":"tegak","tanggal":"2026-11-06","musim":"hujan","pop":3000,"luas":1000,"dataran":"tinggi","tangki":20,"ml":100,"sdm":"10","gelas":"200","catatan":"kondisi tanah tegal mudah meresap air mdpl 100"},"completedChecks":{}}</script>
@@ -2730,10 +2722,4 @@ body {
   </script>
 
 
-<nav class="bottom-nav" aria-label="Navigasi Utama">
-  <a href="index.html" title="Beranda" aria-label="Beranda">🏠</a>
-  <a href="kalender-hst.html" title="Kalender HST" aria-label="Kalender HST">📅</a>
-  <a href="aplikasi-terpadu.html" class="active" title="Aplikasi Terpadu" aria-label="Aplikasi Terpadu">📘</a>
-  <a href="panduan-lapangan.html" title="Panduan Lapangan" aria-label="Panduan Lapangan">🌱</a>
-</nav>
 </body></html>
