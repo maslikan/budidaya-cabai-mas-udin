@@ -300,13 +300,13 @@ body {
   <main>
 
     <section class="info-panel" id="panel-cuaca">
-      <div class="info-top">
+      <div class="info-top" style="margin-bottom:6px;">
         <div class="info-pills">
           <span class="info-pill" id="home-date">📆 ...</span>
-          <span class="info-pill" id="home-hst">🌱 HST: -</span>
+          <span class="info-pill" id="home-coord">📍 Memuat koordinat...</span>
         </div>
-        <span style="font-size:0.78rem;color:#334155;font-weight:600;" id="home-loc">📍 Memuat lokasi...</span>
       </div>
+      <div id="home-addr" style="font-size:0.82rem;color:#334155;font-weight:600;margin-bottom:12px;">📌 Memuat perkiraan alamat...</div>
 
       <div class="weather-now">
         <div class="w-box"><div class="w-val" id="w-temp">-°C</div><div class="w-lbl">Suhu Saat Ini</div></div>
@@ -378,35 +378,18 @@ body {
   }
 
   const elDate = document.getElementById("home-date");
-  const elHst = document.getElementById("home-hst");
-  const elLoc = document.getElementById("home-loc");
+  const elCoord = document.getElementById("home-coord");
+  const elAddr = document.getElementById("home-addr");
   if (elDate) {
     elDate.textContent = "📆 " + new Date().toLocaleDateString("id-ID", {
       weekday: "long", day: "numeric", month: "short", year: "numeric"
     });
   }
-  if (elHst) {
-    try {
-      let tgl = null;
-      const rawK = localStorage.getItem("kalender_hst_cabai_v1");
-      if (rawK) { const d = JSON.parse(rawK); if (d && d.tanggal) tgl = d.tanggal; }
-      if (!tgl) {
-        const rawA = localStorage.getItem("cabai_mas_udin_v1") || localStorage.getItem("app_cabai_v1");
-        if (rawA) { const d = JSON.parse(rawA); if (d && (d.tanggalTanam || d.tanggal)) tgl = d.tanggalTanam || d.tanggal; }
-      }
-      if (tgl) {
-        const start = new Date(tgl + "T00:00:00");
-        const now = new Date();
-        const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-        const diff = Math.floor((today - start) / 86400000);
-        elHst.textContent = diff >= 0 ? "🌱 " + diff + " HST" : "🌱 H" + diff;
-      }
-    } catch (e) {}
-  }
+  
 
   function renderWeather(data, label) {
     if (!data) return;
-    if (elLoc && label) elLoc.textContent = label;
+    if (elCoord && label) elCoord.textContent = label;
     if (data.current) {
       document.getElementById("w-temp").textContent = Math.round(data.current.temperature_2m) + "°C";
       document.getElementById("w-hum").textContent = Math.round(data.current.relative_humidity_2m) + "%";
@@ -447,6 +430,28 @@ body {
     }
   }
 
+  
+  function fetchAddress(lat, lon) {
+    if (!elAddr) return;
+    fetch("https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=" + lat + "&lon=" + lon + "&accept-language=id")
+      .then(r => r.json())
+      .then(d => {
+        if (d && d.address) {
+          const a = d.address;
+          const parts = [a.village || a.suburb || a.town || a.city_district, a.county || a.city || a.regency, a.state].filter(Boolean);
+          const addrText = "📌 " + (parts.length ? parts.join(", ") : d.display_name);
+          elAddr.textContent = addrText;
+          try {
+            const c = JSON.parse(localStorage.getItem("cuaca_cache_v1") || "null");
+            if (c) { c.addr = addrText; localStorage.setItem("cuaca_cache_v1", JSON.stringify(c)); }
+          } catch (e) {}
+        } else {
+          elAddr.textContent = "📌 Alamat tidak ditemukan";
+        }
+      })
+      .catch(() => { elAddr.textContent = "📌 Perkiraan alamat tidak tersedia"; });
+  }
+
   function fetchWeather(lat, lon, label) {
     const url = "https://api.open-meteo.com/v1/forecast?latitude=" + lat + "&longitude=" + lon +
       "&current=temperature_2m,relative_humidity_2m,precipitation_probability" +
@@ -469,6 +474,7 @@ body {
     const cached = JSON.parse(localStorage.getItem("cuaca_cache_v1") || "null");
     if (cached && cached.data && (Date.now() - cached.ts < 1800000)) {
       renderWeather(cached.data, cached.label);
+      if (cached.addr && elAddr) elAddr.textContent = cached.addr;
     }
   } catch (e) {}
 
@@ -479,14 +485,17 @@ body {
         const lat = pos.coords.latitude.toFixed(4);
         const lon = pos.coords.longitude.toFixed(4);
         fetchWeather(lat, lon, "📍 " + lat + ", " + lon);
+        fetchAddress(lat, lon);
       },
       function() {
-        fetchWeather("-7.3000", "110.2000", "📍 Default (Jawa Tengah)");
+        fetchWeather("-7.3000", "110.2000", "📍 -7.3000, 110.2000");
+        if (elAddr) elAddr.textContent = "📌 Jawa Tengah (Default)";
       },
       { enableHighAccuracy: false, maximumAge: 600000, timeout: 4000 }
     );
   } else {
-    fetchWeather("-7.3000", "110.2000", "📍 Default (Jawa Tengah)");
+    fetchWeather("-7.3000", "110.2000", "📍 -7.3000, 110.2000");
+        if (elAddr) elAddr.textContent = "📌 Jawa Tengah (Default)";
   }
 })();
 </script>
