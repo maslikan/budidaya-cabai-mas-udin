@@ -20,7 +20,7 @@
       const {error}=await db.from("visitor_stats").insert({
         country:"Indonesia",
         region:"Lokasi Ringkasan Cuaca",
-        city:String(detail.label||"").replace(/^📍\\s*/,"").slice(0,100),
+        city:String(detail.label||"").replace(/^📍\s*/,"").slice(0,100),
         latitude_approx:Number(lat.toFixed(4)),
         longitude_approx:Number(lon.toFixed(4)),
         method:"weather",
@@ -34,6 +34,7 @@
   }
 
   window.addEventListener("cabai:weather-location",e=>saveWeather(e.detail));
+  if(window.CABAI_WEATHER_LOCATION) saveWeather(window.CABAI_WEATHER_LOCATION);
   // Jika cuaca memakai cache, event awal mungkin terjadi sebelum statistik.js dimuat.
   try{
     const cached=JSON.parse(localStorage.getItem("cuaca_cache_v1")||"null");
