@@ -20,7 +20,7 @@ Berkas tambahan untuk website GitHub Pages. Integrasi tidak mengubah fitur pandu
 
 ## Privasi
 - IP mentah tidak dimasukkan ke tabel. Layanan IP geolocation pihak ketiga menerima permintaan untuk memperkirakan kota/daerah.
-- Lokasi GPS hanya diminta setelah pengguna menekan tombol opsional dan menyetujui dialog izin browser. Koordinat dibulatkan ke 2 angka desimal sebelum dikirim ke database.
+- Lokasi GPS hanya diminta setelah pengguna menekan tombol opsional dan menyetujui dialog izin browser. Untuk GPS, koordinat disimpan hingga 7 angka desimal dan disertai estimasi akurasi perangkat dalam meter. Koordinat IP tetap dibulatkan ke 2 angka desimal. GPS hanya dikirim setelah pengunjung menekan tombol opsional dan menyetujui izin browser. Koordinat presisi hanya dapat dibaca admin melalui RLS.
 - Pengunjung harus menyetujui pemberitahuan statistik sebelum pencatatan IP.
 - RLS mengizinkan anon hanya INSERT. Hanya user dengan app_metadata.role=admin dapat SELECT.
 - Data yang dicatat adalah page views, bukan unique visitors. Pengunjung dapat memilih tidak ikut.
