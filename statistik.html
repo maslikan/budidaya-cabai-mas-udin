@@ -32,9 +32,6 @@ async function load(){
  if(!map){map=L.map("map").setView([-2.5,118],4);L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{attribution:"&copy; OpenStreetMap"}).addTo(map);}
  if(layer)layer.remove();layer=L.layerGroup().addTo(map);
  sorted.forEach(x=>{if(x.lat==null||x.lon==null)return;L.circleMarker([x.lat,x.lon],{radius:Math.min(22,7+Math.sqrt(x.count)*2),weight:1,fillOpacity:.45}).bindPopup("<b>"+esc(x.city||x.region)+"</b><br>"+esc(x.region)+", "+esc(x.country)+"<br>"+x.count+" kunjungan tercatat").addTo(layer);});
- list.filter(x=>x.method==="weather"&&x.latitude_approx!=null&&x.longitude_approx!=null).forEach(x=>{
-   L.marker([x.latitude_approx,x.longitude_approx]).bindPopup("<b>Koordinat Ringkasan Cuaca</b><br>"+esc(x.city||x.region)+", "+esc(x.country)+"<br>"+new Date(x.created_at).toLocaleString("id-ID")).addTo(layer);
- });
  if(sorted.length){const pts=sorted.filter(x=>x.lat!=null&&x.lon!=null).map(x=>[x.lat,x.lon]);if(pts.length)map.fitBounds(pts,{padding:[25,25],maxZoom:8});}
  setTimeout(()=>map.invalidateSize(),100);
 }
