@@ -1,5 +1,8 @@
 /* Statistik pengunjung: lokasi GPS hanya dikirim setelah izin lokasi browser diberikan. */
 (function(){
+  /* Bersihkan tombol GPS melayang dari versi lama yang mungkin masih tersimpan di browser. */
+  document.getElementById("cabai-gps-optin")?.remove();
+  document.getElementById("cabai-stats-consent")?.remove();
   const cfg=window.CABAI_STATS_CONFIG||{};
   if(!cfg.url||!cfg.anonKey||cfg.url.includes("PROJECT_ID")||cfg.anonKey==="ISI_SUPABASE_ANON_KEY") return;
   if(!navigator.geolocation) return;
