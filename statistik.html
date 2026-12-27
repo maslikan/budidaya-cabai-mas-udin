@@ -8,7 +8,7 @@
 <section class="panel" id="login"><h2>Masuk admin</h2><p class="muted">Gunakan akun admin Supabase yang sudah diberi app_metadata.role = admin.</p><form id="login-form"><label class="field">Email<input id="email" type="email" required autocomplete="username"></label><label class="field">Password<input id="password" type="password" required autocomplete="current-password"></label><button>Masuk</button><p id="login-msg" class="muted"></p></form></section>
 <section id="dashboard" class="hidden">
 <div class="panel"><div class="top"><div><h2 style="margin:0">Ringkasan kunjungan</h2><span class="muted" id="period-label">Seluruh data yang tersimpan</span></div><div><button class="secondary" id="refresh">Muat ulang</button> <button id="logout">Keluar</button></div></div><div class="stats"><div><div class="muted">Total kunjungan</div><div class="num" id="total">0</div></div><div><div class="muted">Wilayah terdeteksi</div><div class="num" id="regions">0</div></div><div><div class="muted">GPS sukarela</div><div class="num" id="gps">0</div></div></div></div>
-<div class="panel"><h2>Persebaran wilayah</h2><p class="muted">Titik merupakan koordinat yang telah dibulatkan (sekitar 1 km atau lebih); bukan lokasi rumah/perangkat yang presisi.</p><div id="map"></div></div>
+<div class="panel"><h2>Persebaran wilayah</h2><p class="muted">Titik GPS ditampilkan sesuai koordinat yang dibagikan secara sukarela. Titik IP tetap berupa perkiraan wilayah. Lokasi GPS presisi hanya terlihat oleh admin.</p><div id="map"></div></div>
 <div class="panel"><h2>Wilayah terbanyak</h2><div class="table-wrap"><table><thead><tr><th>Negara</th><th>Provinsi/daerah</th><th>Kota/kabupaten</th><th>Kunjungan</th></tr></thead><tbody id="rows"></tbody></table></div></div>
 <p class="muted">Statistik ini menghitung kunjungan halaman, bukan pengunjung unik. Data IP hanya dipakai layanan perkiraan lokasi dan tidak disimpan ke database.</p>
 </section></main>
@@ -20,7 +20,7 @@ if(!cfg.url||!cfg.anonKey||cfg.url.includes("PROJECT_ID")||cfg.anonKey==="ISI_SU
 const db=window.supabase.createClient(cfg.url,cfg.anonKey);let map=null,layer=null;
 function show(on){login.classList.toggle("hidden",on);dash.classList.toggle("hidden",!on);}
 async function load(){
- const {data,error}=await db.from("visitor_stats").select("created_at,country,region,city,latitude_approx,longitude_approx,method").order("created_at",{ascending:false}).limit(10000);
+ const {data,error}=await db.from("visitor_stats").select("created_at,country,region,city,latitude_approx,longitude_approx,method,accuracy_m").order("created_at",{ascending:false}).limit(10000);
  if(error){msg.textContent="Gagal membaca data: "+error.message;msg.className="error";return;}
  const list=data||[],groups=new Map();
  list.forEach(x=>{const k=[x.country,x.region,x.city].join("|");if(!groups.has(k))groups.set(k,{country:x.country,region:x.region,city:x.city,count:0,lat:x.latitude_approx,lon:x.longitude_approx});groups.get(k).count++;});
@@ -31,7 +31,10 @@ async function load(){
  document.getElementById("rows").innerHTML=sorted.slice(0,100).map(x=>"<tr><td>"+esc(x.country)+"</td><td>"+esc(x.region)+"</td><td>"+esc(x.city||"—")+"</td><td><b>"+x.count+"</b></td></tr>").join("")||"<tr><td colspan='4'>Belum ada data.</td></tr>";
  if(!map){map=L.map("map").setView([-2.5,118],4);L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{attribution:"&copy; OpenStreetMap"}).addTo(map);}
  if(layer)layer.remove();layer=L.layerGroup().addTo(map);
- sorted.forEach(x=>{if(x.lat==null||x.lon==null)return;L.circleMarker([x.lat,x.lon],{radius:Math.min(22,7+Math.sqrt(x.count)*2),weight:1,fillOpacity:.55}).bindPopup("<b>"+esc(x.city||x.region)+"</b><br>"+esc(x.region)+", "+esc(x.country)+"<br>"+x.count+" kunjungan").addTo(layer);});
+ sorted.forEach(x=>{if(x.lat==null||x.lon==null)return;L.circleMarker([x.lat,x.lon],{radius:Math.min(22,7+Math.sqrt(x.count)*2),weight:1,fillOpacity:.45}).bindPopup("<b>"+esc(x.city||x.region)+"</b><br>"+esc(x.region)+", "+esc(x.country)+"<br>"+x.count+" kunjungan (perkiraan IP)").addTo(layer);});
+ list.filter(x=>x.method==="gps"&&x.latitude_approx!=null&&x.longitude_approx!=null).forEach(x=>{
+   L.marker([x.latitude_approx,x.longitude_approx]).bindPopup("<b>Lokasi GPS sukarela</b><br>"+esc(x.city||x.region)+", "+esc(x.country)+"<br>Akurasi perangkat: "+(x.accuracy_m==null?"tidak tersedia":x.accuracy_m+" meter")+"<br>"+new Date(x.created_at).toLocaleString("id-ID")).addTo(layer);
+ });
  if(sorted.length){const pts=sorted.filter(x=>x.lat!=null&&x.lon!=null).map(x=>[x.lat,x.lon]);if(pts.length)map.fitBounds(pts,{padding:[25,25],maxZoom:8});}
  setTimeout(()=>map.invalidateSize(),100);
 }
