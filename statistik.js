@@ -1,4 +1,4 @@
-/* Statistik wilayah pengunjung — Supabase. Tidak menyimpan IP mentah atau GPS presisi. */
+/* Statistik wilayah pengunjung — Supabase. GPS presisi hanya disimpan setelah persetujuan eksplisit. */
 (function(){
   const cfg=window.CABAI_STATS_CONFIG||{};
   if(!cfg.url||!cfg.anonKey||cfg.url.includes("PROJECT_ID")||cfg.anonKey==="ISI_SUPABASE_ANON_KEY") return;
@@ -24,14 +24,15 @@
   async function save(loc,method){
     try{
       if(!loc||!Number.isFinite(Number(loc.latitude))||!Number.isFinite(Number(loc.longitude))) return;
-      const lat=Number(Number(loc.latitude).toFixed(2)),lon=Number(Number(loc.longitude).toFixed(2));
+      const precision=method==="gps"?7:2;
+      const lat=Number(Number(loc.latitude).toFixed(precision)),lon=Number(Number(loc.longitude).toFixed(precision));
       const db=await client();
       await db.from("visitor_stats").insert({
         country:String(loc.country||"Tidak diketahui").slice(0,80),
         region:String(loc.region||"Tidak diketahui").slice(0,100),
         city:String(loc.city||"").slice(0,100),
         latitude_approx:lat,longitude_approx:lon,
-        method:method,page_path:path
+        method:method,accuracy_m:method==="gps"&&Number.isFinite(Number(loc.accuracy))?Math.round(Number(loc.accuracy)):null,page_path:path
       });
     }catch(e){/* Statistik gagal tidak boleh mengganggu website. */}
   }
@@ -54,12 +55,13 @@
         try{
           const r=await fetch("https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat="+encodeURIComponent(lat)+"&lon="+encodeURIComponent(lon)+"&accept-language=id");
           const d=await r.json(),a=d.address||{};
+          loc.accuracy=p.coords.accuracy;
           loc.city=a.city||a.town||a.village||a.suburb||a.city_district||"";
           loc.region=a.state||a.county||a.state_district||"Indonesia";
           loc.country=a.country||"Indonesia";
         }catch(e){}
-        await save(loc,"gps");b.textContent="Lokasi perkiraan telah dibagikan";b.disabled=true;
-      },()=>{b.disabled=false;b.textContent="Izin lokasi tidak diberikan — coba lagi";},{enableHighAccuracy:false,timeout:10000,maximumAge:300000});
+        await save(loc,"gps");b.textContent="Lokasi GPS akurat telah dibagikan";b.disabled=true;
+      },()=>{b.disabled=false;b.textContent="Izin lokasi tidak diberikan — coba lagi";},{enableHighAccuracy:true,timeout:30000,maximumAge:0});
     };
     document.body.appendChild(b);
   }
