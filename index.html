@@ -88,6 +88,20 @@
     @media(max-width:900px){.feature-grid{grid-template-columns:repeat(2,1fr)}.hero-panel{grid-template-columns:1fr .65fr}.nav-links a{padding:8px}}
     @media(max-width:640px){.shell{width:min(100% - 26px,1160px)}.nav-wrap{min-height:64px}.brand{font-size:14px}.brand-mark{width:38px;height:38px}.nav-links{gap:2px}.nav-links a{font-size:11px;padding:7px 8px}.nav-links a:not(.nav-cta){display:none}.hero{padding:12px 0 18px}.hero-panel{grid-template-columns:1fr;padding:23px 20px 12px;border-radius:23px;gap:0;min-height:0;background:radial-gradient(ellipse at 82% 88%,rgba(185,228,158,.78),transparent 42%),linear-gradient(145deg,#e5f4e5,#f4f8eb 58%,#d6edcc)}.hero-art{min-height:174px;margin-top:-3px}.sun{width:155px;height:155px;right:23%;top:0}.chili-illustration{width:min(100%,265px);max-height:185px}.floating-note{bottom:0;left:4%;font-size:11px;padding:8px 11px}.hero-copy{font-size:14px}.weather{padding:15px}.weather-now{gap:6px}.w-box{padding:10px 7px}.w-val{font-size:21px}.w-lbl{font-size:10px}.feature-grid{gap:10px}.feature{padding:15px;min-height:220px;border-radius:17px}.feature h3{font-size:15px}.feature p{font-size:12px}.section{padding:18px 0 30px}.section-head{display:block}.daily-list{gap:5px}.d-row{grid-template-columns:1.2fr .4fr 1fr .8fr;padding:8px;font-size:11px}}
     @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+  
+    /* Navigasi dua halaman: tab + geser kanan/kiri */
+    body{overflow-x:hidden}
+    .page-tabs{display:flex;align-items:center;gap:9px;padding-top:13px;padding-bottom:4px}
+    .page-tab{border:1px solid var(--line);background:#fff;color:#52665a;border-radius:999px;padding:10px 19px;font:800 13px inherit;cursor:pointer;transition:background .2s,color .2s,box-shadow .2s}
+    .page-tab.is-active{background:var(--green);border-color:var(--green);color:#fff;box-shadow:0 5px 14px rgba(24,116,67,.18)}
+    .swipe-hint{margin-left:auto;color:var(--muted);font-size:11px}
+    .swipe-viewport{width:100%;overflow:hidden;touch-action:pan-y;}
+    .swipe-track{display:flex;width:200%;align-items:flex-start;transition:transform .32s cubic-bezier(.22,.7,.25,1);will-change:transform}
+    .app-page{width:50%;min-width:50%;overflow:hidden}
+    .app-page[aria-hidden="true"]{visibility:hidden;height:0;}
+    .app-page[aria-hidden="false"]{visibility:visible;height:auto;}
+    @media(max-width:640px){.page-tabs{padding-top:10px;padding-bottom:2px}.page-tab{flex:1;padding:10px 12px;font-size:12px}.swipe-hint{display:none}.swipe-track{transition:transform .28s ease}}
+    @media(prefers-reduced-motion:reduce){.swipe-track,.page-tab{transition:none!important}}
   </style>
 </head>
 <body>
@@ -100,7 +114,15 @@
   </div>
 </header>
 <main>
-  <section class="hero shell search-hero">
+  <nav class="page-tabs shell" aria-label="Halaman utama">
+    <button type="button" class="page-tab is-active" data-page="home" aria-selected="true">🏡 Beranda</button>
+    <button type="button" class="page-tab" data-page="weather" aria-selected="false">🌤️ Cuaca</button>
+    <span class="swipe-hint" id="swipe-hint">Geser kanan/kiri untuk berpindah</span>
+  </nav>
+  <div class="swipe-viewport" id="swipe-viewport">
+    <div class="swipe-track" id="swipe-track">
+      <div class="app-page" id="page-home" aria-label="Beranda">
+        <section class="hero shell search-hero">
     <div class="hero-panel search-panel">
       <div class="site-search-wrap">
         <form class="site-search" id="site-search-form" role="search" autocomplete="off">
@@ -113,7 +135,19 @@
      </div>
     </div>
   </section>
-  <section class="section shell" aria-labelledby="weather-heading">
+        <section class="section shell" id="fitur">
+    <div class="section-head"><div><h2>Semua kebutuhan budidaya</h2><p>Pilih alat bantu yang ingin Anda gunakan.</p></div></div>
+    <div class="feature-grid">
+      <article class="feature"><div class="feature-icon">📅</div><div class="feature-tag">Jadwal & pengingat</div><h3>Kalender HST Cabai</h3><p>Hitung umur tanaman dan lihat jadwal pemupukan, perawatan, serta kegiatan kebun.</p><a href="kalender-hst.html">Buka kalender →</a></article>
+      <article class="feature"><div class="feature-icon">🧑‍🌾</div><div class="feature-tag">Alat bantu budidaya</div><h3>Aplikasi Terpadu</h3><p>Gunakan modul budidaya dan referensi teknis yang sudah tersedia dalam aplikasi.</p><a href="aplikasi-terpadu.html">Buka aplikasi →</a></article>
+      <article class="feature"><div class="feature-icon">📗</div><div class="feature-tag">Belajar di lapangan</div><h3>Panduan Lapangan</h3><p>Pelajari tahapan budidaya, perawatan, pengendalian OPT, hingga panen.</p><a href="panduan-lapangan.html">Baca panduan →</a></article>
+      <article class="feature"><div class="feature-icon">🛒</div><div class="feature-tag">Kebutuhan pertanian</div><h3>Toko Pertanian</h3><p>Lihat katalog produk pertanian dan gunakan alur pemesanan yang tersedia.</p><a href="toko.html">Jelajahi toko →</a></article>
+    </div>
+  </section>
+        <section class="shell tip"><strong>💡 Tips praktis:</strong> Anda dapat menambahkan website ini ke layar utama Android melalui menu Chrome → “Tambahkan ke layar utama”, agar mudah dibuka saat berada di kebun.</section>
+      </div>
+      <div class="app-page" id="page-weather" aria-label="Cuaca" aria-hidden="true">
+        <section class="section shell" aria-labelledby="weather-heading">
     <div class="section-head"><div><h2 id="weather-heading">Kondisi cuaca sekitar</h2><p>Informasi cuaca membantu merencanakan pekerjaan di kebun.</p></div></div>
     <div class="weather" id="panel-cuaca">
       <div class="weather-top"><div class="weather-title">⛅ Ringkasan cuaca</div><div class="pills"><span class="pill" id="home-date">Memuat tanggal...</span><span class="pill" id="home-coord">Memuat lokasi...</span></div></div>
@@ -123,16 +157,9 @@
       <div class="sub-title">Prakiraan 7 hari</div><div class="daily-list" id="daily-list"><div class="pill">Memuat data cuaca...</div></div>
     </div>
   </section>
-  <section class="section shell" id="fitur">
-    <div class="section-head"><div><h2>Semua kebutuhan budidaya</h2><p>Pilih alat bantu yang ingin Anda gunakan.</p></div></div>
-    <div class="feature-grid">
-      <article class="feature"><div class="feature-icon">📅</div><div class="feature-tag">Jadwal & pengingat</div><h3>Kalender HST Cabai</h3><p>Hitung umur tanaman dan lihat jadwal pemupukan, perawatan, serta kegiatan kebun.</p><a href="kalender-hst.html">Buka kalender →</a></article>
-      <article class="feature"><div class="feature-icon">🧑‍🌾</div><div class="feature-tag">Alat bantu budidaya</div><h3>Aplikasi Terpadu</h3><p>Gunakan modul budidaya dan referensi teknis yang sudah tersedia dalam aplikasi.</p><a href="aplikasi-terpadu.html">Buka aplikasi →</a></article>
-      <article class="feature"><div class="feature-icon">📗</div><div class="feature-tag">Belajar di lapangan</div><h3>Panduan Lapangan</h3><p>Pelajari tahapan budidaya, perawatan, pengendalian OPT, hingga panen.</p><a href="panduan-lapangan.html">Baca panduan →</a></article>
-      <article class="feature"><div class="feature-icon">🛒</div><div class="feature-tag">Kebutuhan pertanian</div><h3>Toko Pertanian</h3><p>Lihat katalog produk pertanian dan gunakan alur pemesanan yang tersedia.</p><a href="toko.html">Jelajahi toko →</a></article>
+      </div>
     </div>
-  </section>
-  <section class="shell tip"><strong>💡 Tips praktis:</strong> Anda dapat menambahkan website ini ke layar utama Android melalui menu Chrome → “Tambahkan ke layar utama”, agar mudah dibuka saat berada di kebun.</section>
+  </div>
 </main>
 <footer><div class="shell foot"><span>© Budidaya Cabai — Metode Mas Udin</span><span>Belajar • Merawat • Merencanakan Panen</span></div></footer>
 <script>
@@ -340,5 +367,32 @@
 })();
 </script>
 
+
+<script>
+(function(){
+  const viewport=document.getElementById('swipe-viewport');
+  const track=document.getElementById('swipe-track');
+  const tabs=[...document.querySelectorAll('.page-tab')];
+  if(!viewport||!track||tabs.length!==2)return;
+  let active=0,startX=0,startY=0,tracking=false;
+  function showPage(index){
+    active=Math.max(0,Math.min(1,index));
+    track.style.transform='translate3d('+(-active*50)+'%,0,0)';
+    tabs.forEach((tab,i)=>{const on=i===active;tab.classList.toggle('is-active',on);tab.setAttribute('aria-selected',String(on));});
+    document.getElementById('page-home').setAttribute('aria-hidden',String(active!==0));
+    document.getElementById('page-weather').setAttribute('aria-hidden',String(active!==1));
+    history.replaceState(null,'',active===1?'#cuaca':'#beranda');
+  }
+  tabs.forEach((tab,i)=>tab.addEventListener('click',()=>showPage(i)));
+  viewport.addEventListener('touchstart',e=>{if(e.touches.length!==1)return;startX=e.touches[0].clientX;startY=e.touches[0].clientY;tracking=true;},{passive:true});
+  viewport.addEventListener('touchend',e=>{
+    if(!tracking||!e.changedTouches.length)return;tracking=false;
+    const dx=e.changedTouches[0].clientX-startX,dy=e.changedTouches[0].clientY-startY;
+    if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.25)showPage(dx<0?1:0);
+  },{passive:true});
+  viewport.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')showPage(0);if(e.key==='ArrowRight')showPage(1);});
+  if(location.hash==='#cuaca')showPage(1);
+})();
+</script>
 </body>
 </html>
