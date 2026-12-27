@@ -16,7 +16,7 @@
       box.style.cssText="position:fixed;z-index:9999;left:12px;right:12px;bottom:12px;max-width:620px;margin:auto;background:#fff;border:1px solid #cfe2d0;border-radius:16px;padding:15px;box-shadow:0 8px 32px #173c2930;font:13px/1.5 system-ui;color:#183326";
       box.innerHTML='<strong>Statistik wilayah pengunjung</strong><p style="margin:6px 0 12px">Kami ingin menghitung kunjungan dan melihat persebaran wilayah secara perkiraan. IP mentah tidak disimpan. GPS hanya dipakai jika Anda mengizinkan, lalu dibulatkan sebelum disimpan.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button id="cabai-stats-yes" style="background:#187443;color:white;border:0;border-radius:9px;padding:10px 13px;font-weight:700">Setuju statistik wilayah</button><button id="cabai-stats-no" style="background:#eef4ee;color:#244b30;border:0;border-radius:9px;padding:10px 13px">Tidak ikut</button></div>';
       document.body.appendChild(box);
-      box.querySelector("#cabai-stats-yes").onclick=()=>{localStorage.setItem(key,"yes");box.remove();recordIP();};
+      box.querySelector("#cabai-stats-yes").onclick=()=>{localStorage.setItem(key,"yes");box.remove();recordIP();addGPSButton();};
       box.querySelector("#cabai-stats-no").onclick=()=>{localStorage.setItem(key,"no");box.remove();};
     } else if(localStorage.getItem(key)==="yes") recordIP();
   }
@@ -43,7 +43,7 @@
     }catch(e){}
   }
   function addGPSButton(){
-    if(!navigator.geolocation||document.getElementById("cabai-gps-optin"))return;
+    if(localStorage.getItem(key)!=="yes"||!navigator.geolocation||document.getElementById("cabai-gps-optin"))return;
     const b=document.createElement("button");b.id="cabai-gps-optin";b.type="button";b.textContent="Bagikan lokasi lebih akurat (opsional)";
     b.style.cssText="position:fixed;z-index:9998;right:12px;bottom:12px;background:#fff;color:#187443;border:1px solid #b9d8c0;border-radius:999px;padding:10px 13px;font:700 12px system-ui;box-shadow:0 4px 16px #173c2920";
     b.onclick=()=>{
