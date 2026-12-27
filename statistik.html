@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Statistik Pengunjung | Budidaya Cabai</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#183326;background:#f4f8f3}*{box-sizing:border-box}body{margin:0}.wrap{max-width:1180px;margin:auto;padding:22px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.top a{color:#187443;font-weight:700;text-decoration:none}.panel{background:white;border:1px solid #e1e9e2;border-radius:18px;padding:18px;margin:16px 0;box-shadow:0 8px 24px #18432a0a}.muted{color:#64756a;font-size:13px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.num{font-size:28px;font-weight:850;color:#187443}.field{display:grid;gap:6px;margin:10px 0}input{padding:12px;border:1px solid #ccd9ce;border-radius:10px;font:inherit;width:100%}button{padding:11px 15px;border:0;border-radius:10px;background:#187443;color:#fff;font-weight:750;cursor:pointer}button.secondary{background:#edf4ed;color:#245235}#map{height:480px;border-radius:14px;z-index:1}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:13px}td,th{text-align:left;padding:10px;border-bottom:1px solid #edf1ed;white-space:nowrap}.hidden{display:none}.error{color:#a22}.success{color:#187443}@media(max-width:650px){.wrap{padding:13px}.stats{grid-template-columns:1fr}.num{font-size:24px}#map{height:380px}}
+</style></head><body><main class="wrap">
+<div class="top"><div><h1 style="margin:0">📍 Statistik Pengunjung</h1><div class="muted">Budidaya Cabai Mas Udin · Dashboard admin</div></div><a href="index.html">← Kembali ke website</a></div>
+<section class="panel" id="login"><h2>Masuk admin</h2><p class="muted">Gunakan akun admin Supabase yang sudah diberi app_metadata.role = admin.</p><form id="login-form"><label class="field">Email<input id="email" type="email" required autocomplete="username"></label><label class="field">Password<input id="password" type="password" required autocomplete="current-password"></label><button>Masuk</button><p id="login-msg" class="muted"></p></form></section>
+<section id="dashboard" class="hidden">
+<div class="panel"><div class="top"><div><h2 style="margin:0">Ringkasan kunjungan</h2><span class="muted" id="period-label">Seluruh data yang tersimpan</span></div><div><button class="secondary" id="refresh">Muat ulang</button> <button id="logout">Keluar</button></div></div><div class="stats"><div><div class="muted">Total kunjungan</div><div class="num" id="total">0</div></div><div><div class="muted">Wilayah terdeteksi</div><div class="num" id="regions">0</div></div><div><div class="muted">GPS sukarela</div><div class="num" id="gps">0</div></div></div></div>
+<div class="panel"><h2>Persebaran wilayah</h2><p class="muted">Titik merupakan koordinat yang telah dibulatkan (sekitar 1 km atau lebih); bukan lokasi rumah/perangkat yang presisi.</p><div id="map"></div></div>
+<div class="panel"><h2>Wilayah terbanyak</h2><div class="table-wrap"><table><thead><tr><th>Negara</th><th>Provinsi/daerah</th><th>Kota/kabupaten</th><th>Kunjungan</th></tr></thead><tbody id="rows"></tbody></table></div></div>
+<p class="muted">Statistik ini menghitung kunjungan halaman, bukan pengunjung unik. Data IP hanya dipakai layanan perkiraan lokasi dan tidak disimpan ke database.</p>
+</section></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="statistik-config.js"></script>
+<script>
+(function(){
+const cfg=window.CABAI_STATS_CONFIG||{},login=document.getElementById("login"),dash=document.getElementById("dashboard"),msg=document.getElementById("login-msg");
+if(!cfg.url||!cfg.anonKey||cfg.url.includes("PROJECT_ID")||cfg.anonKey==="ISI_SUPABASE_ANON_KEY"){msg.textContent="Konfigurasi Supabase belum diisi pada statistik-config.js.";return;}
+const db=window.supabase.createClient(cfg.url,cfg.anonKey);let map=null,layer=null;
+function show(on){login.classList.toggle("hidden",on);dash.classList.toggle("hidden",!on);}
+async function load(){
+ const {data,error}=await db.from("visitor_stats").select("created_at,country,region,city,latitude_approx,longitude_approx,method").order("created_at",{ascending:false}).limit(10000);
+ if(error){msg.textContent="Gagal membaca data: "+error.message;msg.className="error";return;}
+ const list=data||[],groups=new Map();
+ list.forEach(x=>{const k=[x.country,x.region,x.city].join("|");if(!groups.has(k))groups.set(k,{country:x.country,region:x.region,city:x.city,count:0,lat:x.latitude_approx,lon:x.longitude_approx});groups.get(k).count++;});
+ document.getElementById("total").textContent=list.length.toLocaleString("id-ID");
+ document.getElementById("regions").textContent=groups.size.toLocaleString("id-ID");
+ document.getElementById("gps").textContent=list.filter(x=>x.method==="gps").length.toLocaleString("id-ID");
+ const sorted=[...groups.values()].sort((a,b)=>b.count-a.count);
+ document.getElementById("rows").innerHTML=sorted.slice(0,100).map(x=>"<tr><td>"+esc(x.country)+"</td><td>"+esc(x.region)+"</td><td>"+esc(x.city||"—")+"</td><td><b>"+x.count+"</b></td></tr>").join("")||"<tr><td colspan='4'>Belum ada data.</td></tr>";
+ if(!map){map=L.map("map").setView([-2.5,118],4);L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{attribution:"&copy; OpenStreetMap"}).addTo(map);}
+ if(layer)layer.remove();layer=L.layerGroup().addTo(map);
+ sorted.forEach(x=>{if(x.lat==null||x.lon==null)return;L.circleMarker([x.lat,x.lon],{radius:Math.min(22,7+Math.sqrt(x.count)*2),weight:1,fillOpacity:.55}).bindPopup("<b>"+esc(x.city||x.region)+"</b><br>"+esc(x.region)+", "+esc(x.country)+"<br>"+x.count+" kunjungan").addTo(layer);});
+ if(sorted.length){const pts=sorted.filter(x=>x.lat!=null&&x.lon!=null).map(x=>[x.lat,x.lon]);if(pts.length)map.fitBounds(pts,{padding:[25,25],maxZoom:8});}
+ setTimeout(()=>map.invalidateSize(),100);
+}
+function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+document.getElementById("login-form").onsubmit=async e=>{e.preventDefault();msg.textContent="Memeriksa akun…";const {error}=await db.auth.signInWithPassword({email:document.getElementById("email").value,password:document.getElementById("password").value});if(error){msg.textContent=error.message;msg.className="error";return;}const {data}=await db.auth.getSession();const role=data.session?.user?.app_metadata?.role;if(role!=="admin"){await db.auth.signOut();msg.textContent="Akun ini belum memiliki hak admin.";msg.className="error";return;}show(true);await load();};
+document.getElementById("refresh").onclick=load;document.getElementById("logout").onclick=async()=>{await db.auth.signOut();show(false);};
+db.auth.getSession().then(async({data})=>{if(data.session?.user?.app_metadata?.role==="admin"){show(true);await load();}});
+})();
+</script></body></html>
