@@ -459,7 +459,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   <a href="kalender-hst.html" title="Kalender HST" aria-label="Kalender HST">📅</a>
   <a href="aplikasi-terpadu.html" class="active" title="Aplikasi Terpadu" aria-label="Aplikasi Terpadu">📘</a>
   <a href="panduan-lapangan.html" title="Panduan Lapangan" aria-label="Panduan Lapangan">🌱</a>
-  <a href="kalender-hst.html#setup-card" title="Input Data Tanaman" aria-label="Input Data Tanaman">⚙️</a>
+  <a href="aplikasi-terpadu.html?tab=data" title="Pengaturan Data Tanaman" aria-label="Pengaturan Data Tanaman">⚙️</a>
 </nav>
 
 
@@ -2472,6 +2472,38 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
         phys.push(`<div class="callout warn"><strong>48–55 HST (Hal. 24–26):</strong> Awal generatif — perempelan tunas air (sisakan 2–3 batang utama), buang daun tua bawah cabang Y, pasang tali kait antar ajir 2×${p.musim === "hujan" ? ", dan semprot protektif Mancozeb 3 sdm + Metalaksil 1 sdm/tangki (1×)." : "."}</div>`);
       }
       $("dash-phys-list").innerHTML = phys.length ? phys.join("") : `<p class="small">Tidak ada pengingat SOP fisik khusus pada ${hst} HST.</p>`;
+
+      // Publikasikan ringkasan Hari Ini agar beranda utama dapat menampilkannya.
+      try {
+        const toTask = r => ({
+          hst: r.hst,
+          tanggal: tgl ? fmtShort(addDays(tgl, r.hst)) : "",
+          pupuk: r.fert || "",
+          semprot: r.spray || "",
+          fisik: r.phys || "",
+          selesai: isChecked(p.musim, r.hst)
+        });
+        localStorage.setItem("cabai_mas_udin_dashboard_v1", JSON.stringify({
+          updatedAt: Date.now(),
+          kebun: p.nama || "Kebun 2.1",
+          varietas: p.varietas || "",
+          tanggalTanam: p.tanggal || "",
+          hst,
+          fase: hst === null ? "Belum diatur" : (hst <= 49 ? "Vegetatif" : (hst <= 99 ? "Generatif" : "Pasca Panen")),
+          musim: p.musim || "hujan",
+          tangki: Number(p.tangki || 20),
+          populasi: Number(p.pop || 0),
+          luas: Number(p.luas || 0),
+          dataran: p.dataran || "",
+          progress: pct,
+          selesai: doneCount,
+          total: activeTasks.length,
+          tugasTerlewat: overdue.map(toTask),
+          tugasHariIni: todayRows.map(toTask),
+          kegiatanBerikutnya: nextList.map(toTask),
+          pengingatFisik: phys
+        }));
+      } catch (e) { console.warn("Ringkasan beranda tidak dapat disimpan", e); }
     }
 
     function dashCardHTML(season, r, tgl, curHst, isOverdue) {
@@ -2745,6 +2777,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 
       syncFormFromState();
       renderAll();
+      if (new URLSearchParams(location.search).get("tab") === "data") openTab("data");
       await persistAll("remote");
       initCloudSync();
       logSync("Aplikasi siap • Penyimpanan permanen & sinkronisasi multi-tab aktif");
