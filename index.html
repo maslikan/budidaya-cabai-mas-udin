@@ -82,6 +82,24 @@
     .weather-now{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}.w-box{background:#f7faf6;border:1px solid #e7eee6;border-radius:15px;padding:13px}.w-val{font-size:25px;font-weight:900;letter-spacing:-.04em;color:var(--green)}.w-lbl{font-size:12px;color:var(--muted);font-weight:650}
     .sub-title{font-size:13px;font-weight:850;margin:16px 0 9px}.hourly-strip{display:flex;gap:9px;overflow-x:auto;padding-bottom:5px}.h-item{flex:0 0 78px;text-align:center;background:#f7faf6;border:1px solid var(--line);border-radius:13px;padding:10px 6px;font-size:12px}.h-time{font-weight:800}.h-ico{font-size:20px}.h-temp{font-weight:850;color:var(--green)}.h-rain{font-size:11px;color:#3975b9}
     .daily-list{display:grid;gap:7px}.d-row{display:grid;grid-template-columns:1.3fr .5fr 1fr .8fr;gap:8px;align-items:center;padding:9px 12px;background:#f8faf7;border-radius:11px;font-size:12px}.d-day{font-weight:800}.d-ico{text-align:center}.d-temp{text-align:right;font-weight:800}.d-rain{text-align:right;color:#3975b9;font-weight:700}
+    .today-dashboard{margin:4px auto 28px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:clamp(16px,2.5vw,24px);box-shadow:var(--shadow)}
+    .today-dashboard[hidden]{display:none}
+    .today-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+    .today-head h2{font-size:clamp(20px,2.5vw,26px);margin:0;letter-spacing:-.03em}
+    .today-meta{color:var(--muted);font-size:12px;margin-top:4px}
+    .today-settings{display:inline-flex;align-items:center;gap:7px;padding:10px 14px;border-radius:12px;background:var(--green);color:#fff;text-decoration:none;font-size:13px;font-weight:850}
+    .today-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:12px 0 18px}
+    .today-kpi{background:#f3f8f2;border:1px solid var(--line);border-radius:13px;padding:12px}
+    .today-kpi strong{display:block;color:var(--green);font-size:clamp(17px,2vw,23px)}
+    .today-kpi span{font-size:11px;color:var(--muted)}
+    .today-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .today-column{background:#fbfdfb;border:1px solid var(--line);border-radius:14px;padding:13px;min-width:0}
+    .today-column h3{font-size:14px;margin:0 0 9px}
+    .today-task{padding:9px 0;border-top:1px solid var(--line);font-size:12px;line-height:1.55}
+    .today-task:first-of-type{border-top:0}
+    .today-task strong{color:var(--green)}
+    .today-empty{font-size:12px;color:var(--muted);padding:8px 0}
+    @media(max-width:640px){.today-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.today-columns{grid-template-columns:1fr}.today-dashboard{border-radius:17px}}
     .feature-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.feature{background:white;border:1px solid var(--line);border-radius:20px;padding:20px;min-height:218px;display:flex;flex-direction:column;box-shadow:0 8px 24px rgba(24,67,42,.045);transition:transform .18s,box-shadow .18s}.feature:hover{transform:translateY(-4px);box-shadow:var(--shadow)}.feature-icon{width:47px;height:47px;border-radius:15px;background:var(--soft);display:grid;place-items:center;font-size:24px;margin-bottom:17px}.feature-tag{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--green);font-weight:900}.feature h3{font-size:17px;line-height:1.25;margin:6px 0 8px;letter-spacing:-.02em}.feature p{font-size:13px;color:var(--muted);margin:0 0 18px}.feature a{margin-top:auto;text-decoration:none;color:var(--green);font-size:13px;font-weight:850}
     .tip{margin:0 0 42px;border-radius:18px;padding:18px 20px;background:#eaf4e6;border:1px solid #d8e9d2;color:#536a57;font-size:13px}.tip strong{color:#244b30}
     footer{background:#173c29;color:#d8e9dc;padding:28px 0;font-size:12px}footer .foot{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
@@ -109,7 +127,7 @@
   <div class="shell nav-wrap">
     <a class="brand" href="index.html"><span class="brand-mark">🌶️</span><span>Budidaya Cabai<small>PANDUAN • KALENDER • TOKO</small></span></a>
     <nav class="nav-links" aria-label="Navigasi utama">
-      <a href="#fitur">Jelajahi</a><a href="panduan-lapangan.html">Panduan</a><a href="kalender-hst.html">Kalender HST</a><a class="nav-cta" href="toko.html">Kunjungi Toko ↗</a>
+      <a href="#fitur">Jelajahi</a><a href="panduan-lapangan.html">Panduan</a><a href="kalender-hst.html">Kalender HST</a><a class="settings-link" href="aplikasi-terpadu.html?tab=data" title="Ubah data penanaman" aria-label="Pengaturan data penanaman">⚙️ Pengaturan</a><a class="nav-cta" href="toko.html">Kunjungi Toko ↗</a>
     </nav>
   </div>
 </header>
@@ -135,6 +153,24 @@
      </div>
     </div>
   </section>
+        <section class="today-dashboard shell" id="today-dashboard" aria-live="polite" hidden>
+          <div class="today-head">
+            <div><h2>🌶️ Ringkasan Kebun Hari Ini</h2><div class="today-meta" id="today-meta">Memuat data penanaman...</div></div>
+            <a class="today-settings" href="aplikasi-terpadu.html?tab=data" aria-label="Ubah data penanaman">⚙️ Ubah Data Tanam</a>
+          </div>
+          <div class="today-kpis">
+            <div class="today-kpi"><strong id="today-hst">—</strong><span>Umur tanaman</span></div>
+            <div class="today-kpi"><strong id="today-fase">—</strong><span>Fase tanaman</span></div>
+            <div class="today-kpi"><strong id="today-musim">—</strong><span>Musim tanam</span></div>
+            <div class="today-kpi"><strong id="today-populasi">—</strong><span>Populasi tanaman</span></div>
+          </div>
+          <div class="today-meta" id="today-detail"></div>
+          <div class="today-columns">
+            <div class="today-column"><h3>📌 Tugas Hari Ini</h3><div id="today-tasks"></div></div>
+            <div class="today-column"><h3>⏭️ Kegiatan Berikutnya</h3><div id="today-next"></div></div>
+          </div>
+          <div class="today-column" style="margin-top:12px"><h3>⚠️ Tugas Terlewat</h3><div id="today-overdue"></div></div>
+        </section>
         <section class="section shell" id="fitur">
     <div class="section-head"><div><h2>Semua kebutuhan budidaya</h2><p>Pilih alat bantu yang ingin Anda gunakan.</p></div></div>
     <div class="feature-grid">
@@ -408,6 +444,42 @@
   },{passive:true});
   viewport.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')showPage(0);if(e.key==='ArrowRight')showPage(1);});
   if(location.hash==='#cuaca')showPage(1);
+})();
+</script>
+<script>
+(function(){
+  const KEY="cabai_mas_udin_dashboard_v1";
+  const panel=document.getElementById("today-dashboard");
+  if(!panel)return;
+  const $=id=>document.getElementById(id);
+  const fmt=n=>Number(n||0).toLocaleString("id-ID");
+  const season=s=>s==="kemarau"?"Kemarau":"Hujan";
+  function taskHTML(t){
+    const parts=[];
+    if(t.pupuk)parts.push("<strong>🌱 Pupuk:</strong> "+escapeHTML(t.pupuk));
+    if(t.semprot)parts.push("<strong>💨 Semprot:</strong> "+escapeHTML(t.semprot));
+    if(t.fisik)parts.push("<strong>🛠️ Kegiatan:</strong> "+escapeHTML(t.fisik));
+    return '<div class="today-task"><strong>'+fmt(t.hst)+' HST'+(t.tanggal?' • '+escapeHTML(t.tanggal):'')+'</strong>'+(t.selesai?' <span>✓ Selesai</span>':'')+'<br>'+parts.join("<br>")+'</div>';
+  }
+  function escapeHTML(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+  function render(){
+    let d=null;
+    try{d=JSON.parse(localStorage.getItem(KEY)||"null");}catch(e){}
+    if(!d){panel.hidden=true;return;}
+    panel.hidden=false;
+    $("today-meta").textContent=(d.kebun||"Kebun")+(d.tanggalTanam?" • Tanam "+d.tanggalTanam:" • Tanggal tanam belum diatur");
+    $("today-hst").textContent=d.hst===null?"Belum diatur":(d.hst<0?d.hst+" HST":"HST "+d.hst);
+    $("today-fase").textContent=d.fase||"—";
+    $("today-musim").textContent=season(d.musim);
+    $("today-populasi").textContent=fmt(d.populasi);
+    $("today-detail").textContent=fmt(d.luas)+" m² • "+(d.dataran==="tinggi"?"Dataran tinggi":"Dataran rendah")+" • Tangki "+fmt(d.tangki)+" L • Progres "+fmt(d.progress)+"% ("+fmt(d.selesai)+"/"+fmt(d.total)+" kegiatan)";
+    $("today-tasks").innerHTML=(d.tugasHariIni||[]).length?d.tugasHariIni.map(taskHTML).join(""):'<div class="today-empty">Tidak ada jadwal pemupukan, penyemprotan, atau kegiatan fisik tepat hari ini.</div>';
+    $("today-next").innerHTML=(d.kegiatanBerikutnya||[]).length?d.kegiatanBerikutnya.map(taskHTML).join(""):'<div class="today-empty">Belum ada kegiatan berikutnya.</div>';
+    $("today-overdue").innerHTML=(d.tugasTerlewat||[]).length?d.tugasTerlewat.slice(-5).reverse().map(taskHTML).join(""):'<div class="today-empty">Tidak ada tugas terlewat. Bagus!</div>';
+  }
+  render();
+  window.addEventListener("storage",e=>{if(e.key===KEY)render();});
+  window.addEventListener("pageshow",render);
 })();
 </script>
 <script src="statistik-config.js"></script>
