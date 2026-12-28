@@ -148,6 +148,19 @@ input,select,textarea{background:#151e22!important;color:#edf2ef!important;borde
 a{color:#86efac}
 @media(max-width:640px){.search-intro{text-align:left}.search-intro h1{font-size:34px}.search-panel:after{right:3%;top:9%;font-size:74px;opacity:.13}.site-header{background:rgba(15,21,24,.96)}}
 
+
+/* Pencarian saja: tanpa judul, slogan, ilustrasi, atau panel dekoratif */
+.search-hero{padding:18px 0 22px}
+.search-panel{padding:0!important;min-height:0;background:transparent!important;border:0!important;box-shadow:none!important;overflow:visible}
+.search-panel:after,.search-intro{display:none!important}
+.site-search-wrap{max-width:100%}
+.site-search{min-height:76px;border-radius:18px;padding:9px 10px 9px 20px;background:#151e22;border:1px solid #46545a;box-shadow:0 12px 28px rgba(0,0,0,.22)}
+.search-results{margin-top:10px}
+@media(max-width:640px){
+ .search-hero{padding:12px 0 16px}
+ .site-search{min-height:64px;padding:7px 7px 7px 14px;border-radius:15px}
+}
+
 </style>
 </head>
 <body>
@@ -170,7 +183,6 @@ a{color:#86efac}
       <div class="app-page" id="page-home" aria-label="Beranda">
         <section class="hero shell search-hero">
     <div class="hero-panel search-panel">
-      <div class="search-intro"><span class="eyebrow">🌱 METODE MAS UDIN · PANDUAN KEBUN</span><h1>Budidaya Cabai <span>Mas Udin</span></h1><p class="hero-copy">Menanam dengan ilmu, merawat dengan tepat, memanen dengan sukses.</p></div>
       <div class="site-search-wrap">
         <form class="site-search" id="site-search-form" role="search" autocomplete="off">
           <span class="search-symbol" aria-hidden="true">⌕</span>
