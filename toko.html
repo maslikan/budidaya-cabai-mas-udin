@@ -247,6 +247,59 @@ table{background:#1c2428!important;color:#edf2ef!important}th{background:#29352e
 .st.belum{background:#39331b!important;color:#facc15!important}.st.selesai{background:#173a28!important;color:#86efac!important}.st.terlewat{background:#421f22!important;color:#fca5a5!important}
 footer{background:#0c1215!important;color:#aab8b0!important}
 
+
+/* FOREST SLATE — palet gelap yang lebih lembut dan harmonis */
+:root{
+ color-scheme:dark;
+ --bg:#151c1a;--surface:#202a27;--card:#202a27;--surface-alt:#293530;
+ --ink:#e8eee9;--text:#e8eee9;--muted:#aab7af;--line:#3b4942;--border:#3b4942;
+ --green:#91b59d;--green2:#789f86;--accent:#91b59d;--accent-soft:#293b31;
+ --primary:#a9684f;--primary-2:#92563f;--primary-soft:#3a2b25;
+ --orange:#a9684f;--red:#c87870;--lime:#d4bd82;--warn:#d4bd82;--warn-soft:#393426;
+ --link:#b5d0bd;--ok:#91b59d;--danger:#d8847d;--chip:#303b34;
+ --shadow:0 16px 38px rgba(0,0,0,.24)
+}
+html{background:var(--bg);color-scheme:dark}
+body{background:radial-gradient(ellipse at 50% -24%,#26362e 0%,var(--bg) 62%);color:var(--ink)}
+.site-header{background:rgba(21,28,26,.94);border-color:var(--line)}
+.brand-mark{background:linear-gradient(145deg,#a9684f,#81543f);color:#fff}
+.brand small,.muted,.caption{color:var(--muted)}
+.nav-links a,.top-nav a,.site-nav a{color:#d4ded7}
+.nav-links a:hover,.top-nav a:hover{background:#2c3932;color:#e7d5b4}
+.nav-links .nav-cta,.page-tab.is-active,.tab-btn.active,.top-nav a.active,.site-nav a.active,
+button,.btn,.button,.today-settings{
+ background:var(--primary)!important;color:#fff!important;border-color:var(--primary)!important;
+ box-shadow:0 5px 14px rgba(169,104,79,.16)
+}
+button:hover,.btn:hover,.button:hover,.today-settings:hover,
+.nav-links .nav-cta:hover,.page-tab.is-active:hover{background:var(--primary-2)!important}
+.page-tab,.tab-btn,.site-nav a,.button.secondary,.btn.secondary,button.ghost{
+ background:#293530!important;color:#dce6df!important;border-color:#46544b!important;box-shadow:none
+}
+a{color:var(--link)}
+h1 span,.feature-tag,.feature a,.search-symbol{color:var(--green)!important}
+.search-panel,.hero-panel{background:linear-gradient(130deg,#26332e,#202a27 58%,#292e27)!important;border-color:#46534b}
+.search-panel:after{opacity:.08}
+.site-search{background:#171f1c;border-color:#46534b}
+.site-search input{background:transparent!important;color:var(--ink)!important}
+.site-search button{background:var(--primary)!important}
+.today-dashboard,.weather,.feature,.card,.panel,.tool-card{
+ background:linear-gradient(145deg,#222d29,#1d2724)!important;border-color:var(--line)!important;color:var(--ink)
+}
+.today-kpi,.today-column,.w-box,.h-item,.d-row,.feature-icon{
+ background:#19231f!important;border-color:#35443b!important;color:var(--ink)
+}
+.today-kpi strong,.w-val,.h-temp,.result-copy strong{color:#b4d0bb!important}
+.today-meta,.w-lbl,.feature p,.result-copy small{color:var(--muted)!important}
+.pill,.chip,.badge{background:#303b34;color:#d6e3d9;border-color:#46544b}
+.note,.success,.st.selesai{background:#26382d!important;color:#c5ddca!important;border-color:#4c6654!important}
+.warn,.hint,.st.belum{background:#393426!important;color:#e4d2a2!important;border-color:#665b3d!important}
+.st.terlewat{background:#3b2928!important;color:#e6aaa3!important;border-color:#68413d!important}
+input,select,textarea{background:#19231f!important;color:var(--ink)!important;border-color:#46534b!important}
+input::placeholder,textarea::placeholder{color:#89988f!important}
+footer{background:#101714!important;color:#aab7af!important;border-top:1px solid var(--line)}
+hr, .divider{border-color:var(--line)!important}
+
 </style>
 </head>
 <body>
