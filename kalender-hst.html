@@ -255,6 +255,7 @@ main > section.card:has(#tabel-jadwal) .table-wrap {
 }
 
 </style>
+  <link rel="manifest" href="./manifest.json">
 </head>
 <body>
 <nav class="top-nav" aria-label="Navigasi Utama">
@@ -802,5 +803,12 @@ main > section.card:has(#tabel-jadwal) .table-wrap {
 </script>
 
 
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+  </script>
 </body>
 </html>

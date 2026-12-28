@@ -121,6 +121,7 @@
     @media(max-width:640px){.page-tabs{padding-top:10px;padding-bottom:2px}.page-tab{flex:1;padding:10px 12px;font-size:12px}.swipe-hint{display:none}.swipe-track{transition:transform .28s ease}}
     @media(prefers-reduced-motion:reduce){.swipe-track,.page-tab{transition:none!important}}
   </style>
+  <link rel="manifest" href="./manifest.json">
 </head>
 <body>
 <header class="site-header">
@@ -502,5 +503,12 @@
 <script src="statistik-config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="statistik.js?v=20261227-3"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+  </script>
 </body>
 </html>

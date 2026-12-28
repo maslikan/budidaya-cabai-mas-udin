@@ -452,6 +452,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 </style>
+  <link rel="manifest" href="./manifest.json">
 </head>
 <body>
 <nav class="top-nav" aria-label="Navigasi Utama">
@@ -2788,4 +2789,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 
 
 
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+  </script>
 </body></html>
