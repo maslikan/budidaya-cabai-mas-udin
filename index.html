@@ -480,6 +480,23 @@
   render();
   window.addEventListener("storage",e=>{if(e.key===KEY)render();});
   window.addEventListener("pageshow",render);
+
+  // Jika ringkasan belum pernah dibuat, buka aplikasi secara tersembunyi.
+  // Aplikasi akan memuat data tersimpan/embedded, menghitung jadwal, lalu
+  // menerbitkan snapshot ke localStorage. Pengunjung tidak perlu membuka Pengaturan.
+  let syncFrame=null;
+  function ensureDashboardSnapshot(){
+    try{if(localStorage.getItem(KEY))return;}catch(e){}
+    if(syncFrame)return;
+    syncFrame=document.createElement("iframe");
+    syncFrame.title="Sinkronisasi data kebun";
+    syncFrame.setAttribute("aria-hidden","true");
+    syncFrame.tabIndex=-1;
+    syncFrame.style.cssText="position:absolute;width:1px;height:1px;left:-10000px;top:-10000px;border:0;visibility:hidden";
+    syncFrame.src="aplikasi-terpadu.html?dashboard-sync=1";
+    document.body.appendChild(syncFrame);
+  }
+  ensureDashboardSnapshot();
 })();
 </script>
 <script src="statistik-config.js"></script>
