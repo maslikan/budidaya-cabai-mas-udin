@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cabai-mas-udin-v1';
+const CACHE_NAME = 'cabai-mas-udin-v2';
 const ASSETS = [
   './',
   './index.html',
@@ -6,7 +6,8 @@ const ASSETS = [
   './aplikasi-terpadu.html',
   './panduan-lapangan.html',
   './toko.html',
-  './manifest.json'
+  './manifest.json',
+  './theme.css'
 ];
 
 self.addEventListener('install', (event) => {
