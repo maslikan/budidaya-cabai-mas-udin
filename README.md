@@ -1,6 +1,6 @@
-# 🌶️ Budidaya Cabai — Metode Mas Udin
+# 🌶️ Budidaya Cabai — Metode Pembimbing Tani
 
-Kumpulan alat bantu web ringan untuk petani cabai Indonesia berdasarkan buku *Panduan Sukses Berbudidaya Tanaman Cabai* (Metode Mas Udin).
+Kumpulan alat bantu web ringan untuk petani cabai Indonesia berdasarkan buku *Panduan Sukses Berbudidaya Tanaman Cabai* (Metode Pembimbing Tani).
 
 ## Isi Repository
 - **`index.html`** — Halaman utama (portal) yang ramah HP untuk memilih alat bantu.

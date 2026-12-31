@@ -1,6 +1,6 @@
 {
-  "name": "Budidaya Cabai — Metode Mas Udin",
-  "short_name": "Cabai Mas Udin",
+  "name": "Budidaya Cabai — Metode Pembimbing Tani",
+  "short_name": "Cabai Pembimbing Tani",
   "description": "Alat bantu digital praktis untuk petani cabai Indonesia: Kalender HST, Aplikasi Terpadu, Panduan Lapangan, dan Toko Obat Pertanian.",
   "start_url": "./index.html",
   "display": "standalone",
