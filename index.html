@@ -231,6 +231,27 @@ body {
   color: #ffffff !important;
 }
 
+
+/* UNIFIED HEADER + COMPACT NAV BELOW */
+header.unified-hdr {
+  background: linear-gradient(135deg, #0c351c 0%, #14532d 55%, #166534 100%) !important;
+  color: #ffffff !important;
+  padding: 18px 16px 14px !important;
+  text-align: center !important;
+}
+header.unified-hdr h1 {
+  margin: 0 0 4px !important;
+  font-size: clamp(1.2rem, 3.5vw, 1.65rem) !important;
+  font-weight: 800 !important;
+  color: #ffffff !important;
+}
+header.unified-hdr p {
+  margin: 0 auto !important;
+  max-width: 600px !important;
+  color: #d1fae5 !important;
+  font-size: 0.88rem !important;
+}
+
 </style>
   <link rel="manifest" href="./manifest.json">
   <link rel="stylesheet" href="./theme.css">
@@ -239,14 +260,12 @@ body {
   <meta name="twitter:image" content="https://maslikan.github.io/budidaya-cabai-mas-udin/assets/og-preview.jpg">
 </head>
 <body>
-<header class="site-header">
-  <div class="shell nav-wrap">
-    <a class="brand" href="index.html"><span class="brand-mark">🌶️</span><span>Budidaya Cabai<small>PANDUAN • KALENDER • TOKO</small></span></a>
-    <nav class="nav-links" aria-label="Navigasi utama">
-      <a href="#fitur">Jelajahi</a><a href="panduan-lapangan.html">Panduan</a><a href="kalender-hst.html">Kalender HST</a><a class="settings-link" href="aplikasi-terpadu.html?tab=data" title="Ubah data penanaman" aria-label="Pengaturan data penanaman">⚙️ Pengaturan</a><a class="nav-cta" href="toko.html">Kunjungi Toko ↗</a>
-    </nav>
-  </div>
+<header class="unified-hdr">
+  <h1>🌶️ Budidaya Cabai — Pembimbing Tani</h1>
+  <p>Alat bantu praktis untuk petani cabai Indonesia.</p>
 </header>
+
+
 <main>
   <nav class="page-tabs shell" aria-label="Halaman utama">
     <button type="button" class="page-tab is-active" data-page="home" aria-selected="true">🏡 Beranda</button>

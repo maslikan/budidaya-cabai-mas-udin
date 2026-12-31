@@ -436,10 +436,35 @@ body {
   color: #ffffff !important;
 }
 
+
+/* UNIFIED HEADER + COMPACT NAV BELOW */
+header.unified-hdr {
+  background: linear-gradient(135deg, #0c351c 0%, #14532d 55%, #166534 100%) !important;
+  color: #ffffff !important;
+  padding: 18px 16px 14px !important;
+  text-align: center !important;
+}
+header.unified-hdr h1 {
+  margin: 0 0 4px !important;
+  font-size: clamp(1.2rem, 3.5vw, 1.65rem) !important;
+  font-weight: 800 !important;
+  color: #ffffff !important;
+}
+header.unified-hdr p {
+  margin: 0 auto !important;
+  max-width: 600px !important;
+  color: #d1fae5 !important;
+  font-size: 0.88rem !important;
+}
+
 </style>
 </head>
 <body>
-  <nav class="top-nav" aria-label="Navigasi Utama">
+<header class="unified-hdr">
+  <h1>🛒 Toko Obat &amp; Nutrisi Pertanian</h1>
+  <p>Pilih produk, bayar via Transfer/QRIS, konfirmasi ke WA.</p>
+</header>
+<nav class="top-nav" aria-label="Navigasi Utama">
   <a href="index.html" title="Beranda" aria-label="Beranda">🏠</a>
   <a href="kalender-hst.html" title="Kalender HST" aria-label="Kalender HST">📅</a>
   <a href="aplikasi-terpadu.html" title="Aplikasi Terpadu" aria-label="Aplikasi Terpadu">📘</a>
@@ -448,20 +473,7 @@ body {
   <a href="kalender-hst.html#setup-card" title="Input Data Tanaman" aria-label="Input Data Tanaman">⚙️</a>
 </nav>
 
-  <header class="shopee-header">
-    <div class="shopee-header-inner">
-      <div class="search-row">
-        <div class="search-box">
-          <span>🔍</span>
-          <input type="search" id="search-input" placeholder="Cari obat cabai, fungisida, pupuk...">
-        </div>
-        <button class="header-cart-btn" onclick="openCheckout()" aria-label="Keranjang">
-          🛒
-          <span class="cart-badge hidden" id="header-badge">0</span>
-        </button>
-      </div>
-    </div>
-  </header>
+  
 
   <main>
     <div class="promo-banner">

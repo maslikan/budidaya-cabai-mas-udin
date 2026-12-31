@@ -384,6 +384,27 @@ header .sub {
   color: #ffffff !important;
 }
 
+
+/* UNIFIED HEADER + COMPACT NAV BELOW */
+header.unified-hdr {
+  background: linear-gradient(135deg, #0c351c 0%, #14532d 55%, #166534 100%) !important;
+  color: #ffffff !important;
+  padding: 18px 16px 14px !important;
+  text-align: center !important;
+}
+header.unified-hdr h1 {
+  margin: 0 0 4px !important;
+  font-size: clamp(1.2rem, 3.5vw, 1.65rem) !important;
+  font-weight: 800 !important;
+  color: #ffffff !important;
+}
+header.unified-hdr p {
+  margin: 0 auto !important;
+  max-width: 600px !important;
+  color: #d1fae5 !important;
+  font-size: 0.88rem !important;
+}
+
 </style>
   <link rel="manifest" href="./manifest.json">
   <link rel="stylesheet" href="./theme.css">
@@ -392,6 +413,10 @@ header .sub {
   <meta name="twitter:image" content="https://maslikan.github.io/budidaya-cabai-mas-udin/assets/og-preview.jpg">
 </head>
 <body>
+<header class="unified-hdr">
+  <h1>📅 Kalender HST Cabai</h1>
+  <p>Jadwal harian berdasarkan Hari Setelah Tanam (HST).</p>
+</header>
 <nav class="top-nav" aria-label="Navigasi Utama">
   <a href="index.html" title="Beranda" aria-label="Beranda">🏠</a>
   <a href="kalender-hst.html" class="active" title="Kalender HST" aria-label="Kalender HST">📅</a>
@@ -401,10 +426,7 @@ header .sub {
   <a href="kalender-hst.html#setup-card" title="Input Data Tanaman" aria-label="Input Data Tanaman">⚙️</a>
 </nav>
 
-<header>
-  <h1>Kalender HST Cabai</h1>
-  <p class="sub">Jadwal dari buku <em>Panduan Sukses Berbudidaya Tanaman Cabai</em>, Pembimbing Tani (hal 20–32, 34). Selalu cek label produk sebelum dipakai.</p>
-</header>
+
 
 <main>
 
