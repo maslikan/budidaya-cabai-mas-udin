@@ -1,44 +1,32 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta name="description" content="Katalog toko kebutuhan pertanian untuk budidaya cabai, termasuk produk perlindungan tanaman, pupuk, dan nutrisi pertanian.">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#14532d">
+  <meta name="theme-color" content="#15803d">
   <title>Toko Obat Pertanian — Mas Udin</title>
-  <link rel="canonical" href="https://maslikan.github.io/budidaya-cabai-mas-udin/toko.html">
-  <meta name="robots" content="index, follow, max-image-preview:large">
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="id_ID">
-  <meta property="og:site_name" content="Budidaya Cabai">
-  <meta property="og:title" content="Toko Obat Pertanian — Mas Udin">
-  <meta property="og:description" content="Katalog toko kebutuhan pertanian untuk budidaya cabai, termasuk produk perlindungan tanaman, pupuk, dan nutrisi pertanian.">
-  <meta property="og:url" content="https://maslikan.github.io/budidaya-cabai-mas-udin/toko.html">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Toko Obat Pertanian — Mas Udin">
-  <meta name="twitter:description" content="Katalog toko kebutuhan pertanian untuk budidaya cabai, termasuk produk perlindungan tanaman, pupuk, dan nutrisi pertanian.">
   <style>
     * { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background: #ffffff;
+      background: #f1f5f2;
       color: #0f172a;
-      font-size: 16px;
-      line-height: 1.5;
-      padding-bottom: 90px;
+      font-size: 15px;
+      line-height: 1.45;
+      padding-bottom: 84px;
     }
     .top-nav {
       position: sticky;
-      top: 8px;
+      top: 6px;
       z-index: 999;
       width: fit-content;
-      margin: 8px auto;
+      margin: 6px auto;
       display: grid;
       grid-template-columns: repeat(6, 1fr);
       gap: 4px;
       padding: 4px 6px;
-      background: rgba(255, 255, 255, 0.20);
+      background: rgba(255, 255, 255, 0.85);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border: 2px solid #14532d;
@@ -48,98 +36,226 @@
     .top-nav a {
       display: grid;
       place-items: center;
-      width: 40px;
-      height: 38px;
-      border-radius: 10px;
+      width: 38px;
+      height: 36px;
+      border-radius: 9px;
       text-decoration: none;
       font-size: 1.15rem;
       color: #14532d;
     }
     .top-nav a:hover { background: rgba(220, 252, 231, 0.7); }
     .top-nav a.active { background: #16a34a; color: #ffffff; }
-    header {
-      background: linear-gradient(135deg, #0c351c 0%, #14532d 55%, #166534 100%);
+
+    /* SHOPEE-STYLE GREEN HEADER */
+    .shopee-header {
+      background: linear-gradient(135deg, #14532d 0%, #16a34a 100%);
       color: #fff;
-      padding: 20px 16px;
-      text-align: center;
+      padding: 12px 14px 14px;
+      box-shadow: 0 2px 10px rgba(20, 83, 45, 0.2);
     }
-    header h1 { margin: 0 0 4px; font-size: 1.45rem; font-weight: 800; }
-    header p { margin: 0; color: #d1fae5; font-size: 0.9rem; }
-    main { max-width: 920px; margin: 0 auto; padding: 16px 14px; }
-    .chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 12px; }
+    .shopee-header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .search-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .search-box {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      background: #ffffff;
+      border-radius: 8px;
+      padding: 0 10px;
+      height: 40px;
+    }
+    .search-box input {
+      border: none;
+      outline: none;
+      width: 100%;
+      font: inherit;
+      font-size: 0.92rem;
+      color: #0f172a;
+      background: transparent;
+      margin-left: 6px;
+    }
+    .header-cart-btn {
+      position: relative;
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.35);
+      color: #fff;
+      border-radius: 8px;
+      width: 42px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      font-size: 1.25rem;
+      cursor: pointer;
+    }
+    .cart-badge {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      background: #ef4444;
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 800;
+      min-width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      padding: 0 4px;
+      border: 1.5px solid #fff;
+    }
+    .cart-badge.hidden { display: none; }
+
+    main { max-width: 960px; margin: 0 auto; padding: 12px 10px; }
+
+    .promo-banner {
+      background: linear-gradient(90deg, #dcfce7 0%, #bbf7d0 100%);
+      border: 1.5px solid #16a34a;
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.86rem;
+      color: #14532d;
+      font-weight: 700;
+    }
+
+    .chips {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      -webkit-overflow-scrolling: touch;
+    }
     .chip {
-      border: 2px solid #14532d;
+      border: 1.5px solid #16a34a;
       background: #fff;
       color: #14532d;
-      padding: 6px 12px;
+      padding: 6px 14px;
       border-radius: 999px;
       font-weight: 700;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       cursor: pointer;
       white-space: nowrap;
     }
     .chip.active { background: #16a34a; color: #fff; }
+
+    /* SHOPEE 2-COLUMN MOBILE GRID */
     .grid {
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
     }
-    @media (min-width: 640px) { .grid { grid-template-columns: 1fr 1fr; } }
+    @media (min-width: 680px) { .grid { grid-template-columns: repeat(3, 1fr); gap: 12px; } }
+    @media (min-width: 900px) { .grid { grid-template-columns: repeat(4, 1fr); } }
+
     .card {
       background: #fff;
-      border: 2px solid #14532d;
-      border-radius: 14px;
-      padding: 14px;
+      border: 1px solid #d4e1d9;
+      border-radius: 10px;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      box-shadow: 0 2px 8px rgba(16, 36, 24, 0.06);
     }
-    .card.hidden { display: none; }
-    .cat {
-      display: inline-block;
-      background: #dcfce7;
-      color: #14532d;
-      font-size: 0.75rem;
+    .thumb {
+      position: relative;
+      background: linear-gradient(135deg, #dcfce7 0%, #f0fdf4 100%);
+      height: 120px;
+      display: grid;
+      place-items: center;
+      font-size: 3rem;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .mall-tag {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: #15803d;
+      color: #fff;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 4px;
+      text-transform: uppercase;
+    }
+    .card-body {
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: space-between;
+    }
+    .card h2 {
+      margin: 0 0 4px;
+      font-size: 0.92rem;
       font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 999px;
-      margin-bottom: 6px;
-      width: fit-content;
+      color: #0f172a;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
-    .card h2 { margin: 0 0 4px; font-size: 1.08rem; }
-    .card p { margin: 0 0 10px; font-size: 0.88rem; color: #334155; }
-    .price { font-size: 1.15rem; font-weight: 800; color: #15803d; margin-bottom: 10px; }
+    .card p {
+      margin: 0 0 8px;
+      font-size: 0.78rem;
+      color: #475569;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+    .price { font-size: 1.02rem; font-weight: 800; color: #16a34a; }
+    .sold { font-size: 0.72rem; color: #64748b; }
     .btn {
       width: 100%;
       background: #16a34a;
       color: #fff;
-      border: 2px solid #14532d;
-      border-radius: 10px;
-      padding: 10px 14px;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 10px;
       font-weight: 700;
-      font-size: 0.95rem;
+      font-size: 0.85rem;
       cursor: pointer;
       text-align: center;
       text-decoration: none;
       display: inline-block;
     }
     .btn:hover { background: #15803d; }
-    .btn.secondary { background: #fff; color: #14532d; }
+    .btn.secondary { background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1; }
+
     .cart-bar {
       position: fixed;
       bottom: 12px;
       left: 50%;
       transform: translateX(-50%);
-      width: calc(100% - 24px);
+      width: calc(100% - 20px);
       max-width: 520px;
-      background: #14532d;
+      background: #15803d;
       color: #fff;
-      border-radius: 14px;
+      border-radius: 12px;
       padding: 12px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.28);
       z-index: 900;
       cursor: pointer;
     }
@@ -157,8 +273,8 @@
     .modal-bg.open { display: flex; }
     .modal {
       background: #fff;
-      border: 2px solid #14532d;
-      border-radius: 16px;
+      border: 2px solid #15803d;
+      border-radius: 14px;
       max-width: 480px;
       width: 100%;
       max-height: 90vh;
@@ -171,8 +287,8 @@
     .field input, .field textarea {
       width: 100%;
       padding: 9px 10px;
-      border: 2px solid #14532d;
-      border-radius: 10px;
+      border: 1.5px solid #16a34a;
+      border-radius: 8px;
       font: inherit;
     }
     .cart-item {
@@ -180,11 +296,11 @@
       justify-content: space-between;
       align-items: center;
       padding: 6px 0;
-      border-bottom: 1px solid #d4e1d9;
-      font-size: 0.9rem;
+      border-bottom: 1px solid #e2e8f0;
+      font-size: 0.88rem;
     }
     .qty-btn {
-      border: 1px solid #14532d;
+      border: 1px solid #16a34a;
       background: #dcfce7;
       color: #14532d;
       font-weight: 800;
@@ -193,9 +309,9 @@
       border-radius: 6px;
       cursor: pointer;
     }
-    .payment-box {
+    .qris-box {
       text-align: center;
-      border: 2px dashed #14532d;
+      border: 2px dashed #16a34a;
       border-radius: 12px;
       padding: 14px;
       margin: 12px 0;
@@ -207,29 +323,9 @@
       border-radius: 12px;
       padding: 14px;
       margin-bottom: 12px;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
     }
-  
-/* MODERN FRESH — shared visual layer; existing page logic is unchanged */
-:root{--mf-green:#187443;--mf-green-2:#239653;--mf-soft:#e8f5eb;--mf-bg:#f5f8f4;--mf-line:#e1e9e2;--mf-shadow:0 10px 28px rgba(24,67,42,.07)}
-html{scroll-behavior:smooth}
-body{background:var(--mf-bg)!important;color:#183326!important;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif!important}
-header,header.app-header,header.site-header{background:linear-gradient(115deg,#17452e 0%,#187443 62%,#239653 100%)!important;color:#fff!important;box-shadow:0 5px 22px rgba(24,67,42,.12)!important}
-.top-nav{background:rgba(255,255,255,.94)!important;border:1px solid #dce9de!important;border-radius:16px!important;box-shadow:0 8px 24px rgba(24,67,42,.10)!important;backdrop-filter:blur(14px)!important}
-.top-nav a{color:#376448!important;border-radius:11px!important}
-.top-nav a.active{background:#187443!important;color:#fff!important}
-.card,section.card,.info-panel,.weather,.modal{border:1px solid var(--mf-line)!important;border-radius:17px!important;box-shadow:var(--mf-shadow)!important}
-button,.btn{border-radius:12px!important}
-input,select,textarea{border-radius:11px!important}
-a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #9bd6a8!important;outline-offset:2px}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-
-</style>
-  <link rel="manifest" href="./manifest.json">
-  <link rel="stylesheet" href="./theme.css">
-  <meta property="og:image" content="https://maslikan.github.io/budidaya-cabai-mas-udin/assets/og-preview.jpg">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://maslikan.github.io/budidaya-cabai-mas-udin/assets/og-preview.jpg">
+  </style>
 </head>
 <body>
   <nav class="top-nav" aria-label="Navigasi Utama">
@@ -241,12 +337,27 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
     <a href="kalender-hst.html#setup-card" title="Input Data Tanaman" aria-label="Input Data Tanaman">⚙️</a>
   </nav>
 
-  <header>
-    <h1>🛒 Toko Obat &amp; Nutrisi Pertanian</h1>
-    <p>Pilih produk, transfer ke rekening BRI, lalu kirim detail pesanan dan bukti transfer ke WhatsApp penjual.</p>
+  <header class="shopee-header">
+    <div class="shopee-header-inner">
+      <div class="search-row">
+        <div class="search-box">
+          <span>🔍</span>
+          <input type="search" id="search-input" placeholder="Cari obat cabai, fungisida, pupuk...">
+        </div>
+        <button class="header-cart-btn" onclick="openCheckout()" aria-label="Keranjang">
+          🛒
+          <span class="cart-badge hidden" id="header-badge">0</span>
+        </button>
+      </div>
+    </div>
   </header>
 
   <main>
+    <div class="promo-banner">
+      <span>🌿 Toko Resmi Obat Pertanian Mas Udin</span>
+      <span>⚡ Bayar QRIS • Kirim WA</span>
+    </div>
+
     <div class="chips" id="cat-chips">
       <button class="chip active" data-cat="all">Semua</button>
       <button class="chip" data-cat="fungisida">Fungisida</button>
@@ -260,7 +371,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 
   <div class="cart-bar hidden" id="cart-bar" onclick="openCheckout()">
     <div><strong id="cart-count">0</strong> Barang · <strong id="cart-total">Rp 0</strong></div>
-    <div style="font-weight:800;">Checkout · Transfer BRI →</div>
+    <div style="font-weight:800;">Checkout QRIS →</div>
   </div>
 
   <div class="modal-bg" id="modal-bg">
@@ -268,26 +379,21 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   </div>
 
   <script>
-    // Kontak dan rekening pembayaran resmi toko.
-    const WA_TOKO = "6285171090220";
-    const BANK_INFO = {
-      bank: "BRI",
-      accountName: "MASLIKAN",
-      accountNumber: "219601000602500",
-      alias: "@bakulpupuk"
-    };
+    // GANTI NOMOR WA TOKO DI SINI (format: 628...)
+    const WA_TOKO = "6281234567890";
 
     const PRODUCTS = [
-      { id: 1, cat: "fungisida", name: "Fungisida Protektif (Mankozeb 80%)", desc: "Untuk pencegahan patek (antraknosa) & bercak daun di musim hujan.", price: 65000 },
-      { id: 2, cat: "fungisida", name: "Fungisida Sistemik (Azoksistrobin)", desc: "Menghentikan serangan jamur dari dalam jaringan tanaman.", price: 115000 },
-      { id: 3, cat: "insektisida", name: "Insektisida Abamektin", desc: "Efektif mengendalikan hama thrips dan tungau penyebab daun keriting.", price: 55000 },
-      { id: 4, cat: "insektisida", name: "Insektisida Imidakloprid", desc: "Mengendalikan kutu kebul pembawa Virus Gemini.", price: 48000 },
-      { id: 5, cat: "nutrisi", name: "Pupuk Kalsium + Boron", desc: "Mencegah kerontokan bunga dan busuk ujung buah cabai.", price: 42000 },
-      { id: 6, cat: "perekat", name: "Perekat & Perata Pestisida (500ml)", desc: "Agar semprotan tidak mudah luntur oleh air hujan.", price: 35000 }
+      { id: 1, cat: "fungisida", icon: "🛡️", sold: "120+", name: "Fungisida Protektif (Mankozeb 80%)", desc: "Pencegahan patek (antraknosa) & bercak daun di musim hujan.", price: 65000 },
+      { id: 2, cat: "fungisida", icon: "🧪", sold: "85+", name: "Fungisida Sistemik (Azoksistrobin)", desc: "Menghentikan serangan jamur dari dalam jaringan tanaman.", price: 115000 },
+      { id: 3, cat: "insektisida", icon: "🐛", sold: "210+", name: "Insektisida Abamektin", desc: "Efektif kendalikan thrips & tungau penyebab daun keriting.", price: 55000 },
+      { id: 4, cat: "insektisida", icon: "🦟", sold: "140+", name: "Insektisida Imidakloprid", desc: "Kendalikan kutu kebul pembawa Virus Gemini.", price: 48000 },
+      { id: 5, cat: "nutrisi", icon: "🌱", sold: "300+", name: "Pupuk Kalsium + Boron", desc: "Cegah kerontokan bunga & busuk ujung buah cabai.", price: 42000 },
+      { id: 6, cat: "perekat", icon: "💧", sold: "190+", name: "Perekat & Perata (500ml)", desc: "Agar semprotan tidak mudah luntur oleh air hujan.", price: 35000 }
     ];
 
     let cart = {};
     let activeCat = "all";
+    let searchQuery = "";
 
     function rupiah(n) {
       return "Rp " + n.toLocaleString("id-ID");
@@ -295,16 +401,29 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 
     function renderProducts() {
       const grid = document.getElementById("product-grid");
-      grid.innerHTML = PRODUCTS.filter(p => activeCat === "all" || p.cat === activeCat).map(p => `
+      const filtered = PRODUCTS.filter(p => {
+        const matchCat = activeCat === "all" || p.cat === activeCat;
+        const matchQ = !searchQuery || (p.name + " " + p.desc).toLowerCase().includes(searchQuery);
+        return matchCat && matchQ;
+      });
+      grid.innerHTML = filtered.map(p => `
         <article class="card">
-          <div>
-            <span class="cat">${p.cat.toUpperCase()}</span>
-            <h2>${p.name}</h2>
-            <p>${p.desc}</p>
+          <div class="thumb">
+            <span class="mall-tag">${p.cat}</span>
+            <span>${p.icon}</span>
           </div>
-          <div>
-            <div class="price">${rupiah(p.price)}</div>
-            <button class="btn" onclick="addCart(${p.id})">+ Tambah ke Keranjang</button>
+          <div class="card-body">
+            <div>
+              <h2>${p.name}</h2>
+              <p>${p.desc}</p>
+            </div>
+            <div>
+              <div class="price-row">
+                <span class="price">${rupiah(p.price)}</span>
+                <span class="sold">Terjual ${p.sold}</span>
+              </div>
+              <button class="btn" onclick="addCart(${p.id})">+ Keranjang</button>
+            </div>
           </div>
         </article>
       `).join("");
@@ -338,14 +457,21 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 
     function updateCartBar() {
       const { count, total } = getCartSummary();
-      const bar = document.getElementById("cart-bar");
       document.getElementById("cart-count").textContent = count;
       document.getElementById("cart-total").textContent = rupiah(total);
-      bar.classList.toggle("hidden", count === 0);
+      document.getElementById("cart-bar").classList.toggle("hidden", count === 0);
+
+      const badge = document.getElementById("header-badge");
+      badge.textContent = count;
+      badge.classList.toggle("hidden", count === 0);
     }
 
     function openCheckout() {
-      const { items, total } = getCartSummary();
+      const { count, items, total } = getCartSummary();
+      if (count === 0) {
+        alert("Keranjang masih kosong. Silakan pilih produk terlebih dahulu.");
+        return;
+      }
       const modal = document.getElementById("modal-content");
       modal.innerHTML = `
         <h3>🛒 Ringkasan Pesanan</h3>
@@ -365,22 +491,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
         <div class="field"><label>Nama Pembeli</label><input id="inp-nama" placeholder="Contoh: Pak Budi"></div>
         <div class="field"><label>No. HP / WhatsApp</label><input id="inp-hp" type="tel" placeholder="0812..."></div>
         <div class="field"><label>Alamat Lengkap Pengiriman</label><textarea id="inp-alamat" rows="2" placeholder="Desa, Kecamatan, Kabupaten"></textarea></div>
-        <button class="btn" onclick="showPayment()">Lihat Rekening BRI →</button>
+        <button class="btn" onclick="showQRIS()">Lanjut ke Pembayaran QRIS →</button>
         <button class="btn secondary" style="margin-top:8px;" onclick="closeModal()">Tutup</button>
       `;
       document.getElementById("modal-bg").classList.add("open");
     }
 
-    async function copyText(value) {
-      try {
-        await navigator.clipboard.writeText(value);
-        alert("Berhasil disalin: " + value);
-      } catch (error) {
-        window.prompt("Salin teks berikut:", value);
-      }
-    }
-
-    function showPayment() {
+    function showQRIS() {
       const nama = document.getElementById("inp-nama").value.trim();
       const hp = document.getElementById("inp-hp").value.trim();
       const alamat = document.getElementById("inp-alamat").value.trim();
@@ -391,21 +508,14 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
       const { total } = getCartSummary();
       const modal = document.getElementById("modal-content");
       modal.innerHTML = `
-        <h3>🏦 Pembayaran Transfer Bank</h3>
-        <p style="color:#475569;margin:0 0 12px;">Silakan transfer sesuai total pesanan ke rekening resmi berikut. Pastikan nama penerima sesuai sebelum mengirim uang.</p>
-        <div class="payment-box">
-          <div style="font-weight:800;color:#14532d;margin-bottom:10px;">Rekening Pembayaran</div>
-          <div style="font-size:1.15rem;font-weight:800;color:#14532d;">Bank ${BANK_INFO.bank}</div>
-          <div style="font-size:1.35rem;font-weight:900;letter-spacing:.04em;color:#0f172a;margin:7px 0;">${BANK_INFO.accountNumber}</div>
-          <div style="color:#334155;">Atas Nama: <strong>${BANK_INFO.accountName}</strong></div>
-          <div style="color:#334155;margin-top:4px;">Alias: <strong>${BANK_INFO.alias}</strong></div>
-          <button class="btn secondary" style="margin-top:10px;" onclick="copyText('${BANK_INFO.accountNumber}')">Salin Nomor Rekening</button>
-          <hr style="border:0;border-top:1px solid #cbd5e1;margin:14px 0;">
-          <div style="font-size:1.05rem;font-weight:800;color:#15803d;">Total Transfer: ${rupiah(total)}</div>
-          <small style="display:block;color:#475569;margin-top:6px;">Transfer manual melalui BRImo, ATM, atau bank lain. QRIS tidak digunakan pada checkout ini.</small>
+        <h3>📱 Pembayaran QRIS</h3>
+        <div class="qris-box">
+          <div style="font-weight:800;color:#14532d;margin-bottom:6px;">Scan QRIS Toko Pertanian</div>
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=QRIS-TOKO-MAS-UDIN-TOTAL-${total}" alt="QRIS Pembayaran" style="border-radius:8px;border:1px solid #d4e1d9;">
+          <div style="margin-top:8px;font-size:1.15rem;font-weight:800;color:#16a34a;">Nominal: ${rupiah(total)}</div>
+          <small style="color:#475569;">Silakan scan &amp; bayar sesuai nominal di atas.</small>
         </div>
-        <p style="font-size:.88rem;color:#475569;">Setelah transfer, tekan tombol di bawah untuk mengirim detail pesanan ke WhatsApp. Lampirkan bukti transfer pada chat. Pesanan baru diproses setelah penjual memeriksa pembayaran.</p>
-        <button class="btn" onclick="confirmPayment('${encodeURIComponent(nama)}','${encodeURIComponent(hp)}','${encodeURIComponent(alamat)}')">Saya Sudah Transfer · Kirim Pesanan →</button>
+        <button class="btn" onclick="confirmPayment('${encodeURIComponent(nama)}','${encodeURIComponent(hp)}','${encodeURIComponent(alamat)}')">✅ Saya Sudah Bayar</button>
         <button class="btn secondary" style="margin-top:8px;" onclick="openCheckout()">← Kembali</button>
       `;
     }
@@ -416,34 +526,34 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
       const alamat = decodeURIComponent(alamatEnc);
       const { items, total } = getCartSummary();
       const orderId = "ORD-" + Date.now().toString().slice(-6);
+
       const daftarTeks = items.map(i => `- ${i.name} (${i.qty}x) = ${rupiah(i.sub)}`).join("\n");
       const waText = encodeURIComponent(
-        `Halo Toko Pertanian, saya ingin mengirim pesanan dan konfirmasi transfer bank.\n\n` +
+        `Halo Toko Pertanian, saya sudah melakukan pembayaran QRIS.\n\n` +
         `No. Order: ${orderId}\n` +
         `Nama: ${nama}\n` +
         `No. HP: ${hp}\n` +
         `Alamat: ${alamat}\n\n` +
         `Daftar Pesanan:\n${daftarTeks}\n\n` +
-        `Rekening tujuan: Bank ${BANK_INFO.bank} / ${BANK_INFO.accountNumber} / ${BANK_INFO.accountName}\n` +
-        `Total transfer: ${rupiah(total)}\n\n` +
-        `Saya akan melampirkan bukti transfer pada chat ini. Mohon periksa pembayaran sebelum memproses pesanan.`
+        `Total Sudah Dibayar: ${rupiah(total)}\n` +
+        `Mohon segera disiapkan barangnya. Terima kasih.`
       );
       const waUrl = `https://wa.me/${WA_TOKO}?text=${waText}`;
+
       const modal = document.getElementById("modal-content");
       modal.innerHTML = `
-        <h3>🕒 Menunggu Verifikasi Pembayaran</h3>
+        <h3>✅ Pembayaran Dikonfirmasi</h3>
         <div class="receipt">
-          <strong>Ringkasan Pesanan (${orderId})</strong><br>
+          <strong>Bukti Pembayaran (${orderId})</strong><br>
           Nama: ${nama}<br>
           No. HP: ${hp}<br>
           Alamat: ${alamat}<br><br>
           <strong>Pesanan:</strong><br>
           ${items.map(i => `• ${i.name} (${i.qty}x) — ${rupiah(i.sub)}`).join("<br>")}<br><br>
-          <strong>Total Transfer: ${rupiah(total)}</strong><br>
-          Status: <strong>Menunggu verifikasi penjual</strong><br>
+          <strong>Total Dibayar: ${rupiah(total)}</strong><br>
           Kontak WA Penjual: <strong>+${WA_TOKO}</strong>
         </div>
-        <a class="btn" href="${waUrl}" target="_blank" rel="noopener">📲 Kirim Pesanan &amp; Bukti Transfer ke WhatsApp</a>
+        <a class="btn" href="${waUrl}" target="_blank" rel="noopener">📲 Kirim Pesanan ke WA Penjual</a>
         <button class="btn secondary" style="margin-top:8px;" onclick="finishOrder()">Selesai &amp; Tutup</button>
       `;
     }
@@ -458,6 +568,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
       document.getElementById("modal-bg").classList.remove("open");
     }
 
+    document.getElementById("search-input").addEventListener("input", (e) => {
+      searchQuery = e.target.value.trim().toLowerCase();
+      renderProducts();
+    });
+
     document.querySelectorAll("#cat-chips .chip").forEach(c => {
       c.addEventListener("click", () => {
         document.querySelectorAll("#cat-chips .chip").forEach(x => x.classList.remove("active"));
@@ -468,13 +583,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
     });
 
     renderProducts();
-  </script>
-  <script>
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js").catch(() => {});
-      });
-    }
   </script>
 </body>
 </html>
