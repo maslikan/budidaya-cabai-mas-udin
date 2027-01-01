@@ -505,7 +505,7 @@ body {
 <main>
     <div class="promo-banner">
       <span>🌿 Toko Resmi Obat Pertanian Pembimbing Tani</span>
-      <span>⚡ Bayar QRIS • Kirim WA</span>
+      <span>🏦 Transfer Rekening • Kirim WA</span>
     </div>
 
     <div class="chips" id="cat-chips">
@@ -521,7 +521,7 @@ body {
 
   <div class="cart-bar hidden" id="cart-bar" onclick="openCheckout()">
     <div><strong id="cart-count">0</strong> Barang · <strong id="cart-total">Rp 0</strong></div>
-    <div style="font-weight:800;">Checkout QRIS →</div>
+    <div style="font-weight:800;">Checkout →</div>
   </div>
 
   <div class="modal-bg" id="modal-bg">
@@ -532,14 +532,7 @@ body {
     // GANTI NOMOR WA TOKO DI SINI (format: 628...)
     const WA_TOKO = "6285171090220";
 
-    const PRODUCTS = [
-      { id: 1, cat: "fungisida", icon: "🛡️", sold: "120+", name: "Fungisida Protektif (Mankozeb 80%)", desc: "Pencegahan patek (antraknosa) & bercak daun di musim hujan.", price: 65000 },
-      { id: 2, cat: "fungisida", icon: "🧪", sold: "85+", name: "Fungisida Sistemik (Azoksistrobin)", desc: "Menghentikan serangan jamur dari dalam jaringan tanaman.", price: 115000 },
-      { id: 3, cat: "insektisida", icon: "🐛", sold: "210+", name: "Insektisida Abamektin", desc: "Efektif kendalikan thrips & tungau penyebab daun keriting.", price: 55000 },
-      { id: 4, cat: "insektisida", icon: "🦟", sold: "140+", name: "Insektisida Imidakloprid", desc: "Kendalikan kutu kebul pembawa Virus Gemini.", price: 48000 },
-      { id: 5, cat: "nutrisi", icon: "🌱", sold: "300+", name: "Pupuk Kalsium + Boron", desc: "Cegah kerontokan bunga & busuk ujung buah cabai.", price: 42000 },
-      { id: 6, cat: "perekat", icon: "💧", sold: "190+", name: "Perekat & Perata (500ml)", desc: "Agar semprotan tidak mudah luntur oleh air hujan.", price: 35000 }
-    ];
+    const PRODUCTS = [];
 
     let cart = {};
     let activeCat = "all";
@@ -556,6 +549,10 @@ body {
         const matchQ = !searchQuery || (p.name + " " + p.desc).toLowerCase().includes(searchQuery);
         return matchCat && matchQ;
       });
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:32px 16px;background:#fff;border:1px solid #e2e8f0;border-radius:14px;color:#475569;">📦 <strong>Belum ada produk ditampilkan.</strong><br><small>Silakan hubungi WhatsApp toko (<a href="https://wa.me/${WA_TOKO}" target="_blank" style="color:#15803d;font-weight:700;">085171090220</a>) untuk info &amp; pemesanan.</small></div>`;
+        return;
+      }
       grid.innerHTML = filtered.map(p => `
         <article class="card">
           <div class="thumb">
@@ -641,7 +638,7 @@ body {
         <div class="field"><label>Nama Pembeli</label><input id="inp-nama" placeholder="Contoh: Pak Budi"></div>
         <div class="field"><label>No. HP / WhatsApp</label><input id="inp-hp" type="tel" placeholder="0812..."></div>
         <div class="field"><label>Alamat Lengkap Pengiriman</label><textarea id="inp-alamat" rows="2" placeholder="Desa, Kecamatan, Kabupaten"></textarea></div>
-        <button class="btn" onclick="showQRIS()">Lanjut ke Pembayaran QRIS →</button>
+        <button class="btn" onclick="showQRIS()">Lanjut ke Pembayaran →</button>
         <button class="btn secondary" style="margin-top:8px;" onclick="closeModal()">Tutup</button>
       `;
       document.getElementById("modal-bg").classList.add("open");
@@ -658,7 +655,7 @@ body {
       const { total } = getCartSummary();
       const modal = document.getElementById("modal-content");
       modal.innerHTML = `
-        <h3>💳 Pembayaran (Transfer Rekening / QRIS)</h3>
+        <h3>🏦 Pembayaran Transfer Rekening</h3>
         <div class="qris-box" style="text-align:left;background:#f0fdf4;">
           <div style="font-weight:800;color:#14532d;margin-bottom:4px;">🏦 Transfer Rekening Bank</div>
           <div style="font-size:0.9rem;color:#0f172a;">
@@ -666,10 +663,6 @@ body {
           </div>
           <div style="margin-top:6px;font-size:1.1rem;font-weight:800;color:#16a34a;">Nominal: ${rupiah(total)}</div>
         </div>
-        <div class="qris-box">
-          <div style="font-weight:800;color:#14532d;margin-bottom:6px;">Atau Scan QRIS Toko</div>
-          <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=QRIS-TOKO-TANI-TOTAL-${total}" alt="QRIS Pembayaran" style="border-radius:8px;border:1px solid #d4e1d9;">
-          <div style="margin-top:6px;font-size:0.82rem;color:#475569;">Scan &amp; bayar sesuai nominal di atas.</div>
         </div>
         <button class="btn" onclick="confirmPayment('${encodeURIComponent(nama)}','${encodeURIComponent(hp)}','${encodeURIComponent(alamat)}')">✅ Saya Sudah Bayar</button>
         <button class="btn secondary" style="margin-top:8px;" onclick="openCheckout()">← Kembali</button>
@@ -685,7 +678,7 @@ body {
 
       const daftarTeks = items.map(i => `- ${i.name} (${i.qty}x) = ${rupiah(i.sub)}`).join("\n");
       const waText = encodeURIComponent(
-        `Halo Toko Pertanian, saya sudah melakukan pembayaran QRIS.\n\n` +
+        `Halo Toko Pertanian, saya sudah melakukan transfer pembayaran.\n\n` +
         `No. Order: ${orderId}\n` +
         `Nama: ${nama}\n` +
         `No. HP: ${hp}\n` +
