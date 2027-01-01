@@ -435,7 +435,8 @@ body {
   background: #15803d !important;
 }
 header.app-header { display: none !important; }
-nav.tabs-bar { top: 0 !important; background: rgba(255,255,255,0.96) !important; border-bottom: 1px solid #e2e8f0 !important; }
+nav.tabs-bar { top: 0 !important; background: rgba(255,255,255,0.96) !important; border: none !important; box-shadow: none !important; }
+header.unified-hdr { border: none !important; }
 
 /* MODERN FRESH — shared visual layer; existing page logic is unchanged */
 :root{--mf-green:#187443;--mf-green-2:#239653;--mf-soft:#e8f5eb;--mf-bg:#f5f8f4;--mf-line:#e1e9e2;--mf-shadow:0 10px 28px rgba(24,67,42,.07)}
@@ -3011,18 +3012,19 @@ body {
 <script>
 (function() {
   const tabOrder = ["dashboard", "jadwal", "kalkulator", "panen", "data"];
-  let startX = 0, startY = 0;
-  document.addEventListener("touchstart", function(e) {
+  let startX = 0, startY = 0, ignoreSwipe = false;
+  window.addEventListener("touchstart", function(e) {
     if (e.touches.length === 1) {
       startX = e.touches[0].clientX;
       startY = e.touches[0].clientY;
+      ignoreSwipe = !!e.target.closest(".table-wrap, .tabs-inner, input, select, textarea");
     }
   }, { passive: true });
-  document.addEventListener("touchend", function(e) {
-    if (e.changedTouches.length !== 1) return;
+  window.addEventListener("touchend", function(e) {
+    if (ignoreSwipe || e.changedTouches.length !== 1) return;
     const dx = e.changedTouches[0].clientX - startX;
     const dy = e.changedTouches[0].clientY - startY;
-    if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.6) {
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
       const activeBtn = document.querySelector(".tab-btn.active");
       if (!activeBtn) return;
       const idx = tabOrder.indexOf(activeBtn.dataset.tab);
