@@ -405,6 +405,44 @@ header.unified-hdr p {
   font-size: 0.88rem !important;
 }
 
+
+/* FULL-WIDTH BOTTOM NAVIGATION BAR */
+body {
+  padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px)) !important;
+}
+.bottom-nav {
+  position: fixed !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  z-index: 999 !important;
+  display: grid !important;
+  grid-template-columns: repeat(6, 1fr) !important;
+  gap: 4px !important;
+  padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px)) !important;
+  background: rgba(255, 255, 255, 0.96) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  border-top: 1.5px solid #cbd5e1 !important;
+  box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.08) !important;
+}
+.bottom-nav a {
+  display: grid !important;
+  place-items: center !important;
+  height: 44px !important;
+  border-radius: 10px !important;
+  text-decoration: none !important;
+  font-size: 1.25rem !important;
+  color: #334155 !important;
+}
+.bottom-nav a:hover { background: #dcfce7 !important; color: #15803d !important; }
+.bottom-nav a.active {
+  background: #16a34a !important;
+  color: #ffffff !important;
+}
+@media print { .bottom-nav { display: none !important; } }
+
 </style>
   <link rel="manifest" href="./manifest.json">
   <link rel="stylesheet" href="./theme.css">
@@ -417,17 +455,6 @@ header.unified-hdr p {
   <h1>📅 Kalender HST Cabai</h1>
   <p>Jadwal harian berdasarkan Hari Setelah Tanam (HST).</p>
 </header>
-<nav class="top-nav" aria-label="Navigasi Utama">
-  <a href="index.html" title="Beranda" aria-label="Beranda">🏠</a>
-  <a href="kalender-hst.html" class="active" title="Kalender HST" aria-label="Kalender HST">📅</a>
-  <a href="aplikasi-terpadu.html" title="Aplikasi Terpadu" aria-label="Aplikasi Terpadu">📘</a>
-  <a href="panduan-lapangan.html" title="Panduan Lapangan" aria-label="Panduan Lapangan">🌱</a>
-  <a href="toko.html" title="Toko Pertanian" aria-label="Toko Pertanian">🛒</a>
-  <a href="kalender-hst.html#setup-card" title="Input Data Tanaman" aria-label="Input Data Tanaman">⚙️</a>
-</nav>
-
-
-
 <main>
 
 <section class="card noprint" id="setup-card">
@@ -967,5 +994,14 @@ header.unified-hdr p {
       });
     }
   </script>
+
+<nav class="bottom-nav" aria-label="Navigasi Utama">
+  <a href="index.html" title="Beranda" aria-label="Beranda">🏠</a>
+  <a href="kalender-hst.html" class="active" title="Kalender HST" aria-label="Kalender HST">📅</a>
+  <a href="aplikasi-terpadu.html" title="Aplikasi Terpadu" aria-label="Aplikasi Terpadu">📘</a>
+  <a href="panduan-lapangan.html" title="Panduan Lapangan" aria-label="Panduan Lapangan">🌱</a>
+  <a href="toko.html" title="Toko Pertanian" aria-label="Toko Pertanian">🛒</a>
+  <a href="kalender-hst.html#setup-card" title="Input Data Tanaman" aria-label="Input Data Tanaman">⚙️</a>
+</nav>
 </body>
 </html>
