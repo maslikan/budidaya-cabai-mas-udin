@@ -3011,10 +3011,12 @@ body {
       const idx = tabOrder.indexOf(activeBtn.dataset.tab);
       if (idx === -1) return;
       const nextIdx = dx < 0 ? idx + 1 : idx - 1;
-      if (nextIdx >= 0 && nextIdx < tabOrder.length && typeof openTab === "function") {
-        openTab(tabOrder[nextIdx]);
+      if (nextIdx >= 0 && nextIdx < tabOrder.length) {
         const nextBtn = document.querySelector(`.tab-btn[data-tab="${tabOrder[nextIdx]}"]`);
-        if (nextBtn) nextBtn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+        if (nextBtn) {
+          nextBtn.click();
+          nextBtn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+        }
       }
     }
   }, { passive: true });
